@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>Mobile QR Codes — Namma Bus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ui-theme.css" />
+  <script src="shared-data.js"></script>
+  <script src="qr-engine.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding-bottom: 52px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    button { cursor: pointer; font-family: inherit; transition: transform 0.14s cubic-bezier(0.22,1,0.36,1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+    button:active { transform: scale(0.96); }
+
+    .topbar { position: sticky; top: 0; z-index: 50; padding: 13px 16px; }
+    .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      padding: 8.5px 14px; border-radius: 13px;
+      background: rgba(34,211,238,0.10); border: 1px solid rgba(34,211,238,0.34);
+      color: #cffafe; font-size: 13px; font-weight: 700;
+    }
+    .back-btn:hover { background: rgba(34,211,238,0.20); border-color: var(--cyan); color: #fff; }
+    .title-grp h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.025em; }
+    .title-grp small { display: block; font-size: 11px; color: var(--muted); }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.40); color: #6ee7b7;
+    }
+    .live-pill.warn { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.42); color: #fde68a; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    .print-btn {
+      padding: 8px 14px; border-radius: 12px; border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.05); color: var(--text-soft); font-size: 12px; font-weight: 700;
+    }
+    .print-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(34,211,238,0.14); }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 16px; display: flex; flex-direction: column; gap: 20px; }
+
+    /* Network Selector Bar */
+    .net-card {
+      background: var(--grad-glass);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      box-shadow: var(--shadow-card);
+      border-radius: 22px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .net-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .net-title { font-family: var(--font-display); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #67e8f9; }
+    .net-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ip-pill {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.04); color: var(--text-soft);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    }
+    .ip-pill.active {
+      background: var(--grad-primary); border-color: transparent; color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(139, 92, 246, 0.65);
+    }
+    .custom-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .custom-input {
+      flex: 1; min-width: 220px; background: rgba(7, 8, 16, 0.78); border: 1.5px solid rgba(255,255,255,0.10);
+      color: var(--text); border-radius: 13px; padding: 10px 14px;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700; outline: none;
+    }
+    .custom-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,0.14); }
+    .apply-btn {
+      padding: 10px 16px; border-radius: 13px; border: none;
+      background: var(--grad-primary); color: #fff; font-size: 12.5px; font-weight: 800;
+    }
+    .warn-box {
+      display: none; padding: 11px 14px; border-radius: 13px; font-size: 12.5px; line-height: 1.5;
+      background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.38); color: #fde68a;
+    }
+    .warn-box.show { display: block; }
+
+    /* Main QR Cards Grid */
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+    .qr-card {
+      position: relative; overflow: hidden;
+      background: var(--grad-glass);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-elevated);
+      border-radius: 26px; padding: 26px 24px 24px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+    }
+    .qr-card.student { border-color: rgba(34, 211, 238, 0.34); }
+    .qr-card.driver { border-color: rgba(168, 85, 247, 0.36); }
+    .qr-card::before {
+      content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 2.5px; border-radius: 99px;
+    }
+    .qr-card.student::before { background: linear-gradient(90deg, transparent, var(--cyan), transparent); }
+    .qr-card.driver::before { background: linear-gradient(90deg, transparent, var(--amethyst), transparent); }
+    .qr-card.hub::before { background: linear-gradient(90deg, transparent, var(--emerald), transparent); }
+
+    .qr-role-pill {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .qr-card.student .qr-role-pill { background: rgba(34,211,238,0.14); color: #67e8f9; border: 1px solid rgba(34,211,238,0.36); }
+    .qr-card.driver .qr-role-pill { background: rgba(168,85,247,0.16); color: #ddd6fe; border: 1px solid rgba(168,85,247,0.40); }
+    .qr-card.hub .qr-role-pill { background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.36); }
+
+    .qr-card h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+    .qr-desc { font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 340px; }
+
+    /* Pure High-Contrast White QR Frame for instant phone camera recognition */
+    .qr-pad {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(255, 255, 255, 0.08);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .qr-pad svg { display: block; width: 232px; height: 232px; border-radius: 8px; }
+
+    .url-box {
+      width: 100%; padding: 9.5px 12px; border-radius: 12px;
+      background: rgba(7, 8, 16, 0.78); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #e2e8f0;
+      word-break: break-all;
+    }
+
+    .qr-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 2px; }
+    .q-btn {
+      padding: 11px 10px; border-radius: 13px; font-size: 12.5px; font-weight: 800;
+      border: 1px solid var(--border-strong); background: rgba(255,255,255,0.045); color: var(--text);
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .q-btn:hover { border-color: var(--cyan); background: rgba(34,211,238,0.14); color: #fff; }
+    .q-btn.primary {
+      background: var(--grad-primary); border: none; color: #ffffff;
+      box-shadow: 0 10px 22px -8px rgba(139, 92, 246, 0.58);
+    }
+
+    /* Hub compact card */
+    .hub-strip {
+      background: var(--grad-glass); backdrop-filter: blur(22px);
+      border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 22px; padding: 20px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .hub-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .hub-qr-pad { background: #ffffff; padding: 8px; border-radius: 14px; display: inline-flex; }
+    .hub-qr-pad svg { width: 112px; height: 112px; display: block; }
+
+    /* Setup Tips */
+    .tips-card {
+      background: var(--grad-glass); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px 20px;
+    }
+    .tips-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #c4b5fd; margin-bottom: 10px; }
+    .tips-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; font-size: 12.5px; color: var(--text-soft); line-height: 1.55; }
+    .tip-item { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .tip-item strong { display: block; color: #fff; margin-bottom: 3px; }
+
+    .toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-110px);
+      background: rgba(12, 14, 28, 0.96); backdrop-filter: blur(16px);
+      border: 1px solid rgba(34,211,238,0.52); color: #fff;
+      padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.75); z-index: 120;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 12px; }
+      .nav-left { width: 100%; }
+      .top-right { width: 100%; justify-content: space-between; }
+      .container { padding: 14px 12px; gap: 14px; }
+      .net-card { padding: 15px 14px; border-radius: 19px; }
+      .custom-row { flex-direction: column; align-items: stretch; }
+      .custom-input { min-width: 0; width: 100%; }
+      .apply-btn { width: 100%; min-height: 44px; }
+      .qr-card { padding: 20px 15px; border-radius: 22px; }
+      .qr-pad { padding: 11px; }
+      .qr-pad svg { width: min(220px, 64vw); height: min(220px, 64vw); }
+      .qr-actions { grid-template-columns: 1fr; }
+      .hub-strip { padding: 18px 14px; justify-content: center; text-align: center; }
+      .hub-left { justify-content: center; }
+      .hub-actions { width: 100%; }
+      .hub-actions .q-btn { flex: 1; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #090b12 !important; padding: 0; }
+      .topbar, .net-card, .qr-actions, .tips-card, .hub-actions { display: none !important; }
+      .qr-card, .hub-strip { background: #ffffff !important; border: 2px solid #cbd5e1 !important; box-shadow: none !important; break-inside: avoid; }
+      .qr-card h2, .hub-strip h3 { color: #090b12 !important; }
+      .url-box { background: #f1f5f9 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-left">
+        <a class="back-btn" href="index.html">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Home Hub</span>
+        </a>
+        <div class="brand-mark" style="width:36px;height:36px;"><img src="/icons/icon-192.png" alt="Namma Bus Logo" class="brand-logo-img" /></div>
+        <div class="title-grp">
+          <h1>Namma Bus — Mobile QR Codes</h1>
+          <small>Auto-synced to your laptop's live server IP</small>
+        </div>
+      </div>
+      <div class="top-right">
+        <span id="serverStatusPill" class="live-pill"><span class="live-dot"></span><span id="serverStatusText">Detecting Laptop IP...</span></span>
+        <button type="button" class="print-btn" onclick="refreshNetwork(true)">↻ Refresh IP</button>
+        <button type="button" class="print-btn" onclick="window.print()">🖨 Print Poster</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="live-clock-strip"><span class="live-clock-pill"><span class="live-clock-dot"></span><span data-live-clock="full">Loading IST Date &amp; Time...</span></span></div>
+
+  <main class="container">
+    <section class="net-card">
+      <div class="net-head">
+        <span class="net-title">Custom Public URL or Active Server Address (Render HTTPS / Local LAN)</span>
+        <div id="ipPills" class="net-pills"></div>
+      </div>
+      <div class="custom-row">
+        <input id="baseUrlInput" class="custom-input" type="url" placeholder="Custom Public URL (e.g. https://namma-bus.onrender.com) or auto LAN IP" />
+        <button type="button" class="apply-btn" onclick="applyCustomBase()">Update QR Codes</button>
+      </div>
+      <div id="localhostWarn" class="warn-box"></div>
+    </section>
+
+    <section class="qr-grid">
+      <!-- STUDENT APP QR CARD -->
+      <article class="qr-card student">
+        <span class="qr-role-pill">Passengers &amp; Students</span>
+        <h2>Student App QR Code</h2>
+        <p class="qr-desc">Scan with any mobile camera to open Namma Bus Passenger App live while your laptop server is running.</p>
+        <div id="studentQrBox" class="qr-pad"></div>
+        <div id="studentUrlText" class="url-box">Loading...</div>
+        <div class="qr-actions">
+          <button type="button" class="q-btn primary" onclick="downloadQrPng('student')">⬇ Download Print-Ready PNG</button>
+          <button type="button" class="q-btn" onclick="copyQrUrl('student')">📋 Copy Link</button>
+        </div>
+      </article>
+
+      <!-- DRIVER APP QR CARD -->
+      <article class="qr-card driver">
+        <span class="qr-role-pill">Drivers &amp; Conductors</span>
+        <h2>Driver Portal QR Code</h2>
+        <p class="qr-desc">Scan on the driver or conductor's phone to open the hands-free Start/End Trip portal immediately.</p>
+        <div id="driverQrBox" class="qr-pad"></div>
+        <div id="driverUrlText" class="url-box">Loading...</div>
+        <div class="qr-actions">
+          <button type="button" class="q-btn primary" onclick="downloadQrPng('driver')">⬇ Download Print-Ready PNG</button>
+          <button type="button" class="q-btn" onclick="copyQrUrl('driver')">📋 Copy Link</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- HOME HUB QR STRIP -->
+    <section class="hub-strip">
+      <div class="hub-left">
+        <div id="hubQrBox" class="hub-qr-pad"></div>
+        <div>
+          <span class="qr-role-pill" style="background:rgba(16,185,129,0.14);color:#6ee7b7;border:1px solid rgba(16,185,129,0.36);display:inline-block;margin-bottom:8px;">All-in-One Hub</span>
+          <h3 style="font-size:19px;font-weight:700;margin-bottom:4px;">Namma Bus Home Hub QR</h3>
+          <div id="hubUrlText" class="mono" style="font-size:12.5px;color:#cbd5e1;word-break:break-all;">Loading...</div>
+        </div>
+      </div>
+      <div class="hub-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="q-btn primary" onclick="downloadQrPng('hub')">⬇ Download Print-Ready PNG</button>
+        <button type="button" class="q-btn" onclick="copyQrUrl('hub')">📋 Copy Link</button>
+      </div>
+    </section>
+
+    <section class="tips-card">
+      <div class="tips-title">How Automatic Mobile Scanning Works</div>
+      <div class="tips-list">
+        <div class="tip-item"><strong>1. Same Wi-Fi or Mobile Hotspot</strong>Connect your phone and laptop to the same Wi-Fi network (or turn on your phone's Mobile Hotspot and connect your laptop to it).</div>
+        <div class="tip-item"><strong>2. Keep Server Running</strong>Run <code>node server.js</code> on your laptop. This page automatically picks up your laptop's active Wi-Fi/Hotspot IP address.</div>
+        <div class="tip-item"><strong>3. Scan &amp; Open Instantly</strong>Point your phone camera at the Student QR or Driver QR above. To save to your phone Home Screen on local Wi-Fi HTTP, tap Chrome <strong>⋮ → Add to Home screen → Create shortcut</strong> (full PWA <em>Install</em> requires HTTPS).</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const { escHtml, safeGetStorage, safeSetStorage } = window.WIMBData;
+    const QR = window.NammaQR;
+    const STORAGE_QR_BASE = 'wimb_qr_custom_base_v1';
+
+    let detectedInterfaces = [];
+    let serverPort = 3000;
+    let activeBaseUrl = '';
+    let currentUrls = { student: '', driver: '', hub: '' };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function normalizeBase(raw) {
+      let s = String(raw || '').trim().replace(/\/+$/, '');
+      if (s && !/^https?:\/\//i.test(s)) s = 'http://' + s;
+      return s;
+    }
+
+    function renderAllQrs(baseUrl) {
+      const clean = normalizeBase(baseUrl);
+      activeBaseUrl = clean;
+      document.getElementById('baseUrlInput').value = clean;
+
+      const warnEl = document.getElementById('localhostWarn');
+      const isLocalhostUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(clean);
+      const isPrivateLanUrl = /^https?:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[0-1])\.)/i.test(clean);
+      if (isLocalhostUrl) {
+        warnEl.innerHTML = '<strong>Localhost Warning:</strong> <code>localhost</code> only opens on this laptop and will NOT work on mobile phones or printed posters. Connect to Wi-Fi/Hotspot and click <strong>↻ Refresh IP</strong>, or enter your public Render <code>https://...</code> URL above.';
+        warnEl.classList.add('show');
+      } else if (isPrivateLanUrl) {
+        warnEl.innerHTML = '<strong>Local Network IP Warning:</strong> This QR uses a temporary local IP (<code>' + escHtml(clean) + '</code>). It works great for live hotspot demos, but <strong>do not print a local IP on an A1/A0 poster</strong>—enter your permanent public <code>https://...</code> Render URL above before downloading print PNGs.';
+        warnEl.classList.add('show');
+      } else {
+        warnEl.classList.remove('show');
+      }
+
+      currentUrls = {
+        student: clean + '/student.html',
+        driver: clean + '/driver.html',
+        hub: clean + '/'
+      };
+
+      try {
+        document.getElementById('studentQrBox').innerHTML = QR.renderSvg(currentUrls.student, { pxSize: 232, quiet: 4 });
+        document.getElementById('driverQrBox').innerHTML = QR.renderSvg(currentUrls.driver, { pxSize: 232, quiet: 4 });
+        document.getElementById('hubQrBox').innerHTML = QR.renderSvg(currentUrls.hub, { pxSize: 112, quiet: 4 });
+      } catch (err) {
+        showToast('QR generation error: ' + err.message);
+      }
+
+      document.getElementById('studentUrlText').textContent = currentUrls.student;
+      document.getElementById('driverUrlText').textContent = currentUrls.driver;
+      document.getElementById('hubUrlText').textContent = currentUrls.hub;
+      renderIpPills();
+    }
+
+    function renderIpPills() {
+      const wrap = document.getElementById('ipPills');
+      if (!detectedInterfaces.length) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = detectedInterfaces.map((iface) => {
+        const candidate = `http://${iface.address}:${serverPort}`;
+        const isActive = activeBaseUrl.toLowerCase() === candidate.toLowerCase();
+        const label = iface.isVirtual ? `${iface.address} (${iface.name})` : `${iface.address} • ${iface.name}`;
+        return `<button type="button" class="ip-pill ${isActive ? 'active' : ''}" data-base="${escHtml(candidate)}">${escHtml(label)}</button>`;
+      }).join('');
+      wrap.querySelectorAll('.ip-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const b = btn.getAttribute('data-base');
+          safeSetStorage(STORAGE_QR_BASE, '');
+          renderAllQrs(b);
+          showToast('Switched QR codes to ' + b);
+        });
+      });
+    }
+
+    window.applyCustomBase = function() {
+      const val = normalizeBase(document.getElementById('baseUrlInput').value);
+      if (!val) return showToast('Enter a valid URL like http://192.168.43.105:3000');
+      safeSetStorage(STORAGE_QR_BASE, val);
+      renderAllQrs(val);
+      showToast('QR codes updated ✓');
+    };
+
+    window.copyQrUrl = async function(kind) {
+      const u = currentUrls[kind];
+      if (!u) return;
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(u);
+          showToast('Copied ' + u);
+        } else {
+          showToast(u);
+        }
+      } catch (_) {
+        showToast(u);
+      }
+    };
+
+    window.downloadQrPng = function(kind) {
+      const u = currentUrls[kind];
+      if (!u) return;
+      const meta = {
+        student: {
+          title: 'Student & Passenger App',
+          subtitle: 'Scan to track Mangaluru buses live',
+          accent: '#22d3ee',
+          badge: 'STUDENT APP • SCAN CAMERA',
+          file: 'namma-bus-student-qr.png'
+        },
+        driver: {
+          title: 'Driver & Conductor Portal',
+          subtitle: 'Scan for hands-free Start / End Trip controls',
+          accent: '#a855f7',
+          badge: 'CREW PORTAL • SCAN CAMERA',
+          file: 'namma-bus-driver-qr.png'
+        },
+        hub: {
+          title: 'Namma Bus Home Hub',
+          subtitle: 'Scan to choose Student App or Driver Portal',
+          accent: '#10b981',
+          badge: 'HOME HUB • SCAN CAMERA',
+          file: 'namma-bus-hub-qr.png'
+        }
+      }[kind];
+      if (!meta) return;
+      const dataUrl = QR.renderPrintPngDataUrl({ text: u, title: meta.title, subtitle: meta.subtitle });
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = meta.file;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Downloaded ' + meta.file + ' ✓');
+    };
+
+    window.refreshNetwork = async function(manual) {
+      const pill = document.getElementById('serverStatusPill');
+      const stTxt = document.getElementById('serverStatusText');
+      const isPublicHost = (location.protocol === 'https:' || (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)));
+
+      try {
+        const res = await fetch('/api/network-info', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const info = await res.json();
+        serverPort = info.port || 3000;
+        detectedInterfaces = Array.isArray(info.interfaces) ? info.interfaces : [];
+
+        pill.className = 'live-pill';
+        const savedCustom = normalizeBase(safeGetStorage(STORAGE_QR_BASE, ''));
+        let chosen = '';
+        if (savedCustom && !manual) {
+          chosen = savedCustom;
+        } else if (info.isPublicHost && info.publicOrigin) {
+          chosen = info.publicOrigin;
+        } else if (isPublicHost) {
+          chosen = location.origin;
+        } else if (info.recommendedBase) {
+          chosen = info.recommendedBase;
+        } else if (info.primaryIp) {
+          chosen = `http://${info.primaryIp}:${serverPort}`;
+        } else {
+          chosen = location.origin || `http://localhost:${serverPort}`;
+        }
+
+        if (manual) safeSetStorage(STORAGE_QR_BASE, '');
+        stTxt.textContent = info.isPublicHost
+          ? `PUBLIC CLOUD LIVE • HTTPS`
+          : (info.primaryIp ? `SERVER LIVE • ${info.primaryIp}:${serverPort}` : 'SERVER LIVE');
+        renderAllQrs(chosen);
+        if (manual) showToast('Refreshed laptop network IP ✓');
+      } catch (_) {
+        pill.className = 'live-pill warn';
+        stTxt.textContent = 'Run node server.js on laptop';
+        const fallback = normalizeBase(safeGetStorage(STORAGE_QR_BASE, '')) || (location.protocol.startsWith('http') ? location.origin : 'http://192.168.1.10:3000');
+        renderAllQrs(fallback);
+      }
+    };
+
+    document.getElementById('baseUrlInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); applyCustomBase(); }
+    });
+
+    window.addEventListener('pagehide', () => {});
+    refreshNetwork(false);
+    setInterval(() => refreshNetwork(false), 15000);
+  })();
+  </script>
+</body>
+</html>

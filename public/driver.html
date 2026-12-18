@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Namma Bus" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>Namma Bus — Crew Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ui-theme.css" />
+  <script src="shared-data.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      -webkit-font-smoothing: antialiased;
+    }
+    button { cursor: pointer; font-family: inherit; transition: transform 0.14s cubic-bezier(0.22,1,0.36,1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+    button:active { transform: scale(0.96); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar { position: sticky; top: 0; z-index: 60; padding: 13px 16px; }
+    .topbar-inner { max-width: 700px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: var(--grad-primary);
+      display: flex; align-items: center; justify-content: center; color: #ffffff; flex-shrink: 0;
+      box-shadow: 0 8px 22px -6px rgba(139, 92, 246, 0.65);
+    }
+    .brand h1 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .top-actions { display: flex; align-items: center; gap: 7px; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7.5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.045); color: var(--text-soft);
+    }
+    .pill-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(34,211,238,0.12); }
+    .pill-btn.live { border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.12); color: #6ee7b7; }
+    .pill-btn.offline { border-color: rgba(251,191,36,0.48); background: rgba(251,191,36,0.14); color: #fde68a; }
+    .pill-btn.icon-only { padding: 7px 9px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    .container { max-width: 700px; margin: 0 auto; padding: 22px 16px; }
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 22px; padding: 22px; margin-bottom: 16px;
+    }
+    .login-view .card { overflow: visible; }
+    .card::before {
+      content: ""; position: absolute; top: 0; left: 26px; right: 26px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amethyst), var(--cyan), transparent);
+      opacity: 0.65; pointer-events: none;
+    }
+    .card h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .card p.sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; line-height: 1.55; }
+
+    /* Role Selector */
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .role-btn {
+      padding: 13.5px 12px; border-radius: 15px; border: 1.5px solid var(--border);
+      background: rgba(255,255,255,0.035); color: var(--muted); font-size: 14px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .role-btn.active {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(6,182,212,0.18));
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(34,211,238,0.14);
+    }
+
+
+    .form-group { margin-bottom: 14px; position: relative; z-index: 1; min-width: 0; }
+    .form-group:focus-within, .form-group.dd-open { z-index: 80; }
+    .input-wrap { position: relative; }
+    .input-wrap .input.has-clear { padding-right: 38px; }
+    .drv-clear-x {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.08); color: var(--muted); font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .drv-clear-x:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 6px; }
+    .input {
+      width: 100%; background: rgba(7, 8, 16, 0.74); border: 1.5px solid rgba(255,255,255,0.09);
+      color: var(--text); border-radius: 15px; padding: 12.5px 15px; font-family: inherit;
+      font-size: 14.5px; font-weight: 600; outline: none;
+    }
+    .input:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(34,211,238,0.14); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+
+    .suggest-box {
+      position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 999;
+      background: #0d1324;
+      border: 1.5px solid rgba(56,189,248,0.48); border-radius: 15px;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.85); max-height: 265px; overflow-y: auto; display: none;
+    }
+    .suggest-box.open { display: block; }
+    .suggest-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8.5px 13px; border-bottom: 1px solid var(--border);
+      font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+      position: sticky; top: 0; background: #0d1324; z-index: 2;
+    }
+    .suggest-close {
+      border: 1px solid var(--border-strong); background: rgba(255,255,255,0.06); color: #cbd5e1;
+      border-radius: 8px; padding: 3px 9px; font-size: 11px; font-weight: 700;
+    }
+    .suggest-item {
+      padding: 12px 14px; min-height: 52px; border-bottom: 1px solid var(--border);
+      cursor: pointer; font-size: 13.5px; font-weight: 700; touch-action: pan-y;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover { background: rgba(37,99,235,0.18); }
+    .suggest-sub { font-size: 11.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .suggest-pill {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 800;
+      padding: 3.5px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+      background: rgba(37,99,235,0.22); color: #93c5fd; border: 1px solid rgba(56,189,248,0.34);
+    }
+    .suggest-pill.warn { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.38); }
+    .suggest-pill.danger { background: rgba(244,63,94,0.20); color: #fecdd3; border-color: rgba(244,63,94,0.40); }
+    .suggest-pill.ok { background: rgba(16,185,129,0.18); color: #6ee7b7; border-color: rgba(16,185,129,0.36); }
+
+    .primary-cta {
+      width: 100%; padding: 15.5px; border-radius: 16px; border: none;
+      background: linear-gradient(110deg, #7c3aed 0%, #8b5cf6 38%, #06b6d4 100%);
+      color: #ffffff; font-size: 15px; font-weight: 800;
+      box-shadow: 0 14px 30px -10px rgba(139, 92, 246, 0.55), 0 6px 18px -8px rgba(6, 182, 212, 0.45);
+    }
+    .primary-cta:hover { filter: brightness(1.07); }
+    .err-msg {
+      background: rgba(244,63,94,0.13); border: 1px solid rgba(244,63,94,0.38); color: #fecdd3;
+      padding: 11px 13px; border-radius: 13px; font-size: 12.5px; font-weight: 700; margin-bottom: 13px; display: none;
+    }
+
+    /* Dashboard */
+    .dashboard { display: none; }
+    .dashboard.open { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .login-view.hidden { display: none; }
+
+    .queue-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.4);
+      color: #fde68a; border-radius: 15px; padding: 11px 14px; margin-bottom: 16px; font-size: 12px;
+    }
+    .queue-banner.show { display: flex; }
+
+    .trip-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+    .trip-bus { font-size: 21px; font-weight: 700; letter-spacing: -0.025em; }
+    .trip-route { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .logout-btn {
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border-strong); color: var(--text-soft);
+      padding: 8.5px 14px; border-radius: 12px; font-size: 12px; font-weight: 700;
+    }
+    .logout-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(34,211,238,0.12); }
+
+    .big-trip-btn {
+      width: 100%; padding: 16.5px; border-radius: 17px; border: none; font-size: 15.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .big-trip-btn.start { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 12px 28px rgba(16,185,129,0.38); }
+    .big-trip-btn.stop { background: linear-gradient(135deg, #f43f5e, #be123c); color: #fff; box-shadow: 0 12px 28px rgba(244,63,94,0.38); }
+
+    .stop-display {
+      background: rgba(7, 8, 16, 0.72); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 18px; padding: 17px; margin: 16px 0;
+    }
+    .stop-now-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--cyan); }
+    .stop-now-name { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; margin: 4px 0 2px; }
+    .stop-now-sub { font-size: 12.5px; color: var(--muted); }
+    .progress-track { height: 8px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; margin-top: 13px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--amethyst), var(--cyan)); box-shadow: 0 0 12px rgba(34,211,238,0.65); transition: width 0.45s ease; }
+
+    .auto-track-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 15px; border-radius: 15px;
+      background: linear-gradient(135deg, rgba(6,182,212,0.10), rgba(139,92,246,0.10));
+      border: 1px solid rgba(34,211,238,0.28);
+      margin-bottom: 14px;
+    }
+    .auto-track-bar.standby {
+      background: rgba(255,255,255,0.03);
+      border-color: var(--border);
+    }
+    .auto-track-left { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 700; color: #cffafe; }
+    .auto-track-bar.standby .auto-track-left { color: var(--muted); }
+    .auto-pulse-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: autoPulse 1.8s infinite;
+    }
+    .auto-track-bar.standby .auto-pulse-dot { background: #64748b; animation: none; box-shadow: none; }
+    @keyframes autoPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .auto-track-tag {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.34);
+    }
+    .auto-track-bar.standby .auto-track-tag {
+      background: rgba(148,163,184,0.10); color: #94a3b8; border-color: rgba(148,163,184,0.22);
+    }
+
+    .auto-stops-strip {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: thin; scrollbar-color: rgba(139,92,246,0.35) transparent;
+    }
+    .auto-stop-pill {
+      flex-shrink: 0; padding: 7px 11px; border-radius: 11px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .auto-stop-pill.departed { color: #67e8f9; border-color: rgba(34,211,238,0.28); background: rgba(34,211,238,0.08); }
+    .auto-stop-pill.current { color: #ffffff; border-color: #10b981; background: rgba(16,185,129,0.20); box-shadow: 0 0 14px -4px rgba(16,185,129,0.5); }
+    .auto-stop-pill.next { color: #fde68a; border-color: rgba(245,158,11,0.38); background: rgba(245,158,11,0.10); }
+    .auto-stop-pill.dest { color: #e9d5ff; border-color: rgba(168,85,247,0.42); background: rgba(168,85,247,0.12); }
+
+    .section-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #c4b5fd; margin-bottom: 13px; }
+    .reason-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 13px; }
+    .reason-btn {
+      padding: 12.5px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: rgba(255,255,255,0.035); color: var(--text-soft); font-size: 13px; font-weight: 700; text-align: left;
+    }
+    .reason-btn.active { border-color: var(--rose); background: rgba(244,63,94,0.18); color: #fecdd3; }
+    .reason-btn.ok.active { border-color: var(--emerald); background: rgba(16,185,129,0.18); color: #6ee7b7; }
+
+    .dur-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 13px; }
+    .dur-chip {
+      flex: 1; min-width: 58px; padding: 9.5px 6px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.035); color: var(--muted);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    }
+    .dur-chip.active { border-color: var(--amber); background: rgba(251,191,36,0.2); color: #fde68a; }
+
+    .crowd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .crowd-btn {
+      padding: 12.5px 6px; border-radius: 13px; border: 1.5px solid var(--border);
+      background: rgba(255,255,255,0.035); color: var(--muted); font-size: 13px; font-weight: 800;
+    }
+    .crowd-btn.active { border-color: var(--cyan); background: rgba(34,211,238,0.18); color: #fff; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(3,4,10,0.82); backdrop-filter: blur(12px); align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #0d0f1d; border: 1px solid rgba(139,92,246,0.36); box-shadow: 0 28px 68px rgba(0,0,0,0.85); border-radius: 24px; padding: 24px; max-width: 430px; width: 100%; }
+    .modal h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .modal p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.55; }
+
+    .toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-110px);
+      background: rgba(12, 14, 28, 0.96); backdrop-filter: blur(16px);
+      border: 1px solid rgba(34,211,238,0.52); color: #fff;
+      padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.75); z-index: 120;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); pointer-events: none; max-width: 92vw; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Crew Chatbot */
+    .chat-fab {
+      position: fixed; right: 18px; bottom: 22px; z-index: 90;
+      height: 52px; padding: 0 19px 0 15px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: var(--grad-primary);
+      color: #ffffff; font-size: 13.5px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 14px 32px -6px rgba(139, 92, 246, 0.58), 0 6px 18px -6px rgba(6, 182, 212, 0.48);
+    }
+    .chat-fab.hidden { transform: scale(0.85); opacity: 0; pointer-events: none; }
+    .chat-drawer {
+      position: fixed; right: 16px; bottom: 16px; z-index: 95;
+      width: min(390px, calc(100vw - 32px)); height: min(530px, calc(100vh - 92px));
+      background: rgba(10, 12, 23, 0.97); backdrop-filter: blur(24px);
+      border: 1px solid rgba(139,92,246,0.42); border-radius: 24px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.85); display: none; flex-direction: column; overflow: hidden;
+    }
+    .chat-drawer.open { display: flex; }
+    .chat-header { padding: 14px 16px; background: linear-gradient(135deg, rgba(139,92,246,0.16), rgba(6,182,212,0.12)); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .chat-head-left { display: flex; align-items: center; gap: 10px; }
+    .chat-avatar { width: 36px; height: 36px; border-radius: 11px; background: var(--grad-primary); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .chat-title { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; }
+    .chat-status { font-size: 11px; color: var(--muted); }
+    .chat-close-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text-soft); font-size: 18px; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-msg { max-width: 86%; padding: 10.5px 14px; border-radius: 16px; font-size: 13px; line-height: 1.52; }
+    .chat-msg.bot { align-self: flex-start; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); }
+    .chat-msg.user { align-self: flex-end; background: var(--grad-primary); color: #ffffff; font-weight: 700; }
+    .chat-msg ul { margin: 5px 0 2px 16px; }
+    .chat-quick-bar { padding: 8px 12px; border-top: 1px solid var(--border); display: flex; gap: 6px; overflow-x: auto; }
+    .chat-chip { flex-shrink: 0; padding: 6.5px 11px; border-radius: 999px; border: 1px solid rgba(139,92,246,0.34); background: rgba(139,92,246,0.12); color: #e2e8f0; font-size: 11px; font-weight: 700; }
+    .chat-input-row { padding: 10px 12px 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+    .chat-input { flex: 1; background: rgba(255,255,255,0.045); border: 1px solid var(--border-strong); color: var(--text); border-radius: 13px; padding: 9.5px 13px; font-family: inherit; font-size: 13px; outline: none; }
+    .chat-mic-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid rgba(34,211,238,0.4); background: rgba(34,211,238,0.12); color: #a5f3fc; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .chat-mic-btn.listening { background: rgba(244,63,94,0.22); border-color: var(--rose); color: #fecdd3; }
+    .chat-send-btn { width: 40px; height: 40px; border-radius: 12px; border: none; background: var(--grad-primary); color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 12px; }
+      .brand-mark { width: 35px; height: 35px; border-radius: 11px; }
+      .brand h1 { font-size: 15.5px; }
+      .brand small { font-size: 10px; }
+      .pill-btn { padding: 6.5px 10px; font-size: 11px; }
+
+      .container { padding: 14px 12px; }
+      .card { padding: 18px 14px; border-radius: 20px; margin-bottom: 14px; }
+      .card h2 { font-size: 19px; }
+      .topbar-inner { gap: 8px; }
+      .top-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
+      .two-col { grid-template-columns: 1fr; gap: 0; }
+      .suggest-box { max-height: min(290px, 44vh); }
+      .trip-header { flex-direction: column; align-items: stretch; gap: 10px; }
+      .logout-btn { width: 100%; text-align: center; padding: 10px; }
+      .trip-bus { font-size: 18.5px; }
+      .stop-now-name { font-size: 19px; }
+      .auto-track-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+      .reason-grid { grid-template-columns: 1fr; gap: 8px; }
+      .crowd-grid { grid-template-columns: 1fr; gap: 8px; }
+
+      .chat-fab { right: 12px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); height: 48px; z-index: 88; }
+      .chat-drawer {
+        left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        width: auto; height: min(500px, calc(100dvh - 82px));
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <button type="button" id="menuToggleBtn" class="pill-btn drv-menu-trigger" style="display:none;" onclick="toggleDriverDrawer(true)" aria-label="Open Driver Menu">☰ Menu</button>
+        <a class="brand" href="index.html" title="Back to Home Hub">
+        <div class="brand-mark"><img src="/icons/icon-192.png" alt="Namma Bus Logo" class="brand-logo-img" /></div>
+        <div>
+          <h1 id="appTitle">Namma Bus Crew</h1>
+          <small id="appSub">Driver &amp; Conductor Control</small>
+        </div>
+      </a>
+      </div>
+      <div class="top-actions">
+        <span id="drvSyncPill" class="pill-btn live" title="Server Sync Status"><span class="dot"></span><span id="drvSyncText">Connecting...</span></span>
+        <button id="installAppBtn" class="pill-btn install-pill" onclick="triggerPwaInstall()" title="Install or Add Shortcut">⬇ Install</button>
+        <button id="sunlightBtn" class="pill-btn icon-only" onclick="toggleSunlightMode()" title="Outdoor Sunlight Mode" aria-label="Toggle Sunlight Mode">☀️</button>
+        <button id="largeTextBtn" class="pill-btn icon-only" onclick="toggleLargeText()" title="Large Text Mode" aria-label="Toggle Large Text">A+</button>
+        <button id="langBtn" class="pill-btn" onclick="toggleLang()">ಕನ್ನಡ</button>
+        <button class="pill-btn" onclick="openServerModal()" title="Set Backend Server URL">Set Backend</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="live-clock-strip"><span class="live-clock-pill"><span class="live-clock-dot"></span><span data-live-clock="full">Loading IST Date &amp; Time...</span></span></div>
+
+  <main class="container">
+
+
+    <!-- ==================== CREW LOGIN ==================== -->
+    <section id="loginView" class="login-view">
+      <div class="card">
+        <h2 id="loginHeading">Verified Crew Portal</h2>
+        <p class="sub" id="loginSub">Tap <strong>Driver / Conductor Name</strong> to pick from suggestions and auto-fill all details instantly, or enter new crew details.</p>
+
+        <div class="auth-mode-tabs" role="tablist">
+          <button type="button" id="tabRegister" class="auth-tab-btn active" onclick="setAuthMode('register')">✅ Verify &amp; Create Passkey</button>
+          <button type="button" id="tabSignin" class="auth-tab-btn" onclick="setAuthMode('signin')">🔐 Sign In (Saved Key)</button>
+        </div>
+
+        <div id="registerNameFirstWrap">
+          <div class="role-grid">
+            <button type="button" id="roleDriver" class="role-btn active" onclick="selectRole('Driver')">Driver</button>
+            <button type="button" id="roleConductor" class="role-btn" onclick="selectRole('Conductor')">Conductor</button>
+          </div>
+
+          <div class="two-col">
+            <div class="form-group" id="fgCrewName">
+              <label id="lblName">Driver / Conductor Name</label>
+              <div class="input-wrap">
+                <input id="crewName" class="input has-clear" type="text" autocomplete="off" placeholder="Search or tap driver / conductor name..." />
+                <button type="button" class="drv-clear-x" onclick="clearCrewNameField()" aria-label="Clear Name">×</button>
+              </div>
+              <div id="crewNameSuggest" class="suggest-box"></div>
+            </div>
+            <div class="form-group">
+              <label id="lblPhone">Phone Number (10 digits)</label>
+              <input id="crewPhone" class="input mono" type="tel" maxlength="10" placeholder="10-digit mobile number" />
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-group" id="fgCrewUser">
+            <label>Permanent Crew Username</label>
+            <div class="input-wrap">
+              <input id="crewUsername" class="input mono has-clear" type="text" autocomplete="off" placeholder="Search saved username or create new..." />
+              <button type="button" class="drv-clear-x" onclick="clearCrewUserField()" aria-label="Clear Username">×</button>
+            </div>
+            <div id="crewUserSuggest" class="suggest-box"></div>
+          </div>
+          <div class="form-group">
+            <label>Permanent Passkey (Password)</label>
+            <input id="crewPasskey" class="input mono" type="password" autocomplete="current-password" placeholder="Enter passkey (min 4 chars)" />
+          </div>
+        </div>
+
+        <div id="registerFieldsWrap">
+          <div class="form-group">
+            <label>Confirm Permanent Passkey</label>
+            <input id="crewPasskeyConfirm" class="input mono" type="password" autocomplete="new-password" placeholder="Re-enter your passkey to verify" />
+          </div>
+
+          <div class="two-col">
+            <div class="form-group">
+              <label id="lblBusNo">Bus Number</label>
+              <input id="busNumber" class="input mono" type="text" placeholder="Vehicle registration number" />
+            </div>
+            <div class="form-group">
+              <label id="lblRouteNo">Route No. (Optional)</label>
+              <input id="routeNo" class="input mono" type="text" placeholder="Route number (optional)" />
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="form-group">
+              <label id="lblStart">Route Start Point</label>
+              <input id="routeFrom" class="input" type="text" autocomplete="off" placeholder="Search start stop..." />
+              <div id="routeFromSuggest" class="suggest-box"></div>
+            </div>
+            <div class="form-group">
+              <label id="lblEnd">Route End Point</label>
+              <input id="routeTo" class="input" type="text" autocomplete="off" placeholder="Search end stop..." />
+              <div id="routeToSuggest" class="suggest-box"></div>
+            </div>
+          </div>
+
+          <label class="verify-box">
+            <input type="checkbox" id="crewVerifyCheck" checked />
+            <span><strong>Verify Crew &amp; Bus Details:</strong> I confirm this bus number and route are accurate and want to save my permanent Username &amp; Passkey.</span>
+          </label>
+        </div>
+
+        <div id="loginError" class="err-msg"></div>
+        <button id="authSubmitBtn" class="primary-cta" onclick="submitLogin()">Verify, Save Passkey &amp; Open Trip Controls →</button>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE TRIP DASHBOARD (INTERACTIVE APP PORTAL) ==================== -->
+    <section id="dashboard" class="dashboard">
+      <!-- TOP APP BAR QUICK MENU INSIDE DASHBOARD -->
+      <div class="drv-identity-strip">
+        <div class="drv-id-left">
+          <div style="min-width:0;">
+            <div class="trip-bus" id="dashBusTitle" style="font-size:18px;">Route 12A • KA-19-D-4182</div>
+            <div class="trip-route" id="dashMeta">Driver • Polali → State Bank</div>
+            <div id="dashVerifiedBadge" class="session-badge">✓ Verified Crew • Persistent Session</div>
+          </div>
+        </div>
+        <div class="drv-id-actions">
+          <button type="button" id="dashProfileAvatarBtn" class="drv-corner-avatar" style="display:none;" onclick="switchDriverSection('profile')" title="Driver Profile Picture">
+            <img id="dashProfileAvatar" src="" alt="Driver Profile" />
+          </button>
+          <button type="button" class="logout-btn" onclick="logoutCrew()">🚪 Log Out</button>
+        </div>
+      </div>
+
+      <div class="drv-quick-nav" role="tablist" aria-label="Driver Portal Sections">
+        <button type="button" id="qnavHome" class="drv-qnav-btn active" onclick="switchDriverSection('home')">🏠 Home</button>
+        <button type="button" id="qnavSchedule" class="drv-qnav-btn" onclick="switchDriverSection('schedule')">📅 Schedule</button>
+        <button type="button" id="qnavBusphoto" class="drv-qnav-btn" onclick="switchDriverSection('busphoto')">🚌 Bus Image</button>
+        <button type="button" id="qnavProfile" class="drv-qnav-btn" onclick="switchDriverSection('profile')">👤 Profile</button>
+      </div>
+
+      <!-- ==================== SUB-VIEW 1: HOME DASHBOARD ==================== -->
+      <div id="drvViewHome" class="drv-subview active">
+        <div class="card">
+          <div class="drv-kpi-grid" aria-label="Driver Live Telemetry">
+            <div class="drv-kpi-tile">
+              <div class="drv-kpi-lbl">Location Mode</div>
+              <div id="kpiModeVal" class="drv-kpi-val ok">Auto GPS</div>
+            </div>
+            <div class="drv-kpi-tile">
+              <div class="drv-kpi-lbl">Schedule</div>
+              <div id="kpiSchedVal" class="drv-kpi-val ok">On Time</div>
+            </div>
+            <div class="drv-kpi-tile">
+              <div class="drv-kpi-lbl">Stops Left</div>
+              <div id="kpiStopsLeftVal" class="drv-kpi-val">0 / 11</div>
+            </div>
+            <div class="drv-kpi-tile">
+              <div class="drv-kpi-lbl">AI Corridor</div>
+              <div id="kpiAiVal" class="drv-kpi-val ok">Smooth</div>
+            </div>
+          </div>
+
+          <button id="tripToggleBtn" class="big-trip-btn start" onclick="toggleTrip()">▶ START TRIP (GO LIVE)</button>
+
+          <div class="stop-display">
+            <div class="stop-now-label" id="dashPosLabel">AUTOMATIC STATION TRACKING</div>
+            <div class="stop-now-name" id="dashStopName">Waiting to Start</div>
+            <div class="stop-now-sub" id="dashStopNext">Tap START TRIP above — auto-GPS or tap any stop below to override</div>
+            <div class="progress-track"><div id="dashProgFill" class="progress-fill" style="width:4%;"></div></div>
+          </div>
+
+          <div class="gps-mode-row" role="tablist" aria-label="Location Tracking Mode">
+            <button type="button" id="btnModeAuto" class="gps-mode-btn active" onclick="setLocationMode('auto')">📡 Auto GPS Lock</button>
+            <button type="button" id="btnModeManual" class="gps-mode-btn" onclick="setLocationMode('manual')">🖐️ Manual Override</button>
+          </div>
+
+          <div id="autoTrackBar" class="auto-track-bar standby">
+            <div class="auto-track-left">
+              <span class="auto-pulse-dot"></span>
+              <span id="autoTrackDesc">Auto-GPS ready — tap any stop below anytime if GPS drops</span>
+            </div>
+            <span id="autoTrackTag" class="auto-track-tag">STANDBY</span>
+          </div>
+
+          <div class="drv-override-controls">
+            <button type="button" class="drv-ctrl-btn" onclick="manualStepStop(-1)">◀ Prev Stop</button>
+            <button type="button" class="drv-ctrl-btn primary" onclick="manualMoveAhead()">Move Ahead 🚌</button>
+            <button type="button" class="drv-ctrl-btn" onclick="manualStepStop(1)">Next Stop ▶</button>
+          </div>
+
+          <div class="tap-stop-hint">
+            <span>📍 Tap any station below to set location instantly (even if Auto-GPS drifts)</span>
+            <span id="overrideHoldText" class="mono" style="color:#67e8f9;"></span>
+          </div>
+          <div id="dashRouteStrip" class="auto-stops-strip" aria-label="Tap any station to set bus location"></div>
+
+          <div class="drv-util-row three-col">
+            <button type="button" id="btnStationaryToggle" class="drv-util-btn" onclick="toggleStationaryNow()">⏸ Not Moving</button>
+            <button type="button" class="drv-util-btn" onclick="announceNextStopPA()">🔊 Announce</button>
+            <button type="button" class="drv-util-btn" onclick="reverseDriverTrip()">🔄 Reverse</button>
+          </div>
+        </div>
+
+        <div class="card drv-ai-card" id="driverAiCard">
+          <div class="drv-ai-top">
+            <div class="section-title" style="margin-bottom:0;">🤖 AI Driver Co-Pilot</div>
+            <span id="drvAiRelBadge" class="ai-rel-badge">88% Reliable</span>
+          </div>
+          <div id="drvAiMsg" class="drv-ai-msg">Analyzing Mangaluru corridor congestion, monsoon risk &amp; live kNN trip history...</div>
+          <div id="drvAiActionWrap"></div>
+        </div>
+
+        <details class="card drv-fold-card" id="delayCardSection">
+          <summary class="drv-fold-summary">
+            <div class="drv-fold-left">
+              <span class="drv-fold-title">🚨 Delay &amp; Bus Crowd</span>
+              <span id="foldDelaySummarySub" class="drv-fold-sub">On Time • Seats Available</span>
+            </div>
+            <span class="drv-fold-chev">▾</span>
+          </summary>
+          <div class="drv-fold-body">
+            <div class="section-title" style="margin-top:4px;">Report Delay Reason &amp; Time</div>
+            <div class="reason-grid" id="reasonGrid">
+              <button type="button" class="reason-btn ok" data-reason="" onclick="clearTrafficAndBroadcast()">✓ Clear Traffic (On Time)</button>
+              <button type="button" class="reason-btn" data-reason="Bus Breakdown" onclick="pickReason('Bus Breakdown')">Bus Breakdown</button>
+              <button type="button" class="reason-btn" data-reason="Traffic Jam" onclick="pickReason('Traffic Jam')">Traffic Jam</button>
+              <button type="button" class="reason-btn" data-reason="Roadblock / Rain" onclick="pickReason('Roadblock / Rain')">Roadblock / Rain</button>
+              <button type="button" class="reason-btn" data-reason="Delayed Start" onclick="pickReason('Delayed Start')">Delayed Start</button>
+            </div>
+            <div class="dur-row" id="durRow">
+              <button type="button" class="dur-chip" data-mins="0" onclick="pickDelayMins(0)">0m</button>
+              <button type="button" class="dur-chip" data-mins="15" onclick="pickDelayMins(15)">+15m</button>
+              <button type="button" class="dur-chip" data-mins="30" onclick="pickDelayMins(30)">+30m</button>
+              <button type="button" class="dur-chip" data-mins="60" onclick="pickDelayMins(60)">+1 hr</button>
+              <button type="button" class="dur-chip" data-mins="120" onclick="pickDelayMins(120)">+2 hrs</button>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <input id="delayNoteInput" class="input" type="text" placeholder="Optional note (e.g. Spare bus arriving in 1 hr)" />
+            </div>
+            <button type="button" class="primary-cta" onclick="broadcastDelay()">Broadcast Delay Update to Students</button>
+
+            <div class="section-title" style="margin-top:18px;">Bus Crowd Status</div>
+            <div class="crowd-grid" id="crowdGrid">
+              <button type="button" class="crowd-btn" data-crowd="Seats Available" onclick="setCrowd('Seats Available')">Seats</button>
+              <button type="button" class="crowd-btn" data-crowd="Standing Room" onclick="setCrowd('Standing Room')">Standing</button>
+              <button type="button" class="crowd-btn" data-crowd="Full" onclick="setCrowd('Full')">Full</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="card drv-fold-card drv-service-card" id="serviceStatusCard">
+          <summary class="drv-fold-summary">
+            <div class="drv-fold-left">
+              <span class="drv-fold-title">🚫 Today's Service Status</span>
+              <span id="drvServiceBadge" class="drv-sch-badge live">Scheduled Today</span>
+            </div>
+            <span class="drv-fold-chev">▾</span>
+          </summary>
+          <div class="drv-fold-body">
+            <div id="drvNotRunningBanner" class="drv-notrun-banner" style="display:none;">
+              <div>
+                <strong>🚫 Bus Marked Not Going Today</strong>
+                <small id="drvNotRunningDetail">Passengers see "Not Scheduled Today" on their phones.</small>
+              </div>
+              <button type="button" class="drv-resume-btn" onclick="resumeTodayService()">✓ Resume Service</button>
+            </div>
+            <div id="drvNotRunningControls">
+              <p class="sub" style="margin-bottom:10px;">If this bus is cancelled or not scheduled today (holiday, maintenance, strike), pick a reason below so waiting students know immediately.</p>
+              <div class="reason-grid" id="notRunReasonGrid" style="margin-bottom:10px;">
+                <button type="button" class="reason-btn" data-nrr="Holiday / Sunday" onclick="pickNotRunReason('Holiday / Sunday')">Holiday / Sunday</button>
+                <button type="button" class="reason-btn" data-nrr="Maintenance / Repair" onclick="pickNotRunReason('Maintenance / Repair')">Maintenance / Repair</button>
+                <button type="button" class="reason-btn" data-nrr="No Driver / Crew" onclick="pickNotRunReason('No Driver / Crew')">No Driver / Crew</button>
+                <button type="button" class="reason-btn" data-nrr="Not Scheduled Today" onclick="pickNotRunReason('Not Scheduled Today')">Not Scheduled Today</button>
+              </div>
+              <div class="form-group" style="margin-bottom:10px;">
+                <input id="notRunNoteInput" class="input" type="text" placeholder="Optional note (e.g. Take Route 12A instead)" />
+              </div>
+              <button type="button" class="drv-cancel-today-btn" onclick="markNotRunningToday()">🚫 Mark Bus Not Going Today</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- ==================== SUB-VIEW 2: SCHEDULE & ROUTE TIMETABLE ==================== -->
+      <div id="drvViewSchedule" class="drv-subview" style="display:none;">
+        <div class="card">
+          <div class="drv-ai-top">
+            <div>
+              <h2 style="margin-bottom:2px;">📅 Route &amp; Shift Schedule</h2>
+              <p class="sub" id="schedSummarySub" style="margin-bottom:0;">Full corridor timetable with live stop progress</p>
+            </div>
+            <button type="button" class="drv-pill-act" onclick="reverseDriverTrip()">🔄 Reverse</button>
+          </div>
+          <div class="drv-kpi-grid" style="margin-top:14px;" id="schedKpiGrid">
+            <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Total Stops</div><div id="schedTotalStops" class="drv-kpi-val">14</div></div>
+            <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Distance</div><div id="schedTotalKm" class="drv-kpi-val">29.8 km</div></div>
+            <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Full Fare</div><div id="schedFullFare" class="drv-kpi-val ok">₹30</div></div>
+            <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Shift Slot</div><div id="schedShiftVal" class="drv-kpi-val" style="font-size:12px;">Morning</div></div>
+          </div>
+          <div id="schedServiceAlert" style="display:none;margin-top:12px;"></div>
+          <div id="schedStopList" class="drv-schedule-list"></div>
+        </div>
+      </div>
+
+      <!-- ==================== SUB-VIEW 3: UPLOAD BUS IMAGE (STRICT JPG/IMAGE ONLY) ==================== -->
+      <div id="drvViewBusphoto" class="drv-subview" style="display:none;">
+        <div class="card">
+          <h2>🚌 Upload Bus Image</h2>
+          <p class="sub">Upload a clear photo of your bus so passengers can identify it easily at rural stops. <strong>Only JPG, JPEG, PNG, or WEBP image files are accepted</strong> (PDF, Word, video, and other files are blocked).</p>
+
+          <div id="busPhotoPreviewBox" class="drv-bus-preview-frame">
+            <img id="busPhotoPreviewImg" src="" alt="Bus Photo Preview" style="display:none;" />
+            <div id="busPhotoEmptyState" class="drv-photo-empty">
+              <div style="font-size:38px;margin-bottom:8px;">🚌📸</div>
+              <strong>No bus image uploaded yet</strong>
+              <p style="font-size:12px;color:var(--muted);margin-top:4px;">Tap below to choose a JPG / PNG photo from your phone or computer</p>
+            </div>
+          </div>
+
+          <div id="busPhotoErr" class="err-msg" style="margin-top:12px;"></div>
+
+          <input id="busImageFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none;" />
+          <div class="drv-util-row" style="margin-top:14px;">
+            <button type="button" class="primary-cta" style="padding:13px;" onclick="document.getElementById('busImageFileInput').click()">📷 Choose Bus Image (JPG / PNG)</button>
+            <button type="button" id="removeBusImgBtn" class="drv-util-btn" onclick="removeBusImage()" style="display:none;">🗑️ Remove Bus Image</button>
+          </div>
+          <div id="busPhotoMeta" style="font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center;"></div>
+        </div>
+      </div>
+
+      <!-- ==================== SUB-VIEW 4: DRIVER PROFILE & ACCOUNT ==================== -->
+      <div id="drvViewProfile" class="drv-subview" style="display:none;">
+        <div class="card">
+          <div class="drv-profile-hero">
+            <div id="profileAvatarWrap" class="drv-avatar-lg-wrap" style="display:none;">
+              <img id="profileAvatarImg" src="" alt="Driver Profile Picture" />
+            </div>
+            <div style="flex:1;min-width:0;">
+              <h2 id="profileDisplayName" style="margin-bottom:2px;">Driver Name</h2>
+              <div id="profileDisplayMeta" style="font-size:12.5px;color:var(--muted);">@username • Verified Crew Account</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <input id="profilePhotoInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none;" />
+                <button type="button" class="drv-pill-act primary" onclick="document.getElementById('profilePhotoInput').click()">📷 Update Profile Picture</button>
+                <button type="button" id="removeProfPhotoBtn" class="drv-pill-act" onclick="removeProfilePhoto()" style="display:none;">Remove</button>
+              </div>
+            </div>
+          </div>
+          <div id="profilePhotoErr" class="err-msg"></div>
+
+          <div class="section-title" style="margin-top:18px;">Account &amp; Crew Details</div>
+          <div class="two-col">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input id="profNameInput" class="input" type="text" placeholder="Full Name" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number (10 digits)</label>
+              <input id="profPhoneInput" class="input mono" type="tel" maxlength="10" placeholder="9876543210" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label>Role</label>
+              <select id="profRoleSelect" class="input">
+                <option value="Driver">Driver</option>
+                <option value="Conductor">Conductor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Driving License / Badge ID</label>
+              <input id="profLicenseInput" class="input mono" type="text" placeholder="e.g. KA19-2026-00418" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label>Assigned Bus &amp; Route</label>
+              <input id="profBusReadonly" class="input mono" type="text" readonly />
+            </div>
+            <div class="form-group">
+              <label>Duty Shift Timing</label>
+              <select id="profShiftSelect" class="input">
+                <option value="Morning (6 AM – 2 PM)">Morning (6 AM – 2 PM)</option>
+                <option value="Afternoon (2 PM – 10 PM)">Afternoon (2 PM – 10 PM)</option>
+                <option value="Full Day Shift">Full Day Shift</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="primary-cta" onclick="saveDriverProfile()">💾 Save Profile Changes</button>
+        </div>
+
+        <div class="card" id="profPasskeyCard">
+          <div class="section-title">🔐 Security — Change Permanent Passkey</div>
+          <div class="form-group">
+            <label>Current Passkey</label>
+            <input id="curPassInput" class="input mono" type="password" placeholder="Enter current passkey" />
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label>New Passkey (Min 4 chars)</label>
+              <input id="newPassInput" class="input mono" type="password" placeholder="New passkey" />
+            </div>
+            <div class="form-group">
+              <label>Confirm New Passkey</label>
+              <input id="confNewPassInput" class="input mono" type="password" placeholder="Confirm new passkey" />
+            </div>
+          </div>
+          <div id="passkeyChangeErr" class="err-msg"></div>
+          <button type="button" class="drv-util-btn" style="width:100%;padding:13px;" onclick="submitChangePasskey()">Update Permanent Passkey</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- SLIDE-OUT DRIVER APP MENU DRAWER (NESTED MENUS INSIDE MENUS) -->
+  <div id="drvDrawerBackdrop" class="drv-drawer-backdrop" onclick="toggleDriverDrawer(false)"></div>
+  <nav id="drvNavDrawer" class="drv-drawer" aria-label="Driver Navigation Menu">
+    <div class="drv-drawer-head">
+      <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+        <img id="drawerAvatarImg" src="" alt="Avatar" class="drv-drawer-avatar" style="display:none;" />
+        <div style="min-width:0;">
+          <div id="drawerCrewName" class="drv-drawer-name">Driver Account</div>
+          <div id="drawerCrewSub" class="drv-drawer-sub">Route • Bus No</div>
+        </div>
+      </div>
+      <button type="button" class="chat-close-btn" onclick="toggleDriverDrawer(false)" aria-label="Close Menu">×</button>
+    </div>
+
+    <div class="drv-drawer-body">
+      <button type="button" class="drv-nav-item" onclick="navFromDrawer('home')">🏠 Home Dashboard</button>
+      <button type="button" class="drv-nav-item" onclick="navFromDrawer('schedule')">📅 Route &amp; Schedule</button>
+
+      <!-- Nested Sub-Menu 1: Account & Profile -->
+      <div class="drv-submenu-group">
+        <button type="button" class="drv-nav-item has-sub" onclick="toggleSubmenu('subAccount', this)">
+          <span>👤 Account &amp; Profile</span><span class="drv-caret">▾</span>
+        </button>
+        <div id="subAccount" class="drv-submenu open">
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'profNameInput')">✏️ Edit Profile Details</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'triggerAvatar')">📷 Update Profile Picture</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('busphoto')">🚌 Upload Bus Image (JPG)</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'profPasskeyCard')">🔐 Change Passkey</button>
+        </div>
+      </div>
+
+      <!-- Nested Sub-Menu 2: Trip & Fleet Tools -->
+      <div class="drv-submenu-group">
+        <button type="button" class="drv-nav-item has-sub" onclick="toggleSubmenu('subTools', this)">
+          <span>⚙️ Trip &amp; Fleet Tools</span><span class="drv-caret">▾</span>
+        </button>
+        <div id="subTools" class="drv-submenu">
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'btnModeAuto')">📡 GPS / Manual Override</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'driverAiCard')">🤖 AI Driver Co-Pilot</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'serviceStatusCard')">🚫 Bus Not Going Today</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'delayCardSection')">🚨 Report Delay &amp; Crowd</button>
+          <button type="button" class="drv-sub-item" onclick="toggleDriverDrawer(false); openServerModal();">🌐 Set Backend Server</button>
+        </div>
+      </div>
+
+      <a class="drv-nav-item" href="index.html" style="text-decoration:none;">🌐 Back to Home Hub</a>
+    </div>
+
+    <div class="drv-drawer-foot">
+      <button type="button" class="drv-nav-item danger" onclick="toggleDriverDrawer(false); logoutCrew();">🚪 Log Out</button>
+    </div>
+  </nav>
+
+
+
+  
+  <div id="installModal" class="modal-backdrop" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal">
+      <h3 id="installModalTitle">Install / Add Namma Bus Shortcut</h3>
+      <div id="installModalBody" style="font-size:12.5px;line-height:1.65;color:var(--text-soft);margin-bottom:14px;"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="primary-cta" style="width:auto;padding:10px 18px;" onclick="document.getElementById('installModal').classList.remove('open')">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="serverModal" class="modal-backdrop" onclick="if(event.target===this)closeServerModal()">
+    <div class="modal">
+      <h3>Set Backend</h3>
+      <p>Enter your backend server URL (e.g. <code>http://192.168.43.105:3000</code> or Render URL), or leave blank for automatic backend connection.</p>
+      <input id="serverUrlInput" class="input mono" type="url" placeholder="Automatic" style="margin-bottom:14px;" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="logout-btn" onclick="closeServerModal()">Cancel</button>
+        <button class="primary-cta" style="width:auto;padding:10px 18px;" onclick="saveServerUrl()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="chatFab" class="chat-fab" onclick="toggleHelpChat()" aria-label="Open Crew Assistant">
+    <svg class="bot-mascot-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="18" y1="3" x2="18" y2="8" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="18" cy="3" r="2.3" fill="#34d399"/>
+  <rect x="6" y="8" width="24" height="20" rx="7" fill="#ffffff"/>
+  <rect x="9.5" y="12" width="17" height="9" rx="3.5" fill="#0f172a"/>
+  <circle cx="14.2" cy="16.5" r="2" fill="#38bdf8"/>
+  <circle cx="21.8" cy="16.5" r="2" fill="#38bdf8"/>
+  <path d="M14.5 23.5H21.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <rect x="9.5" y="28" width="4.5" height="3.2" rx="1.4" fill="#0f172a"/>
+  <rect x="22" y="28" width="4.5" height="3.2" rx="1.4" fill="#0f172a"/>
+</svg>
+    <span id="chatFabLabel">Crew Guide</span>
+  </button>
+
+  <aside id="chatDrawer" class="chat-drawer" aria-label="Crew Assistant">
+    <div class="chat-header">
+      <div class="chat-head-left">
+        <div class="chat-avatar">
+          <svg class="bot-mascot-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <line x1="18" y1="3" x2="18" y2="8" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="18" cy="3" r="2.3" fill="#34d399"/>
+  <rect x="6" y="8" width="24" height="20" rx="7" fill="#ffffff"/>
+  <rect x="9.5" y="12" width="17" height="9" rx="3.5" fill="#0f172a"/>
+  <circle cx="14.2" cy="16.5" r="2" fill="#38bdf8"/>
+  <circle cx="21.8" cy="16.5" r="2" fill="#38bdf8"/>
+  <path d="M14.5 23.5H21.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <rect x="9.5" y="28" width="4.5" height="3.2" rx="1.4" fill="#0f172a"/>
+  <rect x="22" y="28" width="4.5" height="3.2" rx="1.4" fill="#0f172a"/>
+</svg>
+        </div>
+        <div>
+          <div class="chat-title" id="chatTitle">Crew Assistant</div>
+          <div class="chat-status" id="chatSubtitle">Driver &amp; Conductor Guide</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" onclick="toggleHelpChat()" aria-label="Close">×</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div id="chatQuickBar" class="chat-quick-bar"></div>
+    <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+      <button type="button" id="chatMicBtn" class="chat-mic-btn" onclick="toggleCrewMic()" title="Speak to Crew Assistant" aria-label="Speak to Crew Assistant">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+      </button>
+      <input id="chatInput" class="chat-input" type="text" autocomplete="off" placeholder="Tap mic to speak or type..." />
+      <button type="submit" class="chat-send-btn" aria-label="Send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const { FLEET_VERSION, ACTIVE_CACHE_KEY, purgeLegacyCaches, STOP_CATALOG, CREW_DEMO_PROFILES, estimateFareRs, getStopKannadaName, formatRouteNoForKannada, createMetroVoiceController, calcSegmentMinutes, matchGpsToRouteStop, computeEffectivePosition, computeStopEtaMs, getStopClockDate, formatClockAtDate, buildInitialBuses, safeGetStorage, safeSetStorage, safeRemoveStorage, escHtml, bindTapSafeSelection, normalizeBusNo, getBusServiceInfo } = window.WIMBData;
+    const STORAGE_CACHE_KEY = ACTIVE_CACHE_KEY;
+    const STORAGE_SESSION_KEY = 'wimb_driver_session_v3';
+    const STORAGE_LOCAL_CREW_KEY = 'wimb_local_crew_accounts_v1';
+    const STORAGE_QUEUE_KEY = 'wimb_driver_offline_queue_v2';
+    const STORAGE_SERVER_KEY = 'wimb_server_url_v1';
+    const isFileProtocol = location.protocol === 'file:';
+
+    let lang = safeGetStorage('wimb_lang_v1', 'en') === 'kn' ? 'kn' : 'en';
+    let serverBase = String(safeGetStorage(STORAGE_SERVER_KEY, '') || '').trim();
+    // Auto-heal stale localhost/127.0.0.1 backend override when opened on a phone via LAN IP or Render HTTPS!
+    if (serverBase && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      const pageIsLocal = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+      const savedIsLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(serverBase);
+      if (!pageIsLocal && savedIsLocal) {
+        serverBase = '';
+        safeRemoveStorage(STORAGE_SERVER_KEY);
+      }
+    }
+    let fleet = [];
+    let selectedRole = 'Driver';
+    let authMode = 'register';
+    let activeUsername = '';
+    let presetTab = 'Driver';
+    let activeBus = null;
+    let draftReason = '';
+    let draftDelayMins = 0;
+    let draftNote = '';
+    let draftDirty = false;
+    let draftNotRunReason = 'Not Scheduled Today';
+    let serverReachable = false;
+    let gpsWatchId = null;
+    let gpsLockedOnRoute = false;
+    let locationMode = 'auto';
+    let manualOverrideUntil = 0;
+    let driverAiData = null;
+    let driverAiTimer = null;
+    let lastGpsSyncAt = 0;
+    let lastAutoSyncedStop = -1;
+    let autoSyncBusy = false;
+    let sseSource = null;
+    let offlineQueue = [];
+    let activeSection = 'home';
+    let crewProfile = {
+      username: '',
+      crewRole: 'Driver',
+      crewName: '',
+      crewPhone: '',
+      licenseNo: '',
+      shiftSlot: 'Morning (6 AM – 2 PM)',
+      profilePhoto: '',
+      busImage: ''
+    };
+    const STORAGE_PROFILES_KEY = 'wimb_crew_profiles_v1';
+
+    const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('where_is_my_bus_sync') : null;
+
+    function apiUrl(path) {
+      if (serverBase) return serverBase.replace(/\/+$/, '') + path;
+      if (location.protocol === 'http:' || location.protocol === 'https:') return path;
+      return 'http://localhost:3000' + path;
+    }
+
+    async function fetchApiWithFallback(path, options) {
+      const primary = apiUrl(path);
+      try {
+        const res = await fetch(primary, options);
+        return res;
+      } catch (err) {
+        if (serverBase && (location.protocol === 'http:' || location.protocol === 'https:')) {
+          const fallbackRes = await fetch(path, options);
+          if (fallbackRes.ok) {
+            serverBase = '';
+            safeRemoveStorage(STORAGE_SERVER_KEY);
+          }
+          return fallbackRes;
+        }
+        throw err;
+      }
+    }
+
+    function updateDrvSyncPill() {
+      const pill = document.getElementById('drvSyncPill');
+      const txt = document.getElementById('drvSyncText');
+      if (!pill || !txt) return;
+      if (serverReachable && navigator.onLine) {
+        pill.className = 'pill-btn live';
+        txt.textContent = offlineQueue.length ? `Syncing (${offlineQueue.length})` : 'Server Live';
+      } else {
+        pill.className = 'pill-btn offline';
+        txt.textContent = offlineQueue.length ? `Offline (${offlineQueue.length})` : 'Offline';
+      }
+    }
+
+
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function loadQueue() { try { offlineQueue = JSON.parse(safeGetStorage(STORAGE_QUEUE_KEY, '[]')); } catch (_) { offlineQueue = []; } }
+    function saveQueue() { safeSetStorage(STORAGE_QUEUE_KEY, JSON.stringify(offlineQueue)); }
+
+    function pushLocalSync() {
+      if (!fleet.length) return;
+      const payload = { fleetVersion: FLEET_VERSION, updatedAt: Date.now(), stops: STOP_CATALOG, buses: fleet };
+      safeSetStorage(STORAGE_CACHE_KEY, JSON.stringify(payload));
+      if (bc) bc.postMessage({ type: 'fleet_update', payload });
+    }
+
+
+
+    // --- PRELOADED CREW AUTOCOMPLETE SUGGESTIONS (Just like From/To Stop Search!) ---
+    function getAllCrewSuggestions() {
+      const list = [];
+      const seen = new Set();
+      CREW_DEMO_PROFILES.forEach((p, idx) => {
+        const u = p.username || ('demo' + (idx + 1));
+        seen.add(u);
+        list.push({
+          username: u,
+          passkey: p.passkey || '1234',
+          role: p.role || 'Driver',
+          name: p.name,
+          phone: p.phone,
+          busNumber: p.busNumber,
+          routeNo: p.routeNo,
+          from: p.from,
+          to: p.to,
+          label: p.label || 'On Time',
+          demoDelay: p.demoDelay || 0
+        });
+      });
+      const savedMap = getLocalCrewMap();
+      Object.values(savedMap).forEach((acct) => {
+        if (!acct || !acct.username || seen.has(acct.username)) return;
+        seen.add(acct.username);
+        list.push({
+          username: acct.username,
+          passkey: acct.passkey || '',
+          role: acct.crewRole || 'Driver',
+          name: acct.crewName || acct.username,
+          phone: acct.crewPhone || '',
+          busNumber: acct.busNumber || '',
+          routeNo: acct.routeNo || '',
+          from: acct.from || '',
+          to: acct.to || '',
+          label: 'Saved Account',
+          demoDelay: 0
+        });
+      });
+      return list;
+    }
+
+    function closeCrewSuggestBoxes() {
+      ['crewNameSuggest', 'crewUserSuggest'].forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) b.classList.remove('open');
+      });
+      ['fgCrewName', 'fgCrewUser'].forEach((id) => {
+        const g = document.getElementById(id);
+        if (g) g.classList.remove('dd-open');
+      });
+    }
+    window.closeCrewSuggestBoxes = closeCrewSuggestBoxes;
+
+    window.clearCrewNameField = function() {
+      const inp = document.getElementById('crewName');
+      if (inp) { inp.value = ''; inp.focus(); renderCrewSuggestBox('name'); }
+    };
+    window.clearCrewUserField = function() {
+      const inp = document.getElementById('crewUsername');
+      if (inp) { inp.value = ''; inp.focus(); renderCrewSuggestBox('user'); }
+    };
+
+    function fillCrewFromSuggestion(item) {
+      if (!item) return;
+      closeCrewSuggestBoxes();
+      document.getElementById('crewUsername').value = item.username || '';
+      if (item.passkey) {
+        document.getElementById('crewPasskey').value = item.passkey;
+        document.getElementById('crewPasskeyConfirm').value = item.passkey;
+      }
+      if (authMode === 'register') {
+        selectRole(item.role === 'Conductor' ? 'Conductor' : 'Driver');
+        document.getElementById('crewName').value = item.name || '';
+        document.getElementById('crewPhone').value = item.phone || '';
+        document.getElementById('busNumber').value = item.busNumber || '';
+        document.getElementById('routeNo').value = item.routeNo || '';
+        document.getElementById('routeFrom').value = item.from || '';
+        document.getElementById('routeTo').value = item.to || '';
+        const chk = document.getElementById('crewVerifyCheck');
+        if (chk) chk.checked = true;
+      }
+      showToast(`Filled ${item.name} • Route ${item.routeNo} (${item.busNumber}) ✓`);
+    }
+
+    function renderCrewSuggestBox(mode) {
+      const isName = mode === 'name';
+      const inp = document.getElementById(isName ? 'crewName' : 'crewUsername');
+      const box = document.getElementById(isName ? 'crewNameSuggest' : 'crewUserSuggest');
+      const fg = document.getElementById(isName ? 'fgCrewName' : 'fgCrewUser');
+      if (!inp || !box) return;
+
+      const q = inp.value.trim().toLowerCase();
+      const all = getAllCrewSuggestions();
+      const hits = all.filter((item) => {
+        if (!q) return true;
+        return [item.name, item.username, item.routeNo, item.busNumber, item.from, item.to, item.label, item.role]
+          .some((v) => String(v || '').toLowerCase().includes(q));
+      }).sort((a, b) => {
+        const aMatch = (a.role === selectedRole) ? 1 : 0;
+        const bMatch = (b.role === selectedRole) ? 1 : 0;
+        return bMatch - aMatch;
+      });
+
+      const head = `<div class="suggest-head"><span>${isName ? 'Select Driver / Crew to Auto-Fill' : 'Select Saved Crew Account'} (${hits.length})</span><button type="button" class="suggest-close" onclick="closeCrewSuggestBoxes()">Done ×</button></div>`;
+      if (!hits.length) {
+        box.innerHTML = head + `<div class="suggest-item"><div class="suggest-sub">New crew member "${escHtml(inp.value.trim())}" — fill remaining details below</div></div>`;
+        box.classList.add('open');
+        if (fg) fg.classList.add('dd-open');
+        return;
+      }
+
+      box.innerHTML = head + hits.map((it) => {
+        const pillCls = it.demoDelay >= 60 ? 'danger' : (it.demoDelay > 0 ? 'warn' : 'ok');
+        return `
+          <div class="suggest-item" data-user="${escHtml(it.username)}">
+            <div style="min-width:0;">
+              <div>${escHtml(it.name)} <span style="font-size:10.5px;color:var(--muted);font-weight:700;">(${escHtml(it.role)})</span></div>
+              <div class="suggest-sub">Route ${escHtml(it.routeNo)} • ${escHtml(it.busNumber)} • ${escHtml(it.from)} → ${escHtml(it.to)}</div>
+            </div>
+            <span class="suggest-pill ${pillCls}">${escHtml(it.label)}</span>
+          </div>`;
+      }).join('');
+
+      bindTapSafeSelection(box, '.suggest-item[data-user]', (el) => {
+        const u = el.getAttribute('data-user');
+        const found = hits.find((x) => x.username === u);
+        if (found) fillCrewFromSuggestion(found);
+      });
+      box.classList.add('open');
+      if (fg) fg.classList.add('dd-open');
+    }
+
+    function bindCrewAutocomplete() {
+      const nameInp = document.getElementById('crewName');
+      const userInp = document.getElementById('crewUsername');
+      if (nameInp) {
+        nameInp.addEventListener('focus', () => renderCrewSuggestBox('name'));
+        nameInp.addEventListener('input', () => renderCrewSuggestBox('name'));
+      }
+      if (userInp) {
+        userInp.addEventListener('focus', () => renderCrewSuggestBox('user'));
+        userInp.addEventListener('input', () => renderCrewSuggestBox('user'));
+      }
+      document.addEventListener('pointerdown', (e) => {
+        const fg1 = document.getElementById('fgCrewName');
+        const fg2 = document.getElementById('fgCrewUser');
+        if (fg1 && !fg1.contains(e.target)) {
+          const b1 = document.getElementById('crewNameSuggest');
+          if (b1) b1.classList.remove('open');
+          fg1.classList.remove('dd-open');
+        }
+        if (fg2 && !fg2.contains(e.target)) {
+          const b2 = document.getElementById('crewUserSuggest');
+          if (b2) b2.classList.remove('open');
+          fg2.classList.remove('dd-open');
+        }
+      });
+    }
+
+    window.setAuthMode = function(mode) {
+      authMode = mode === 'signin' ? 'signin' : 'register';
+      closeCrewSuggestBoxes();
+      const tReg = document.getElementById('tabRegister');
+      const tIn = document.getElementById('tabSignin');
+      const nameWrap = document.getElementById('registerNameFirstWrap');
+      const wrap = document.getElementById('registerFieldsWrap');
+      const btn = document.getElementById('authSubmitBtn');
+      if (tReg) tReg.classList.toggle('active', authMode === 'register');
+      if (tIn) tIn.classList.toggle('active', authMode === 'signin');
+      if (nameWrap) nameWrap.style.display = authMode === 'register' ? 'block' : 'none';
+      if (wrap) wrap.style.display = authMode === 'register' ? 'block' : 'none';
+      if (btn) btn.textContent = authMode === 'register'
+        ? 'Verify, Save Passkey & Open Trip Controls →'
+        : 'Sign In with Permanent Passkey →';
+    };
+
+    function getLocalCrewMap() {
+      let map = {};
+      try { map = JSON.parse(safeGetStorage(STORAGE_LOCAL_CREW_KEY, '{}')) || {}; } catch (_) { map = {}; }
+      CREW_DEMO_PROFILES.forEach((p, idx) => {
+        const u = p.username || ('demo' + (idx + 1));
+        if (!map[u]) {
+          map[u] = { username: u, passkey: p.passkey || '1234', crewRole: p.role, crewName: p.name, crewPhone: p.phone, busNumber: p.busNumber, routeNo: p.routeNo, from: p.from, to: p.to };
+        }
+      });
+      return map;
+    }
+    function saveLocalCrewMap(m) {
+      safeSetStorage(STORAGE_LOCAL_CREW_KEY, JSON.stringify(m));
+    }
+
+    window.applyDemoProfile = function(idx) {
+      const all = getAllCrewSuggestions();
+      const p = all[idx] || all[0];
+      if (!p) return;
+      setAuthMode('register');
+      fillCrewFromSuggestion(p);
+    };
+
+    window.selectRole = function(role) {
+      selectedRole = role;
+      document.getElementById('roleDriver').classList.toggle('active', role === 'Driver');
+      document.getElementById('roleConductor').classList.toggle('active', role === 'Conductor');
+      const nb = document.getElementById('crewNameSuggest');
+      if (nb && nb.classList.contains('open')) renderCrewSuggestBox('name');
+    };
+
+    function bindStopSuggest(inputId, boxId) {
+      const inp = document.getElementById(inputId);
+      const box = document.getElementById(boxId);
+      const show = () => {
+        const q = inp.value.trim().toLowerCase();
+        const list = STOP_CATALOG.filter((s) => !q || s.name.toLowerCase().includes(q) || (s.aliases || []).some((a) => a.includes(q))).slice(0, 6);
+        box.innerHTML = list.map((s) => `<div class="suggest-item" data-val="${escHtml(s.name)}">${escHtml(s.name)} <span style="color:#8b9bb4;font-size:11px;">• ${escHtml(s.area)}</span></div>`).join('');
+        bindTapSafeSelection(box, '.suggest-item', (el) => {
+          inp.value = el.getAttribute('data-val');
+          box.classList.remove('open');
+        });
+        box.classList.toggle('open', list.length > 0);
+      };
+      inp.addEventListener('focus', show);
+      inp.addEventListener('input', show);
+      document.addEventListener('pointerdown', (e) => {
+        const wrap = inp.closest('.form-group');
+        if (wrap && !wrap.contains(e.target)) box.classList.remove('open');
+      });
+    }
+
+    function handleIncomingFleet(data) {
+      if (!data || !Array.isArray(data.buses)) return;
+      fleet = data.buses;
+      serverReachable = true;
+      updateDrvSyncPill();
+      if (activeBus) {
+        const upd = fleet.find((b) => b.id === activeBus.id || normalizeBusNo(b.busNumber) === normalizeBusNo(activeBus.busNumber));
+        if (upd) {
+          activeBus = upd;
+          if (!draftDirty) {
+            draftReason = upd.delayReason || '';
+            draftDelayMins = upd.delayMins || 0;
+            const noteEl = document.getElementById('delayNoteInput');
+            if (!noteEl || document.activeElement !== noteEl) draftNote = upd.delayNote || '';
+          }
+          renderDashboard();
+        }
+      }
+    }
+
+    function connectDriverStream() {
+      if (isFileProtocol && !serverBase) return;
+      if (sseSource) { sseSource.close(); sseSource = null; }
+      try {
+        sseSource = new EventSource(apiUrl('/api/stream'));
+        sseSource.addEventListener('snapshot', (e) => { try { handleIncomingFleet(JSON.parse(e.data)); } catch (_) {} });
+        sseSource.addEventListener('buses_updated', (e) => { try { handleIncomingFleet(JSON.parse(e.data)); } catch (_) {} });
+        sseSource.onerror = () => { serverReachable = false; updateDrvSyncPill(); };
+      } catch (_) {}
+    }
+
+    async function fetchFleet() {
+      if (isFileProtocol && !serverBase) {
+        try {
+          const cached = JSON.parse(safeGetStorage(STORAGE_CACHE_KEY, 'null'));
+          fleet = (cached && Number(cached.fleetVersion) === FLEET_VERSION && Array.isArray(cached.buses) && cached.buses.length) ? cached.buses : buildInitialBuses(Date.now());
+        } catch (_) { fleet = buildInitialBuses(Date.now()); }
+          return;
+      }
+      try {
+        const res = await fetchApiWithFallback('/api/buses', { cache: 'no-store' });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (Array.isArray(data.buses)) {
+          fleet = data.buses;
+          serverReachable = true;
+          connectDriverStream();
+        }
+      } catch (_) {
+        serverReachable = false;
+        try {
+          const cached = JSON.parse(safeGetStorage(STORAGE_CACHE_KEY, 'null'));
+          fleet = (cached && Number(cached.fleetVersion) === FLEET_VERSION && Array.isArray(cached.buses) && cached.buses.length) ? cached.buses : buildInitialBuses(Date.now());
+        } catch (__) { fleet = buildInitialBuses(Date.now()); }
+      }
+    }
+
+    window.submitLogin = async function() {
+      const errEl = document.getElementById('loginError');
+      errEl.style.display = 'none';
+      const username = String(document.getElementById('crewUsername').value || '').trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '');
+      const passkey = String(document.getElementById('crewPasskey').value || '').trim();
+      const passkeyConfirm = String(document.getElementById('crewPasskeyConfirm').value || '').trim();
+
+      if (!username || username.length < 3) {
+        errEl.textContent = 'Enter a permanent Username (at least 3 letters or numbers).';
+        errEl.style.display = 'block';
+        return;
+      }
+      if (!passkey || passkey.length < 4) {
+        errEl.textContent = 'Enter a permanent Passkey (at least 4 characters).';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      let crewName = '', crewPhone = '', busNumber = '', routeNo = '', from = '', to = '';
+
+      if (authMode === 'register') {
+        if (passkey !== passkeyConfirm) {
+          errEl.textContent = 'Passkey and Confirm Passkey do not match. Please verify.';
+          errEl.style.display = 'block';
+          return;
+        }
+        const chk = document.getElementById('crewVerifyCheck');
+        if (chk && !chk.checked) {
+          errEl.textContent = 'Please check the Crew & Bus verification box to continue.';
+          errEl.style.display = 'block';
+          return;
+        }
+        crewName = document.getElementById('crewName').value.trim();
+        crewPhone = document.getElementById('crewPhone').value.replace(/\D/g, '');
+        busNumber = normalizeBusNo(document.getElementById('busNumber').value);
+        routeNo = document.getElementById('routeNo').value.trim().toUpperCase();
+        from = document.getElementById('routeFrom').value.trim();
+        to = document.getElementById('routeTo').value.trim();
+        if (!crewName || crewPhone.length < 10 || !busNumber || !from || !to) {
+          errEl.textContent = 'Please enter Name, 10-digit Phone, Bus Number, Start Point, and End Point.';
+          errEl.style.display = 'block';
+          return;
+        }
+        if (from.toLowerCase() === to.toLowerCase()) {
+          errEl.textContent = 'Start Point and End Point must be different stops.';
+          errEl.style.display = 'block';
+          return;
+        }
+      }
+
+      const payload = authMode === 'signin'
+        ? { mode: 'signin', username, passkey }
+        : { mode: 'register', username, passkey, crewRole: selectedRole, crewName, crewPhone, busNumber, routeNo, from, to };
+      const canCallServer = !isFileProtocol || Boolean(serverBase);
+
+      if (canCallServer && navigator.onLine) {
+        try {
+          const res = await fetchApiWithFallback('/api/driver/login', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            errEl.textContent = data.error || 'Verification failed. Check your Username and Passkey.';
+            errEl.style.display = 'block';
+            return;
+          }
+          serverReachable = true;
+          fleet = data.buses || fleet;
+          activeBus = data.bus;
+          activeUsername = data.username || username;
+          if (data.profile) mergeCrewProfile(data.profile);
+        } catch (_) {
+          activeBus = null;
+        }
+      }
+
+      const localMap = getLocalCrewMap();
+      if (!activeBus) {
+        if (authMode === 'signin') {
+          const savedAcct = localMap[username];
+          if (!savedAcct || savedAcct.passkey !== passkey) {
+            errEl.textContent = 'Offline sign-in failed: Username or Passkey not found on this device.';
+            errEl.style.display = 'block';
+            return;
+          }
+          selectedRole = savedAcct.crewRole;
+          crewName = savedAcct.crewName;
+          crewPhone = savedAcct.crewPhone;
+          busNumber = savedAcct.busNumber;
+          routeNo = savedAcct.routeNo;
+          from = savedAcct.from;
+          to = savedAcct.to;
+        }
+        let found = fleet.find((b) => normalizeBusNo(b.busNumber) === busNumber);
+        if (found) {
+          found.crewRole = selectedRole;
+          found.crewName = crewName;
+          found.crewPhone = crewPhone;
+          if (routeNo) found.routeNo = routeNo;
+          activeBus = found;
+        } else {
+          const now = Date.now();
+          const fmt = (m) => new Date(now + m * 60000).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+          activeBus = {
+            id: 'bus_' + busNumber.toLowerCase().replace(/[^a-z0-9]/g, '_'),
+            routeNo: routeNo || 'LOCAL', busNumber, name: `${from} – ${to}`, from, to,
+            status: 'scheduled', tripActive: false, stopIndex: 0, segmentProgress: 0,
+            delayMins: 0, delayReason: '', delayNote: '', crowd: 'Seats Available',
+            crewRole: selectedRole, crewName, crewPhone, source: 'driver_gps', lastUpdated: now,
+            stops: [from, 'Vamanjoor', 'Kulshekar', 'Nanthoor', to]
+              .filter((v, i, a) => a.findIndex((x) => x.toLowerCase() === v.toLowerCase()) === i)
+              .map((name, idx) => { const km = Number((idx * 2.8).toFixed(1)); const om = idx === 0 ? 0 : idx * calcSegmentMinutes(2.8); return { name, km, offsetMin: om, schedTime: fmt(om) }; })
+          };
+          fleet.unshift(activeBus);
+        }
+        activeUsername = username;
+        pushLocalSync();
+      }
+
+      localMap[activeUsername] = {
+        username: activeUsername,
+        passkey,
+        crewRole: activeBus.crewRole || selectedRole,
+        crewName: activeBus.crewName || crewName,
+        crewPhone: activeBus.crewPhone || crewPhone,
+        busNumber: activeBus.busNumber,
+        routeNo: activeBus.routeNo,
+        from: activeBus.from,
+        to: activeBus.to
+      };
+      saveLocalCrewMap(localMap);
+
+      draftReason = activeBus.delayReason || '';
+      draftDelayMins = activeBus.delayMins || 0;
+      draftNote = activeBus.delayNote || '';
+      safeSetStorage(STORAGE_SESSION_KEY, JSON.stringify({
+        username: activeUsername,
+        busId: activeBus.id,
+        busSnapshot: activeBus,
+        savedAt: Date.now()
+      }));
+      openDashboard();
+      showToast(`Verified & Logged In (@${activeUsername}) — Session Saved ✓`);
+    };
+
+    function openDashboard() {
+      loadCrewProfileForActive();
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboard').classList.add('open');
+      const mBtn = document.getElementById('menuToggleBtn');
+      if (mBtn) mBtn.style.display = 'inline-flex';
+      switchDriverSection('home');
+      renderDashboard();
+      renderProfileAndMedia();
+      startDriverAiPolling();
+      if (activeBus && activeBus.tripActive && !activeBus.notRunningToday) {
+        startAutoStopTracker();
+      } else {
+        stopAutoStopTracker();
+      }
+    }
+
+    window.logoutCrew = function() {
+      toggleDriverDrawer(false);
+      stopAutoStopTracker();
+      stopDriverAiPolling();
+      activeBus = null;
+      activeUsername = '';
+      draftReason = '';
+      draftDelayMins = 0;
+      draftNote = '';
+      draftNotRunReason = 'Not Scheduled Today';
+      locationMode = 'auto';
+      manualOverrideUntil = 0;
+      lastAutoSyncedStop = -1;
+      crewProfile = { username: '', crewRole: 'Driver', crewName: '', crewPhone: '', licenseNo: '', shiftSlot: 'Morning (6 AM – 2 PM)', profilePhoto: '', busImage: '' };
+      safeRemoveStorage(STORAGE_SESSION_KEY);
+      const mBtn = document.getElementById('menuToggleBtn');
+      if (mBtn) mBtn.style.display = 'none';
+      document.getElementById('routeFromSuggest').classList.remove('open');
+      document.getElementById('routeToSuggest').classList.remove('open');
+      document.getElementById('dashboard').classList.remove('open');
+      document.getElementById('loginView').classList.remove('hidden');
+    };
+
+    function renderDashboard() {
+      if (!activeBus || !Array.isArray(activeBus.stops) || !activeBus.stops.length) return;
+      document.getElementById('dashBusTitle').innerHTML = `Route ${escHtml(activeBus.routeNo)} <span class="mono" style="font-size:15px;color:#8b9bb4;">• ${escHtml(activeBus.busNumber)}</span>`;
+      document.getElementById('dashMeta').textContent = `${activeBus.crewRole}: ${activeBus.crewName} • ${activeBus.from} → ${activeBus.to}`;
+      const vb = document.getElementById('dashVerifiedBadge');
+      if (vb) vb.textContent = activeUsername ? `✓ Verified @${activeUsername} • Persistent Session` : '✓ Verified Crew • Persistent Session';
+
+      const svcState = getBusServiceInfo(activeBus, Date.now());
+      const tripBtn = document.getElementById('tripToggleBtn');
+      if (svcState.isOffHours) {
+        tripBtn.className = 'big-trip-btn start';
+        tripBtn.textContent = '▶ START SPECIAL / LIVE TRIP NOW';
+      } else if (svcState.isNotRunning) {
+        tripBtn.className = 'big-trip-btn start';
+        tripBtn.textContent = '✓ RESUME SERVICE & GO LIVE';
+      } else {
+        tripBtn.className = activeBus.tripActive ? 'big-trip-btn stop' : 'big-trip-btn start';
+        tripBtn.textContent = activeBus.tripActive ? '⏹ END TRIP (CURRENTLY LIVE)' : '▶ START TRIP (GO LIVE)';
+      }
+      const statBtn = document.getElementById('btnStationaryToggle');
+      if (statBtn) {
+        statBtn.textContent = activeBus.isStationary && activeBus.tripActive ? '▶ Resume Move' : '⏸ Not Moving';
+      }
+      const srvBadge = document.getElementById('drvServiceBadge');
+      const nrBanner = document.getElementById('drvNotRunningBanner');
+      const nrControls = document.getElementById('drvNotRunningControls');
+      const nrDetail = document.getElementById('drvNotRunningDetail');
+      if (srvBadge) {
+        srvBadge.textContent = svcState.isNotRunning ? 'Not Going Today' : (activeBus.tripActive ? (activeBus.isStationary ? 'Halted / Stationary' : 'Running Live') : 'Scheduled Today');
+        srvBadge.className = 'drv-sch-badge ' + (svcState.isNotRunning ? 'notrun' : (svcState.isNotMoving ? 'next' : 'live'));
+      }
+      const isCancelledManually = svcState.isNotRunning && !svcState.isOffHours;
+      if (nrBanner) nrBanner.style.display = isCancelledManually ? 'flex' : 'none';
+      if (nrControls) nrControls.style.display = isCancelledManually ? 'none' : 'block';
+      if (nrDetail && svcState.isNotRunning) nrDetail.textContent = `${svcState.reason} • ${activeBus.delayNote || 'Passengers see "Not Scheduled Today".'}`;
+      document.querySelectorAll('#notRunReasonGrid .reason-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-nrr') === draftNotRunReason));
+
+      const maxIdx = Math.max(0, (activeBus.stops ? activeBus.stops.length : 1) - 1);
+      const eff = computeEffectivePosition(activeBus, Date.now(), activeBus.lastUpdated || Date.now());
+      const idx = eff.stopIndex;
+      const prog = eff.segmentProgress;
+      const cur = activeBus.stops[idx];
+      const next = activeBus.stops[Math.min(maxIdx, idx + 1)];
+      const pct = activeBus.stops.length > 1 ? ((idx + prog) / (activeBus.stops.length - 1)) * 100 : 100;
+
+      const inMove = activeBus.tripActive && prog > 0.12 && idx < maxIdx;
+      const nowMs = Date.now();
+      const nextEtaClock = idx < maxIdx ? formatClockAtDate(getStopClockDate(nowMs, computeStopEtaMs(activeBus, eff, idx + 1))) : '';
+
+      if (svcState.isOffHours) {
+        document.getElementById('dashPosLabel').textContent = '🌙 OFF-HOURS (NORMAL SCHEDULE ENDED)';
+        document.getElementById('dashStopName').textContent = svcState.labelEn;
+        document.getElementById('dashStopNext').textContent = svcState.reason + ' Tap START above if operating a special trip.';
+      } else if (svcState.isNotRunning) {
+        document.getElementById('dashPosLabel').textContent = '🚫 BUS NOT GOING TODAY';
+        document.getElementById('dashStopName').textContent = svcState.reason || 'Not Scheduled Today';
+        document.getElementById('dashStopNext').textContent = activeBus.delayNote || 'Tap "Resume Service" to restore this bus for today.';
+      } else if (activeBus.tripActive && activeBus.isStationary) {
+        document.getElementById('dashPosLabel').textContent = '⏸ HALTED • NOT MOVING';
+        document.getElementById('dashStopName').textContent = cur.name;
+        document.getElementById('dashStopNext').textContent = 'Bus marked stationary — tap "Resume Move" when moving again.';
+      } else if (!activeBus.tripActive) {
+        document.getElementById('dashPosLabel').textContent = 'TRIP STANDBY';
+        document.getElementById('dashStopName').textContent = cur.name;
+        document.getElementById('dashStopNext').textContent = 'Tap START TRIP — stops update automatically as the bus arrives';
+      } else if (idx >= maxIdx) {
+        document.getElementById('dashPosLabel').textContent = 'ARRIVED AT DESTINATION';
+        document.getElementById('dashStopName').textContent = cur.name;
+        document.getElementById('dashStopNext').textContent = `Destination reached (${activeBus.stops.length} of ${activeBus.stops.length}) • Tap END TRIP when ready`;
+      } else if (inMove) {
+        document.getElementById('dashPosLabel').textContent = `DEPARTED ${cur.name.toUpperCase()} • ${Math.round(prog * 100)}% TO NEXT STOP`;
+        document.getElementById('dashStopName').textContent = `${cur.name} → ${next.name}`;
+        document.getElementById('dashStopNext').textContent = `Auto-fetching next stop: ${next.name} (~${nextEtaClock}) • Stop ${idx + 2} of ${activeBus.stops.length}`;
+      } else {
+        document.getElementById('dashPosLabel').textContent = 'AT STATION (AUTO-DETECTED)';
+        document.getElementById('dashStopName').textContent = cur.name;
+        document.getElementById('dashStopNext').textContent = `Next Stop: ${next.name} (~${nextEtaClock}) • Stop ${idx + 1} of ${activeBus.stops.length}`;
+      }
+      document.getElementById('dashProgFill').style.width = `${Math.max(4, Math.min(100, pct))}%`;
+
+      const isOverrideHold = locationMode === 'auto' && Date.now() < manualOverrideUntil;
+      const kpiMode = document.getElementById('kpiModeVal');
+      const kpiSched = document.getElementById('kpiSchedVal');
+      const kpiStops = document.getElementById('kpiStopsLeftVal');
+      const kpiAi = document.getElementById('kpiAiVal');
+      if (kpiMode) {
+        if (!activeBus.tripActive) { kpiMode.textContent = 'Standby'; kpiMode.className = 'drv-kpi-val'; }
+        else if (locationMode === 'manual') { kpiMode.textContent = 'Manual'; kpiMode.className = 'drv-kpi-val warn'; }
+        else if (isOverrideHold) { kpiMode.textContent = 'Override'; kpiMode.className = 'drv-kpi-val warn'; }
+        else if (gpsLockedOnRoute) { kpiMode.textContent = 'GPS Lock'; kpiMode.className = 'drv-kpi-val ok'; }
+        else { kpiMode.textContent = 'Auto Sync'; kpiMode.className = 'drv-kpi-val ok'; }
+      }
+      if (kpiSched) {
+        const dm = Number(activeBus.delayMins || 0);
+        kpiSched.textContent = dm > 0 ? `+${dm}m Late` : 'On Time';
+        kpiSched.className = 'drv-kpi-val ' + (dm >= 30 ? 'danger' : (dm > 0 ? 'warn' : 'ok'));
+      }
+      if (kpiStops) {
+        const remaining = Math.max(0, maxIdx - idx);
+        if (svcState.isNotRunning) {
+          kpiStops.textContent = 'Suspended';
+          kpiStops.className = 'drv-kpi-val danger';
+        } else if (remaining === 0) {
+          kpiStops.textContent = 'Arrived';
+          kpiStops.className = 'drv-kpi-val ok';
+        } else {
+          kpiStops.textContent = `${remaining} of ${activeBus.stops.length}`;
+          kpiStops.className = 'drv-kpi-val';
+        }
+      }
+      if (kpiAi) {
+        const cSt = (driverAiData && driverAiData.driverAdvisory && driverAiData.driverAdvisory.corridorStatus) || 'Smooth';
+        kpiAi.textContent = cSt;
+        kpiAi.className = 'drv-kpi-val ' + (cSt === 'Congested' ? 'danger' : (cSt === 'Moderate' ? 'warn' : 'ok'));
+      }
+
+      const btnAuto = document.getElementById('btnModeAuto');
+      const btnMan = document.getElementById('btnModeManual');
+      if (btnAuto) btnAuto.classList.toggle('active', locationMode === 'auto');
+      if (btnMan) btnMan.classList.toggle('active', locationMode === 'manual');
+
+      const holdEl = document.getElementById('overrideHoldText');
+      if (holdEl) {
+        if (isOverrideHold) {
+          const secsLeft = Math.max(1, Math.ceil((manualOverrideUntil - Date.now()) / 1000));
+          holdEl.textContent = `GPS paused ${secsLeft}s`;
+        } else {
+          holdEl.textContent = '';
+        }
+      }
+
+      const barEl = document.getElementById('autoTrackBar');
+      const descEl = document.getElementById('autoTrackDesc');
+      const tagEl = document.getElementById('autoTrackTag');
+      if (barEl && descEl && tagEl) {
+        if (!activeBus.tripActive) {
+          barEl.className = 'auto-track-bar standby';
+          descEl.textContent = 'Tap START TRIP or tap any stop below to jump live';
+          tagEl.textContent = 'STANDBY';
+        } else if (locationMode === 'manual') {
+          barEl.className = 'auto-track-bar';
+          descEl.textContent = 'Manual Override active — tap any stop or Prev/Next to update';
+          tagEl.textContent = 'MANUAL MODE';
+        } else if (isOverrideHold) {
+          barEl.className = 'auto-track-bar';
+          descEl.textContent = 'Manual stop locked (GPS paused briefly to prevent drift)';
+          tagEl.textContent = 'GPS OVERRIDE';
+        } else if (gpsLockedOnRoute) {
+          barEl.className = 'auto-track-bar';
+          descEl.textContent = 'Live GPS Lock active — tap any stop below if GPS drifts';
+          tagEl.textContent = 'GPS AUTO-LOCK';
+        } else {
+          barEl.className = 'auto-track-bar';
+          descEl.textContent = 'Auto-GPS syncing — tap any stop below anytime to override';
+          tagEl.textContent = 'AUTO LIVE';
+        }
+      }
+
+      const stripEl = document.getElementById('dashRouteStrip');
+      if (stripEl) {
+        const stripHtml = activeBus.stops.map((st, sIdx) => {
+          let cls = 'auto-stop-pill';
+          let prefix = '';
+          if (activeBus.tripActive && sIdx === idx && prog <= 0.12) { cls += ' current'; prefix = '● '; }
+          else if (activeBus.tripActive && (sIdx < idx || (sIdx === idx && prog > 0.12))) { cls += ' departed'; prefix = '✓ '; }
+          else if (activeBus.tripActive && sIdx === idx + 1) { cls += ' next'; prefix = '→ '; }
+          else if (sIdx === maxIdx) { cls += ' dest'; prefix = '🏁 '; }
+          return `<button type="button" class="${cls}" onclick="manualSelectStop(${sIdx})">${prefix}${escHtml(st.name)}</button>`;
+        }).join('');
+        if (stripEl.dataset.lastHtml !== stripHtml) {
+          stripEl.dataset.lastHtml = stripHtml;
+          stripEl.innerHTML = stripHtml;
+        }
+      }
+
+      renderDriverAiPanel();
+      if (activeSection === 'schedule') renderScheduleView();
+
+      document.querySelectorAll('#reasonGrid .reason-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-reason') === draftReason));
+      document.querySelectorAll('#durRow .dur-chip').forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-mins')) === draftDelayMins));
+      const nEl = document.getElementById('delayNoteInput');
+      if (document.activeElement !== nEl) nEl.value = draftNote;
+      document.querySelectorAll('#crowdGrid .crowd-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-crowd') === activeBus.crowd));
+      const foldSum = document.getElementById('foldDelaySummarySub');
+      if (foldSum) {
+        const dTxt = (activeBus.delayMins || 0) > 0 ? `+${activeBus.delayMins}m ${activeBus.delayReason || 'Delay'}` : 'On Time';
+        foldSum.textContent = `${dTxt} • ${activeBus.crowd || 'Seats Available'}`;
+      }
+      const srvFold = document.getElementById('serviceStatusCard');
+      if (srvFold && isCancelledManually && !srvFold.open) srvFold.open = true;
+    }
+
+    async function sendBusUpdate(patch, toastText) {
+      if (!activeBus) return;
+      Object.assign(activeBus, patch);
+      activeBus.status = activeBus.notRunningToday ? 'not_running' : (!activeBus.tripActive ? (patch.status || 'completed') : ((activeBus.delayMins >= 30 || activeBus.delayReason === 'Bus Breakdown') ? 'delayed' : 'live'));
+      activeBus.source = 'driver_gps';
+      activeBus.lastUpdated = Date.now();
+      const i = fleet.findIndex((b) => b.id === activeBus.id);
+      if (i !== -1) fleet[i] = activeBus;
+      if (activeUsername) {
+        safeSetStorage(STORAGE_SESSION_KEY, JSON.stringify({ username: activeUsername, busId: activeBus.id, busSnapshot: activeBus, savedAt: Date.now() }));
+      }
+      renderDashboard();
+
+      const fullPayload = {
+        id: activeBus.id,
+        busNumber: activeBus.busNumber,
+        routeNo: activeBus.routeNo,
+        from: activeBus.from,
+        to: activeBus.to,
+        crewRole: activeBus.crewRole,
+        crewName: activeBus.crewName,
+        crewPhone: activeBus.crewPhone,
+        ...patch,
+        queuedAt: Date.now()
+      };
+      if (!navigator.onLine) {
+        serverReachable = false;
+        offlineQueue.push(fullPayload);
+        saveQueue();
+        pushLocalSync();
+        updateDrvSyncPill();
+        if (toastText) showToast(toastText + ' (Queued offline)');
+        return;
+      }
+
+      if (isFileProtocol && !serverBase) {
+        pushLocalSync();
+        updateDrvSyncPill();
+        if (toastText) showToast(toastText);
+        return;
+      }
+
+      try {
+        const res = await fetchApiWithFallback('/api/driver/update', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fullPayload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        serverReachable = true;
+        if (data.bus) {
+          activeBus = data.bus;
+          const idxUp = fleet.findIndex((b) => b.id === activeBus.id);
+          if (idxUp !== -1) fleet[idxUp] = activeBus;
+        }
+        pushLocalSync();
+        updateDrvSyncPill();
+        renderDashboard();
+        if (toastText) showToast(toastText);
+      } catch (_) {
+        serverReachable = false;
+        offlineQueue.push(fullPayload);
+        saveQueue();
+        pushLocalSync();
+        updateDrvSyncPill();
+        showToast('Server unreachable — update queued & retrying...');
+      }
+    }
+
+    async function flushOfflineQueue() {
+      if (!offlineQueue.length || !navigator.onLine || (isFileProtocol && !serverBase)) return;
+      try {
+        const res = await fetchApiWithFallback('/api/driver/sync-batch', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ updates: offlineQueue })
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const cnt = offlineQueue.length;
+        offlineQueue = [];
+        serverReachable = true;
+        if (Array.isArray(data.buses)) {
+          fleet = data.buses;
+          if (activeBus) activeBus = fleet.find((b) => b.id === activeBus.id) || activeBus;
+        }
+        saveQueue();
+        pushLocalSync();
+        renderDashboard();
+        showToast(`Synced ${cnt} queued update(s) ✓`);
+      } catch (_) { serverReachable = false; }
+    }
+
+    let wakeLockSentinel = null;
+    async function requestDriverWakeLock() {
+      if ('wakeLock' in navigator) {
+        try { wakeLockSentinel = await navigator.wakeLock.request('screen'); } catch (_) {}
+      }
+    }
+    function releaseDriverWakeLock() {
+      if (wakeLockSentinel) { try { wakeLockSentinel.release(); } catch (_) {} wakeLockSentinel = null; }
+    }
+
+    function stopAutoStopTracker() {
+      releaseDriverWakeLock();
+      if (gpsWatchId !== null && navigator.geolocation) {
+        try { navigator.geolocation.clearWatch(gpsWatchId); } catch (_) {}
+      }
+      gpsWatchId = null;
+      gpsLockedOnRoute = false;
+      lastAutoSyncedStop = -1;
+    }
+
+    function startAutoStopTracker() {
+      requestDriverWakeLock();
+      if (!activeBus || !activeBus.tripActive) return;
+      const effNow = computeEffectivePosition(activeBus, Date.now(), activeBus.lastUpdated || Date.now());
+      lastAutoSyncedStop = effNow.stopIndex;
+
+      if (gpsWatchId === null && navigator.geolocation) {
+        try {
+          gpsWatchId = navigator.geolocation.watchPosition(
+            (pos) => {
+              if (!activeBus || !activeBus.tripActive || !pos || !pos.coords) return;
+              if (locationMode === 'manual' || Date.now() < manualOverrideUntil) return;
+              const lat = pos.coords.latitude;
+              const lng = pos.coords.longitude;
+              const matched = matchGpsToRouteStop(activeBus.stops, lat, lng, activeBus.stopIndex);
+              if (matched && matched.matched) {
+                gpsLockedOnRoute = true;
+                const nowTs = Date.now();
+                const stopChanged = matched.stopIndex !== activeBus.stopIndex;
+                const progMoved = Math.abs(matched.segmentProgress - (activeBus.segmentProgress || 0)) >= 0.04;
+                if (stopChanged || (progMoved && nowTs - lastGpsSyncAt >= 4000)) {
+                  lastGpsSyncAt = nowTs;
+                  lastAutoSyncedStop = matched.stopIndex;
+                  const toastMsg = stopChanged && matched.atStation
+                    ? `Arrived at ${matched.nearestStopName} (Auto GPS ✓)`
+                    : '';
+                  sendBusUpdate({
+                    tripActive: true,
+                    stopIndex: matched.stopIndex,
+                    segmentProgress: matched.segmentProgress,
+                    gps: { lat, lng }
+                  }, toastMsg);
+                } else {
+                  renderDashboard();
+                }
+              } else {
+                gpsLockedOnRoute = false;
+              }
+            },
+            () => {
+              gpsLockedOnRoute = false;
+            },
+            { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
+          );
+        } catch (_) {
+          gpsLockedOnRoute = false;
+        }
+      }
+    }
+
+    // Automatic 1-second hands-free stop arrival detector (syncs automatically when each stop is reached!)
+    async function autoSyncStationArrivalTick() {
+      if (!activeBus || !activeBus.tripActive || activeBus.notRunningToday || activeBus.isStationary || activeBus.status === 'not_running' || autoSyncBusy) return;
+      const maxIdx = Math.max(0, (activeBus.stops ? activeBus.stops.length : 1) - 1);
+      const eff = computeEffectivePosition(activeBus, Date.now(), activeBus.lastUpdated || Date.now());
+      renderDashboard();
+
+      if (locationMode === 'auto' && Date.now() >= manualOverrideUntil && !gpsLockedOnRoute && eff.stopIndex !== lastAutoSyncedStop) {
+        autoSyncBusy = true;
+        lastAutoSyncedStop = eff.stopIndex;
+        const arrivedName = activeBus.stops[eff.stopIndex] ? activeBus.stops[eff.stopIndex].name : '';
+        try {
+          if (eff.stopIndex >= maxIdx) {
+            await sendBusUpdate(
+              { tripActive: false, stopIndex: maxIdx, segmentProgress: 0 },
+              `Arrived at Destination: ${arrivedName} — Trip Completed ✓`
+            );
+            stopAutoStopTracker();
+          } else {
+            await sendBusUpdate(
+              { tripActive: true, stopIndex: eff.stopIndex, segmentProgress: eff.segmentProgress },
+              `Auto-fetched arrival: ${arrivedName} ✓`
+            );
+          }
+        } finally {
+          autoSyncBusy = false;
+        }
+      }
+    }
+
+
+    window.setLocationMode = function(mode) {
+      locationMode = mode === 'manual' ? 'manual' : 'auto';
+      if (locationMode === 'auto') {
+        manualOverrideUntil = 0;
+        showToast('📡 Auto GPS Lock resumed ✓');
+      } else {
+        showToast('🖐️ Manual Override ON — tap any stop to set location');
+      }
+      renderDashboard();
+    };
+
+    window.manualSelectStop = function(targetIdx) {
+      if (!activeBus || !Array.isArray(activeBus.stops) || !activeBus.stops[targetIdx]) return;
+      if (locationMode === 'auto') {
+        manualOverrideUntil = Date.now() + 90000;
+      }
+      lastAutoSyncedStop = targetIdx;
+      const stopName = activeBus.stops[targetIdx].name;
+      sendBusUpdate(
+        { tripActive: true, notRunningToday: false, notRunningReason: '', isStationary: false, stopIndex: targetIdx, segmentProgress: 0 },
+        `Location set to ${stopName} ✓`
+      );
+      if (gpsWatchId === null) startAutoStopTracker();
+    };
+
+    window.manualStepStop = function(delta) {
+      if (!activeBus || !Array.isArray(activeBus.stops) || !activeBus.stops.length) return;
+      const eff = computeEffectivePosition(activeBus, Date.now(), activeBus.lastUpdated || Date.now());
+      const nextIdx = Math.max(0, Math.min(activeBus.stops.length - 1, eff.stopIndex + delta));
+      window.manualSelectStop(nextIdx);
+    };
+
+    window.manualMoveAhead = function() {
+      if (!activeBus || !Array.isArray(activeBus.stops) || !activeBus.stops.length) return;
+      if (locationMode === 'auto') manualOverrideUntil = Date.now() + 90000;
+      const eff = computeEffectivePosition(activeBus, Date.now(), activeBus.lastUpdated || Date.now());
+      let idx = eff.stopIndex;
+      let prog = eff.segmentProgress + 0.35;
+      if (idx >= activeBus.stops.length - 1) prog = 0;
+      else if (prog >= 1) { idx += 1; prog = 0; }
+      lastAutoSyncedStop = idx;
+      sendBusUpdate(
+        { tripActive: true, notRunningToday: false, notRunningReason: '', isStationary: false, stopIndex: idx, segmentProgress: Number(prog.toFixed(2)) },
+        `Moved forward (${activeBus.stops[idx].name}) ✓`
+      );
+      if (gpsWatchId === null) startAutoStopTracker();
+    };
+
+    window.announceNextStopPA = function() {
+      if (!activeBus || !Array.isArray(activeBus.stops) || !activeBus.stops.length) return;
+      const eff = computeEffectivePosition(activeBus, Date.now(), activeBus.lastUpdated || Date.now());
+      const curName = activeBus.stops[eff.stopIndex].name;
+      const nxtIdx = Math.min(activeBus.stops.length - 1, eff.stopIndex + 1);
+      const nxtName = activeBus.stops[nxtIdx].name;
+      const rKn = formatRouteNoForKannada(activeBus.routeNo);
+      const cKn = getStopKannadaName(curName);
+      const nKn = getStopKannadaName(nxtName);
+      const knText = eff.stopIndex >= activeBus.stops.length - 1
+        ? `ಬಸ್ ${rKn} ಅಂತಿಮ ನಿಲ್ದಾಣ ${cKn} ತಲುಪಿದೆ.`
+        : `ಬಸ್ ${rKn} ಈಗ ${cKn} ದಲ್ಲಿದೆ. ಮುಂದಿನ ನಿಲ್ದಾಣ ${nKn}.`;
+      const enText = eff.stopIndex >= activeBus.stops.length - 1
+        ? `Bus ${activeBus.routeNo} has arrived at final terminus ${curName}.`
+        : `Bus ${activeBus.routeNo} is at ${curName}. Next stop is ${nxtName}.`;
+      speakCrewMetro(knText, enText);
+      showToast(`🔊 Announcing: ${curName} → ${nxtName}`);
+    };
+
+    window.reverseDriverTrip = function() {
+      if (!activeBus || !Array.isArray(activeBus.stops) || activeBus.stops.length < 2) return;
+      const newFrom = activeBus.to;
+      const newTo = activeBus.from;
+      const revStops = [...activeBus.stops].reverse();
+      const totalKm = Number(revStops[0].km || 0);
+      const nowMin = Math.floor(Date.now() / 60000);
+      const fmtClock = (m) => new Date((nowMin + m) * 60000).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+      let cumMin = 0;
+      activeBus.stops = revStops.map((st, idx) => {
+        const kmVal = Number(Math.max(0, Math.abs(totalKm - Number(st.km || 0))).toFixed(1));
+        if (idx > 0) {
+          const prevKm = Number(Math.max(0, Math.abs(totalKm - Number(revStops[idx - 1].km || 0))).toFixed(1));
+          cumMin += calcSegmentMinutes(Math.abs(kmVal - prevKm));
+        }
+        return { name: st.name, km: kmVal, offsetMin: cumMin, schedTime: fmtClock(cumMin) };
+      });
+      activeBus.from = newFrom;
+      activeBus.to = newTo;
+      activeBus.name = `${newFrom} – ${newTo}`;
+      lastAutoSyncedStop = 0;
+      draftReason = '';
+      draftDelayMins = 0;
+      draftNote = '';
+      sendBusUpdate(
+        { reverseTrip: true, tripActive: true, stopIndex: 0, segmentProgress: 0, delayMins: 0, delayReason: '', delayNote: '' },
+        `🔄 Reversed Trip: ${newFrom} → ${newTo} (LIVE ✓)`
+      );
+      startAutoStopTracker();
+      fetchDriverAiAdvisory();
+    };
+
+    function renderDriverAiPanel() {
+      const relEl = document.getElementById('drvAiRelBadge');
+      const msgEl = document.getElementById('drvAiMsg');
+      const actEl = document.getElementById('drvAiActionWrap');
+      if (!relEl || !msgEl || !actEl) return;
+      if (!driverAiData) {
+        relEl.textContent = 'AI Standby';
+        msgEl.textContent = 'Start trip or connect to server to receive live AI congestion & bottleneck advisories.';
+        actEl.innerHTML = '';
+        return;
+      }
+      const rel = typeof driverAiData.reliabilityScore === 'number' ? driverAiData.reliabilityScore : 86;
+      const trend = driverAiData.trendLabel || 'Steady';
+      const adv = driverAiData.driverAdvisory || {};
+      relEl.textContent = `${rel}% Reliable • ${trend}`;
+      msgEl.textContent = lang === 'kn' ? (adv.actionKn || adv.actionEn || '') : (adv.actionEn || '');
+      const sugMins = Number(adv.suggestedDelayBroadcastMin || 0);
+      const bnName = adv.nextBottleneck ? adv.nextBottleneck.name : 'Corridor';
+      const btnHtml = sugMins > 0
+        ? `<button type="button" class="drv-ai-act-btn" onclick="applyAiSuggestedDelay(${sugMins}, '${escHtml(bnName)}')">📢 1-Tap Broadcast AI Warning (+${sugMins}m near ${escHtml(bnName)})</button>`
+        : '';
+      if (actEl.dataset.lastHtml !== btnHtml) {
+        actEl.dataset.lastHtml = btnHtml;
+        actEl.innerHTML = btnHtml;
+      }
+    }
+
+    window.applyAiSuggestedDelay = function(mins, stopName) {
+      draftReason = 'Traffic Jam';
+      draftDelayMins = mins;
+      draftNote = `AI congestion alert near ${stopName}`;
+      const nEl = document.getElementById('delayNoteInput');
+      if (nEl) nEl.value = draftNote;
+      sendBusUpdate(
+        { delayReason: draftReason, delayMins: draftDelayMins, delayNote: draftNote },
+        `Broadcasted AI warning: +${mins}m near ${stopName} ✓`
+      );
+    };
+
+    async function fetchDriverAiAdvisory() {
+      if (!activeBus || !navigator.onLine || (isFileProtocol && !serverBase)) return;
+      try {
+        const res = await fetch(apiUrl('/api/route/' + encodeURIComponent(activeBus.id) + '/predict'), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok) {
+          driverAiData = data;
+          renderDashboard();
+        }
+      } catch (_) {}
+    }
+
+    function stopDriverAiPolling() {
+      if (driverAiTimer) { clearInterval(driverAiTimer); driverAiTimer = null; }
+      driverAiData = null;
+    }
+
+    function startDriverAiPolling() {
+      stopDriverAiPolling();
+      fetchDriverAiAdvisory();
+      driverAiTimer = setInterval(fetchDriverAiAdvisory, 15000);
+    }
+
+
+    // =========================================================================
+    // INTERACTIVE DRIVER PORTAL: MENU DRAWER, SUB-MENUS, SCHEDULE, PROFILE &
+    // STRICT IMAGE/JPG-ONLY PROFILE PICTURE + BUS IMAGE UPLOAD
+    // =========================================================================
+    function getAllSavedProfiles() {
+      try { return JSON.parse(safeGetStorage(STORAGE_PROFILES_KEY, '{}')) || {}; } catch (_) { return {}; }
+    }
+    function persistCrewProfileLocal() {
+      if (!activeUsername) return;
+      const all = getAllSavedProfiles();
+      all[activeUsername] = { ...crewProfile, username: activeUsername, updatedAt: Date.now() };
+      safeSetStorage(STORAGE_PROFILES_KEY, JSON.stringify(all));
+    }
+    function mergeCrewProfile(p) {
+      if (!p || typeof p !== 'object') return;
+      crewProfile = { ...crewProfile, ...p };
+      if (activeBus && crewProfile.busImage) activeBus.busImage = crewProfile.busImage;
+      persistCrewProfileLocal();
+    }
+    function loadCrewProfileForActive() {
+      const all = getAllSavedProfiles();
+      const saved = (activeUsername && all[activeUsername]) ? all[activeUsername] : {};
+      crewProfile = {
+        username: activeUsername || saved.username || 'crew',
+        crewRole: (activeBus && activeBus.crewRole) || saved.crewRole || selectedRole || 'Driver',
+        crewName: (activeBus && activeBus.crewName) || saved.crewName || 'Crew Member',
+        crewPhone: (activeBus && activeBus.crewPhone) || saved.crewPhone || '',
+        licenseNo: saved.licenseNo || '',
+        shiftSlot: saved.shiftSlot || 'Morning (6 AM – 2 PM)',
+        profilePhoto: saved.profilePhoto || crewProfile.profilePhoto || '',
+        busImage: saved.busImage || (activeBus && activeBus.busImage) || crewProfile.busImage || ''
+      };
+      if (activeBus && crewProfile.busImage) activeBus.busImage = crewProfile.busImage;
+      persistCrewProfileLocal();
+    }
+
+    window.toggleDriverDrawer = function(openFlag) {
+      const drw = document.getElementById('drvNavDrawer');
+      const bg = document.getElementById('drvDrawerBackdrop');
+      if (!drw || !bg) return;
+      const show = typeof openFlag === 'boolean' ? openFlag : !drw.classList.contains('open');
+      drw.classList.toggle('open', show);
+      bg.classList.toggle('open', show);
+    };
+
+    window.toggleSubmenu = function(subId, btnEl) {
+      const el = document.getElementById(subId);
+      if (!el) return;
+      const isOpen = el.classList.toggle('open');
+      if (btnEl) {
+        const c = btnEl.querySelector('.drv-caret');
+        if (c) c.textContent = isOpen ? '▾' : '▸';
+      }
+    };
+
+    window.switchDriverSection = function(sec) {
+      const valid = ['home', 'schedule', 'busphoto', 'profile'];
+      activeSection = valid.includes(sec) ? sec : 'home';
+      valid.forEach((s) => {
+        const cap = s.charAt(0).toUpperCase() + s.slice(1);
+        const view = document.getElementById('drvView' + cap);
+        const qBtn = document.getElementById('qnav' + cap);
+        if (view) view.style.display = (s === activeSection) ? 'block' : 'none';
+        if (qBtn) qBtn.classList.toggle('active', s === activeSection);
+      });
+      if (activeSection === 'schedule') renderScheduleView();
+      if (activeSection === 'profile' || activeSection === 'busphoto') renderProfileAndMedia();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.navFromDrawer = function(sec, focusTarget) {
+      toggleDriverDrawer(false);
+      switchDriverSection(sec);
+      if (!focusTarget) return;
+      setTimeout(() => {
+        if (focusTarget === 'triggerAvatar') {
+          const inp = document.getElementById('profilePhotoInput');
+          if (inp) inp.click();
+          return;
+        }
+        const el = document.getElementById(focusTarget);
+        if (el) {
+          if (el.tagName === 'DETAILS') el.open = true;
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (typeof el.focus === 'function' && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) el.focus();
+        }
+      }, 180);
+    };
+
+    function renderProfileAndMedia() {
+      const hasProfilePhoto = Boolean(crewProfile.profilePhoto && crewProfile.profilePhoto.startsWith('data:image/'));
+      const dashBtn = document.getElementById('dashProfileAvatarBtn');
+      const dashImg = document.getElementById('dashProfileAvatar');
+      if (dashBtn && dashImg) {
+        dashBtn.style.display = hasProfilePhoto ? 'inline-flex' : 'none';
+        if (hasProfilePhoto) dashImg.src = crewProfile.profilePhoto;
+        else dashImg.removeAttribute('src');
+      }
+      const profWrap = document.getElementById('profileAvatarWrap');
+      const profImg = document.getElementById('profileAvatarImg');
+      if (profWrap && profImg) {
+        profWrap.style.display = hasProfilePhoto ? 'block' : 'none';
+        if (hasProfilePhoto) profImg.src = crewProfile.profilePhoto;
+        else profImg.removeAttribute('src');
+      }
+      const drwImg = document.getElementById('drawerAvatarImg');
+      if (drwImg) {
+        drwImg.style.display = hasProfilePhoto ? 'block' : 'none';
+        if (hasProfilePhoto) drwImg.src = crewProfile.profilePhoto;
+        else drwImg.removeAttribute('src');
+      }
+      const dName = document.getElementById('drawerCrewName');
+      const dSub = document.getElementById('drawerCrewSub');
+      if (dName) dName.textContent = crewProfile.crewName || 'Crew Member';
+      if (dSub && activeBus) dSub.textContent = `Route ${activeBus.routeNo} • ${activeBus.busNumber}`;
+
+      const pName = document.getElementById('profileDisplayName');
+      const pMeta = document.getElementById('profileDisplayMeta');
+      if (pName) pName.textContent = crewProfile.crewName || 'Crew Member';
+      if (pMeta) pMeta.textContent = `@${crewProfile.username || 'crew'} • ${crewProfile.crewRole || 'Driver'} • Verified`;
+
+      const setVal = (id, v) => { const e = document.getElementById(id); if (e && document.activeElement !== e) e.value = v || ''; };
+      setVal('profNameInput', crewProfile.crewName);
+      setVal('profPhoneInput', crewProfile.crewPhone);
+      setVal('profRoleSelect', crewProfile.crewRole || 'Driver');
+      setVal('profLicenseInput', crewProfile.licenseNo || '');
+      setVal('profShiftSelect', crewProfile.shiftSlot || 'Morning (6 AM – 2 PM)');
+      if (activeBus) setVal('profBusReadonly', `Route ${activeBus.routeNo} • ${activeBus.busNumber} (${activeBus.from} → ${activeBus.to})`);
+
+      const rmProf = document.getElementById('removeProfPhotoBtn');
+      if (rmProf) rmProf.style.display = crewProfile.profilePhoto ? 'inline-flex' : 'none';
+
+      // Bus Image Previews (both Bus Photo tab and Home Dashboard banner)
+      const hasBusImg = Boolean(crewProfile.busImage);
+      const bpImg = document.getElementById('busPhotoPreviewImg');
+      const bpEmpty = document.getElementById('busPhotoEmptyState');
+      const rmBusBtn = document.getElementById('removeBusImgBtn');
+      const bpMeta = document.getElementById('busPhotoMeta');
+      if (bpImg) { bpImg.src = crewProfile.busImage || ''; bpImg.style.display = hasBusImg ? 'block' : 'none'; }
+      if (bpEmpty) bpEmpty.style.display = hasBusImg ? 'none' : 'flex';
+      if (rmBusBtn) rmBusBtn.style.display = hasBusImg ? 'inline-flex' : 'none';
+      if (bpMeta) bpMeta.textContent = hasBusImg && activeBus ? `Saved JPEG image for ${activeBus.busNumber} (Route ${activeBus.routeNo})` : 'Accepted formats: .JPG, .JPEG, .PNG, .WEBP only (auto-optimized to JPEG)';
+    }
+
+    function renderScheduleView() {
+      if (!activeBus || !Array.isArray(activeBus.stops)) return;
+      const stops = activeBus.stops;
+      const maxIdx = Math.max(0, stops.length - 1);
+      const eff = computeEffectivePosition(activeBus, Date.now(), activeBus.lastUpdated || Date.now());
+      const nowMs = Date.now();
+      const totalKm = Number((stops[maxIdx] && stops[maxIdx].km) || 0);
+
+      const subEl = document.getElementById('schedSummarySub');
+      if (subEl) subEl.textContent = `Route ${activeBus.routeNo} (${activeBus.busNumber}) • ${activeBus.from} → ${activeBus.to}`;
+      const stCount = document.getElementById('schedTotalStops');
+      const stKm = document.getElementById('schedTotalKm');
+      const stFare = document.getElementById('schedFullFare');
+      const stShift = document.getElementById('schedShiftVal');
+      if (stCount) stCount.textContent = String(stops.length);
+      if (stKm) stKm.textContent = `${totalKm.toFixed(1)} km`;
+      if (stFare) stFare.textContent = `₹${estimateFareRs(totalKm)}`;
+      if (stShift) stShift.textContent = (crewProfile.shiftSlot || 'Morning').split(' ')[0];
+
+      const svcAlertEl = document.getElementById('schedServiceAlert');
+      if (svcAlertEl) {
+        const sInf = getBusServiceInfo(activeBus, nowMs);
+        if (sInf.isNotRunning) {
+          svcAlertEl.style.display = 'block';
+          svcAlertEl.innerHTML = `<div class="drv-notrun-banner"><div><strong>🚫 Bus Not Going Today (${escHtml(sInf.reason)})</strong><small>${escHtml(activeBus.delayNote || 'Service suspended for today.')}</small></div><button type="button" class="drv-resume-btn" onclick="resumeTodayService()">Resume</button></div>`;
+        } else if (sInf.isNotMoving) {
+          svcAlertEl.style.display = 'block';
+          svcAlertEl.innerHTML = `<div class="alert-strip amber" style="margin:0;"><strong>⏸ ${escHtml(sInf.labelEn)}:</strong> ${escHtml(sInf.reason)}</div>`;
+        } else {
+          svcAlertEl.style.display = 'none';
+          svcAlertEl.innerHTML = '';
+        }
+      }
+      const listEl = document.getElementById('schedStopList');
+      if (!listEl) return;
+      const html = stops.map((st, i) => {
+        const etaMs = computeStopEtaMs(activeBus, eff, i);
+        const liveClock = formatClockAtDate(getStopClockDate(nowMs, etaMs));
+        const isAt = activeBus.tripActive && i === eff.stopIndex && eff.segmentProgress <= 0.12;
+        const isDone = activeBus.tripActive && (i < eff.stopIndex || (i === eff.stopIndex && eff.segmentProgress > 0.12));
+        const isNext = activeBus.tripActive && i === eff.stopIndex + 1;
+        const badge = isAt ? '<span class="drv-sch-badge live">AT STOP</span>'
+          : (isDone ? '<span class="drv-sch-badge done">DEPARTED</span>'
+            : (isNext ? '<span class="drv-sch-badge next">NEXT</span>' : '<span class="drv-sch-badge">UPCOMING</span>'));
+        return `
+          <div class="drv-schedule-row ${isAt ? 'current' : (isDone ? 'done' : '')}">
+            <div class="drv-sch-num mono">${i + 1}</div>
+            <div style="flex:1;min-width:0;">
+              <div class="drv-sch-name">${escHtml(st.name)} <span style="font-size:11px;color:var(--muted);">(${escHtml(getStopKannadaName(st.name))})</span></div>
+              <div class="drv-sch-meta mono">${Number(st.km || 0).toFixed(1)} km • Sch ${escHtml(st.schedTime || liveClock)} • Live ${escHtml(liveClock)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              ${badge}
+              <button type="button" class="drv-sch-set-btn" onclick="manualSelectStop(${i})">Set Here</button>
+            </div>
+          </div>`;
+      }).join('');
+      if (listEl.dataset.lastHtml !== html) {
+        listEl.dataset.lastHtml = html;
+        listEl.innerHTML = html;
+      }
+    }
+
+    // Strict Image / JPG-only validator & canvas compressor (rejects PDFs, docs, videos, SVGs, etc.)
+    const ALLOWED_IMAGE_MIME = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+    const ALLOWED_IMAGE_EXT = /\.(jpe?g|png|webp)$/i;
+
+    function processStrictImageUpload(file, maxWidth, errElId, onReady) {
+      const errEl = document.getElementById(errElId);
+      if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+      if (!file) return;
+      const mime = String(file.type || '').toLowerCase();
+      const name = String(file.name || '');
+      if (!ALLOWED_IMAGE_MIME.has(mime) || !ALLOWED_IMAGE_EXT.test(name)) {
+        const msg = `Invalid file "${name}". Only JPG, JPEG, PNG, or WEBP image files are accepted — nothing else!`;
+        if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+        showToast('Only JPG / PNG image files are allowed!');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        const msg = 'Image file is too large (max 10 MB). Please pick a smaller JPG image.';
+        if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+        showToast(msg);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, maxWidth / Math.max(1, img.width));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            onReady(jpegDataUrl);
+          } catch (_) {
+            const msg = 'Could not read image file. Please select a standard JPG photo.';
+            if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+          }
+        };
+        img.onerror = () => {
+          const msg = 'Corrupted or unsupported file. Only real JPG / PNG / WEBP images are accepted.';
+          if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+          showToast('Invalid image file!');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function syncProfileToBackend(extraPatch, successMsg) {
+      persistCrewProfileLocal();
+      if (activeBus) {
+        activeBus.crewName = crewProfile.crewName;
+        activeBus.crewPhone = crewProfile.crewPhone;
+        activeBus.crewRole = crewProfile.crewRole;
+        activeBus.crewPhoto = crewProfile.profilePhoto || '';
+        activeBus.busImage = crewProfile.busImage || '';
+        const i = fleet.findIndex((b) => b.id === activeBus.id);
+        if (i !== -1) fleet[i] = activeBus;
+        if (activeUsername) {
+          safeSetStorage(STORAGE_SESSION_KEY, JSON.stringify({ username: activeUsername, busId: activeBus.id, busSnapshot: activeBus, savedAt: Date.now() }));
+        }
+        pushLocalSync();
+      }
+      renderProfileAndMedia();
+      renderDashboard();
+
+      const canCallServer = !isFileProtocol || Boolean(serverBase);
+      if (canCallServer && navigator.onLine && activeUsername) {
+        try {
+          const body = {
+            username: activeUsername || 'crew_live',
+            busId: activeBus ? activeBus.id : '',
+            busNumber: activeBus ? activeBus.busNumber : '',
+            routeNo: activeBus ? activeBus.routeNo : '',
+            from: activeBus ? activeBus.from : '',
+            to: activeBus ? activeBus.to : '',
+            crewName: crewProfile.crewName,
+            crewPhone: crewProfile.crewPhone,
+            crewRole: crewProfile.crewRole,
+            licenseNo: crewProfile.licenseNo,
+            shiftSlot: crewProfile.shiftSlot,
+            profilePhoto: crewProfile.profilePhoto,
+            busImage: crewProfile.busImage,
+            ...(extraPatch || {})
+          };
+          const res = await fetchApiWithFallback('/api/driver/profile', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+          });
+          const data = await res.json();
+          if (res.ok && data.ok && data.profile) {
+            mergeCrewProfile(data.profile);
+          }
+        } catch (_) {}
+      }
+      if (successMsg) showToast(successMsg);
+    }
+
+    window.saveDriverProfile = async function() {
+      const name = String(document.getElementById('profNameInput').value || '').trim();
+      const phone = String(document.getElementById('profPhoneInput').value || '').replace(/\D/g, '');
+      const role = document.getElementById('profRoleSelect').value === 'Conductor' ? 'Conductor' : 'Driver';
+      const lic = String(document.getElementById('profLicenseInput').value || '').trim();
+      const shift = String(document.getElementById('profShiftSelect').value || 'Morning (6 AM – 2 PM)');
+      if (!name || phone.length < 10) {
+        return showToast('Enter a valid Name and 10-digit Phone Number.');
+      }
+      crewProfile.crewName = name;
+      crewProfile.crewPhone = phone;
+      crewProfile.crewRole = role;
+      crewProfile.licenseNo = lic;
+      crewProfile.shiftSlot = shift;
+      await syncProfileToBackend(null, 'Driver Profile Saved ✓');
+    };
+
+    window.removeProfilePhoto = async function() {
+      crewProfile.profilePhoto = '';
+      await syncProfileToBackend({ profilePhoto: '' }, 'Profile picture removed');
+    };
+
+    window.removeBusImage = async function() {
+      crewProfile.busImage = '';
+      await syncProfileToBackend({ busImage: '' }, 'Bus image removed');
+    };
+
+    window.submitChangePasskey = async function() {
+      const errEl = document.getElementById('passkeyChangeErr');
+      if (errEl) errEl.style.display = 'none';
+      const curP = String(document.getElementById('curPassInput').value || '').trim();
+      const newP = String(document.getElementById('newPassInput').value || '').trim();
+      const confP = String(document.getElementById('confNewPassInput').value || '').trim();
+      if (!curP || newP.length < 4 || newP !== confP) {
+        if (errEl) {
+          errEl.textContent = newP !== confP ? 'New passkeys do not match.' : 'Enter current passkey and a new passkey (min 4 chars).';
+          errEl.style.display = 'block';
+        }
+        return;
+      }
+      const localMap = getLocalCrewMap();
+      const canCallServer = !isFileProtocol || Boolean(serverBase);
+      if (canCallServer && navigator.onLine && activeUsername) {
+        try {
+          const res = await fetch(apiUrl('/api/driver/change-passkey'), {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: activeUsername, currentPasskey: curP, newPasskey: newP })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            if (errEl) { errEl.textContent = data.error || 'Passkey update failed.'; errEl.style.display = 'block'; }
+            return;
+          }
+        } catch (_) {}
+      }
+      if (activeUsername && localMap[activeUsername]) {
+        localMap[activeUsername].passkey = newP;
+        saveLocalCrewMap(localMap);
+      }
+      document.getElementById('curPassInput').value = '';
+      document.getElementById('newPassInput').value = '';
+      document.getElementById('confNewPassInput').value = '';
+      showToast('Permanent Passkey updated ✓');
+    };
+
+    // Bind strict JPG/Image-only file inputs
+    const profPhotoInp = document.getElementById('profilePhotoInput');
+    if (profPhotoInp) {
+      profPhotoInp.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        processStrictImageUpload(file, 420, 'profilePhotoErr', async (dataUrl) => {
+          crewProfile.profilePhoto = dataUrl;
+          await syncProfileToBackend({ profilePhoto: dataUrl }, 'Profile Picture Updated ✓');
+        });
+      });
+    }
+    const busImgInp = document.getElementById('busImageFileInput');
+    if (busImgInp) {
+      busImgInp.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        processStrictImageUpload(file, 960, 'busPhotoErr', async (dataUrl) => {
+          crewProfile.busImage = dataUrl;
+          await syncProfileToBackend({ busImage: dataUrl }, 'Bus Image Uploaded & Saved ✓');
+        });
+      });
+    }
+
+
+    window.pickNotRunReason = function(r) {
+      draftNotRunReason = r || 'Not Scheduled Today';
+      renderDashboard();
+    };
+
+    window.markNotRunningToday = function() {
+      if (!activeBus) return;
+      stopAutoStopTracker();
+      const noteEl = document.getElementById('notRunNoteInput');
+      const note = noteEl ? noteEl.value.trim() : '';
+      const finalNote = note || `This bus is not going today (${draftNotRunReason}).`;
+      draftReason = 'Not Running Today';
+      draftDelayMins = 0;
+      draftNote = finalNote;
+      sendBusUpdate(
+        {
+          notRunningToday: true,
+          notRunningReason: draftNotRunReason,
+          tripActive: false,
+          isStationary: true,
+          delayMins: 0,
+          delayReason: 'Not Running Today',
+          delayNote: finalNote
+        },
+        `Marked Not Going Today (${draftNotRunReason}) ✓`
+      );
+      speakCrewMetro(
+        `ಬಸ್ ${formatRouteNoForKannada(activeBus.routeNo)} ಇಂದು ಸಂಚರಿಸುವುದಿಲ್ಲ ಎಂದು ನವೀಕರಿಸಲಾಗಿದೆ.`,
+        `Bus ${activeBus.routeNo} is marked not running today.`
+      );
+    };
+
+    window.resumeTodayService = function() {
+      if (!activeBus) return;
+      draftReason = '';
+      draftDelayMins = 0;
+      draftNote = '';
+      const noteEl = document.getElementById('notRunNoteInput');
+      if (noteEl) noteEl.value = '';
+      sendBusUpdate(
+        {
+          notRunningToday: false,
+          notRunningReason: '',
+          isStationary: false,
+          tripActive: false,
+          status: 'scheduled',
+          delayReason: '',
+          delayMins: 0,
+          delayNote: ''
+        },
+        'Service restored for today — tap START TRIP when departing ✓'
+      );
+    };
+
+    window.toggleStationaryNow = function() {
+      if (!activeBus) return;
+      if (activeBus.notRunningToday || activeBus.status === 'not_running') {
+        return showToast('Resume today\'s service first.');
+      }
+      if (!activeBus.tripActive) {
+        return showToast('Tap START TRIP first — scheduled bus is already waiting / not moving.');
+      }
+      const nextStat = !activeBus.isStationary;
+      sendBusUpdate(
+        { isStationary: nextStat },
+        nextStat ? '⏸ Marked Halted / Not Moving' : '▶ Resumed Live Movement ✓'
+      );
+    };
+
+    window.toggleTrip = () => {
+      if (!activeBus) return;
+      const nxt = !activeBus.tripActive;
+      const maxIdx = Math.max(0, (activeBus.stops ? activeBus.stops.length : 1) - 1);
+      const patch = { tripActive: nxt };
+
+      if (nxt) {
+        patch.notRunningToday = false;
+        patch.notRunningReason = '';
+        patch.isStationary = false;
+        if (activeBus.delayReason === 'Not Running Today') patch.delayReason = '';
+        // Restart cleanly from origin if previous trip had already finished at destination
+        if ((activeBus.stopIndex || 0) >= maxIdx) {
+          patch.stopIndex = 0;
+          patch.segmentProgress = 0;
+        }
+        if (activeBus.delayNote && activeBus.delayNote.toLowerCase().includes('not started')) {
+          patch.delayNote = '';
+          draftNote = '';
+        }
+      } else {
+        stopAutoStopTracker();
+      }
+
+      sendBusUpdate(patch, nxt ? 'Trip LIVE — Stops will fetch automatically ✓' : 'Trip ended');
+      if (nxt) startAutoStopTracker();
+    };
+    window.pickReason = (r) => {
+      draftDirty = true;
+      draftReason = r;
+      if (!r) {
+        draftDelayMins = 0;
+        draftNote = '';
+        const nEl = document.getElementById('delayNoteInput');
+        if (nEl) nEl.value = '';
+      } else if (r === 'Bus Breakdown' && draftDelayMins < 60) {
+        draftDelayMins = 120;
+      } else if (draftDelayMins === 0) {
+        draftDelayMins = 15;
+      }
+      renderDashboard();
+    };
+    window.pickDelayMins = (m) => {
+      draftDirty = true;
+      draftDelayMins = m;
+      if (m === 0) {
+        draftReason = '';
+        draftNote = '';
+        const nEl = document.getElementById('delayNoteInput');
+        if (nEl) nEl.value = '';
+      } else if (!draftReason) {
+        draftReason = 'Traffic Jam';
+      }
+      renderDashboard();
+    };
+    window.clearTrafficAndBroadcast = () => {
+      if (activeBus && activeBus.notRunningToday) return showToast('Bus is marked Not Going Today — tap "Resume Service" first.');
+      draftDirty = false;
+      draftReason = '';
+      draftDelayMins = 0;
+      draftNote = '';
+      const nEl = document.getElementById('delayNoteInput');
+      if (nEl) nEl.value = '';
+      renderDashboard();
+      sendBusUpdate({ delayReason: '', delayMins: 0, delayNote: '' }, 'Traffic & delay cleared — Bus is On Time ✓');
+    };
+    window.broadcastDelay = () => {
+      if (activeBus && activeBus.notRunningToday) return showToast('Bus is marked Not Going Today — tap "Resume Service" first.');
+      draftDirty = false;
+      const note = document.getElementById('delayNoteInput').value.trim();
+      draftNote = note;
+      if (draftDelayMins === 0) draftReason = '';
+      sendBusUpdate({ delayReason: draftReason, delayMins: draftDelayMins, delayNote: note }, draftDelayMins > 0 ? `Delay broadcasted (+${draftDelayMins}m)` : 'Marked On Time ✓');
+    };
+
+    const DRV_TEXT_LABELS = ['A-', 'A', 'A+', 'A++', 'A+++'];
+    function getDrvTextLevel() {
+      const v = Number(safeGetStorage('wimb_large_text_v1', '1'));
+      return Number.isFinite(v) && v >= 0 && v <= 4 ? v : 1;
+    }
+    function applyDriverA11y() {
+      const sun = safeGetStorage('wimb_sunlight_mode_v1', '0') === '1';
+      const lvl = getDrvTextLevel();
+      document.body.classList.toggle('sunlight-mode', sun);
+      document.documentElement.setAttribute('data-text-scale', String(lvl));
+      document.body.setAttribute('data-text-scale', String(lvl));
+      document.body.classList.toggle('large-text', lvl >= 2);
+      const sBtn = document.getElementById('sunlightBtn');
+      const lBtn = document.getElementById('largeTextBtn');
+      if (sBtn) sBtn.textContent = sun ? '🌙' : '☀️';
+      if (lBtn) lBtn.textContent = DRV_TEXT_LABELS[lvl];
+    }
+    window.toggleSunlightMode = () => {
+      const nxt = safeGetStorage('wimb_sunlight_mode_v1', '0') !== '1';
+      safeSetStorage('wimb_sunlight_mode_v1', nxt ? '1' : '0');
+      applyDriverA11y();
+      showToast(nxt ? 'Sunlight Mode ON ☀️' : 'Dark Mode ON 🌙');
+    };
+    window.toggleLargeText = () => {
+      const nxt = (getDrvTextLevel() + 1) % DRV_TEXT_LABELS.length;
+      safeSetStorage('wimb_large_text_v1', String(nxt));
+      applyDriverA11y();
+      showToast('Text Size: ' + DRV_TEXT_LABELS[nxt]);
+    };
+    applyDriverA11y();
+    window.setCrowd = (c) => sendBusUpdate({ crowd: c }, `Crowd: ${c}`);
+
+    window.toggleLang = () => {
+      lang = lang === 'en' ? 'kn' : 'en';
+      safeSetStorage('wimb_lang_v1', lang);
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
+      document.getElementById('appTitle').textContent = lang === 'en' ? 'Namma Bus Crew' : 'ನಮ್ಮ ಬಸ್ ಸಿಬ್ಬಂದಿ';
+      document.getElementById('appSub').textContent = lang === 'en' ? 'Driver & Conductor Control' : 'ಲೈವ್ ಬಸ್ ನಿಯಂತ್ರಣ';
+      document.getElementById('loginHeading').textContent = lang === 'en' ? 'Crew Sign In' : 'ಸಿಬ್ಬಂದಿ ಲಾಗಿನ್';
+      document.getElementById('lblName').textContent = lang === 'en' ? 'Full Name' : 'ಪೂರ್ಣ ಹೆಸರು';
+      document.getElementById('lblPhone').textContent = lang === 'en' ? 'Phone Number (10 digits)' : 'ಫೋನ್ ಸಂಖ್ಯೆ';
+      document.getElementById('lblBusNo').textContent = lang === 'en' ? 'Bus Number' : 'ಬಸ್ ಸಂಖ್ಯೆ';
+      document.getElementById('lblStart').textContent = lang === 'en' ? 'Route Start Point' : 'ಆರಂಭಿಕ ನಿಲ್ದಾಣ';
+      document.getElementById('lblEnd').textContent = lang === 'en' ? 'Route End Point' : 'ಅಂತಿಮ ನಿಲ್ದಾಣ';
+      refreshChatChrome();
+    };
+    window.openServerModal = () => { document.getElementById('serverUrlInput').value = serverBase; document.getElementById('serverModal').classList.add('open'); };
+    window.closeServerModal = () => document.getElementById('serverModal').classList.remove('open');
+    window.saveServerUrl = () => { serverBase = document.getElementById('serverUrlInput').value.trim(); safeSetStorage(STORAGE_SERVER_KEY, serverBase); closeServerModal(); fetchFleet().then(flushOfflineQueue); showToast('Backend URL saved ✓'); };
+
+    // --- CREW HELP CHATBOT ---
+    let chatOpen = false, chatInit = false;
+    const CHAT_CHIPS = {
+      en: [
+        { label: 'Start / End Trip', q: 'Start trip' },
+        { label: 'Switch Manual Mode', q: 'Switch to manual mode' },
+        { label: 'Reverse Trip', q: 'Reverse trip' },
+        { label: 'Report Delay', q: 'How do I report breakdown or delay?' }
+      ],
+      kn: [
+        { label: 'ಟ್ರಿಪ್ ಆರಂಭಿಸಿ', q: 'ಟ್ರಿಪ್ ಆರಂಭಿಸಿ' },
+        { label: 'ಮ್ಯಾನ್ಯುವಲ್ ಮೋಡ್', q: 'ಮ್ಯಾನ್ಯುವಲ್ ಮೋಡ್ ಆನ್ ಮಾಡಿ' },
+        { label: 'ವಿಳಂಬ ವರದಿ', q: 'ವಿಳಂಬ ವರದಿ ಹೇಗೆ?' }
+      ]
+    };
+    function appendChat(role, html) {
+      const box = document.getElementById('chatMessages');
+      const d = document.createElement('div');
+      d.className = `chat-msg ${role}`;
+      d.innerHTML = html;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+    function refreshChatChrome() {
+      const kn = lang === 'kn';
+      document.getElementById('chatFabLabel').textContent = kn ? 'ಸಿಬ್ಬಂದಿ ಸಹಾಯ' : 'Crew Guide';
+      document.getElementById('chatTitle').textContent = kn ? 'ಸಿಬ್ಬಂದಿ ಸಹಾಯಕ' : 'Crew Assistant';
+      const bar = document.getElementById('chatQuickBar');
+      bar.innerHTML = (CHAT_CHIPS[lang] || CHAT_CHIPS.en).map((c) => `<button type="button" class="chat-chip" data-q="${escHtml(c.q)}">${escHtml(c.label)}</button>`).join('');
+      bar.querySelectorAll('.chat-chip').forEach((b) => b.addEventListener('click', () => askBot(b.getAttribute('data-q'))));
+    }
+    function getBotReplyPair(text) {
+      const q = String(text || '').toLowerCase();
+      if (/(conductor|login|preset|pre-fill|ನಿರ್ವಾಹಕ|ಲಾಗಿನ್)/.test(q)) {
+        return {
+          kn: 'ಮೇಲೆ ಇರುವ <strong>5 Demo Scenarios</strong> ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಶಾಶ್ವತ <strong>Username &amp; Passkey</strong> ರಚಿಸಿ ಲಾಗಿನ್ ಆಗಿ.',
+          en: 'Tap the <strong>Full Name</strong> or <strong>Username</strong> box to pick from preloaded crew suggestions, or create your permanent <strong>Username &amp; Passkey</strong> once—your session stays logged in until you tap <strong>Log Out</strong>.'
+        };
+      }
+      if (/(breakdown|delay|traffic|ವಿಳಂಬ|ಬ್ರೇಕ್)/.test(q)) {
+        return {
+          kn: 'ವಿಳಂಬದ ಕಾರಣ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ <strong>Broadcast Delay Update</strong> ಒತ್ತಿ.',
+          en: 'Pick a delay reason and duration, then tap <strong>Broadcast Delay Update to Students</strong>.'
+        };
+      }
+      if (/(backend|server|offline|dead|queue|signal|ಆಫ್)/.test(q)) {
+        return {
+          kn: 'ಮೇಲ್ಭಾಗದ <strong>Set Backend</strong> ಒತ್ತಿ ಸರ್ವರ್ ವಿಳಾಸ ನಮೂದಿಸಿ. ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲದಿದ್ದಾಗ ಅಪ್‌ಡೇಟ್‌ಗಳು ತಾನಾಗಿಯೇ ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್‌ನಲ್ಲಿ ಸಿಂಕ್ ಆಗುತ್ತವೆ.',
+          en: 'Tap <strong>Set Backend</strong> in the top-right bar to enter your server URL. Updates automatically sync in the background if signal drops.'
+        };
+      }
+      return {
+        kn: 'ನೀವು ಕೇವಲ <strong>START TRIP</strong> ಒತ್ತಿದರೆ ಸಾಕು — ಬಸ್ ಪ್ರತಿ ನಿಲ್ದಾಣ ತಲುಪಿದಾಗ ತಾನಾಗಿಯೇ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ. ಟ್ರಿಪ್ ಮುಗಿದಾಗ <strong>END TRIP</strong> ಒತ್ತಿ.',
+        en: 'You only need to tap <strong>START TRIP (GO LIVE)</strong> — stations are automatically fetched via live GPS & route sync as the bus arrives. Tap <strong>END TRIP</strong> when finished.'
+      };
+    }
+    const crewMetroVoice = createMetroVoiceController();
+    let crewRec = null, crewListening = false;
+    function speakCrewMetro(knText, enText) {
+      if (!crewMetroVoice.supported || !crewMetroVoice.isEnabled() || chatOpen) return;
+      crewMetroVoice.speakBilingual(knText, enText, { chime: true });
+    }
+
+    window.toggleCrewMic = () => {
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById('chatMicBtn');
+      if (!Rec) return showToast('Microphone input unavailable in this browser.');
+      if (crewListening && crewRec) { try { crewRec.stop(); } catch (_) {} return; }
+      try {
+        crewMetroVoice.cancel();
+        crewRec = new Rec();
+        crewRec.lang = lang === 'kn' ? 'kn-IN' : 'en-IN';
+        crewRec.interimResults = false;
+        crewRec.onstart = () => { crewListening = true; if (btn) btn.classList.add('listening'); showToast('Listening... speak now'); };
+        crewRec.onresult = (ev) => {
+          const t = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+          if (t.trim()) askBot(t.trim());
+        };
+        crewRec.onerror = () => { crewListening = false; if (btn) btn.classList.remove('listening'); };
+        crewRec.onend = () => { crewListening = false; if (btn) btn.classList.remove('listening'); };
+        crewRec.start();
+      } catch (_) { crewListening = false; }
+    };
+
+    let crewBotTimer = null;
+
+    function stopCrewAssistantAudio() {
+      if (crewBotTimer) { clearTimeout(crewBotTimer); crewBotTimer = null; }
+      crewMetroVoice.cancel();
+      if (crewListening && crewRec) {
+        try { crewRec.stop(); } catch (_) {}
+      }
+      crewListening = false;
+      const mBtn = document.getElementById('chatMicBtn');
+      if (mBtn) mBtn.classList.remove('listening');
+    }
+
+
+    function speakCrewGuideOnly(targetLang, text) {
+      if (!crewMetroVoice.supported || !crewMetroVoice.isEnabled()) return;
+      const clean = String(text || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, 'and').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      crewMetroVoice.speakSingle(targetLang === 'kn' ? 'kn' : 'en', clean, { fromGesture: true });
+    }
+
+    window.runCrewShortcut = function(action) {
+      if (chatOpen) toggleHelpChat();
+      if (action === 'demo_login') {
+        if (activeBus) { showToast('Already logged in ✓'); return; }
+        applyDemoProfile(0);
+        const btn = document.getElementById('authSubmitBtn');
+        if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (action === 'create_passkey') {
+        if (activeBus) logoutCrew();
+        setAuthMode('register');
+        const u = document.getElementById('crewUsername');
+        if (u) { u.scrollIntoView({ behavior: 'smooth', block: 'center' }); u.focus(); }
+      } else if (action === 'toggle_gps_mode') {
+        if (!activeBus) { showToast('Sign in first to switch GPS / Manual mode'); return; }
+        setLocationMode(locationMode === 'auto' ? 'manual' : 'auto');
+      } else if (action === 'delay_panel') {
+        const ds = document.getElementById('delayCardSection');
+        if (ds) { ds.open = true; ds.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      }
+    };
+
+    function buildCrewShortcutsHtml(isKn) {
+      return `<div class="chat-shortcut-row">
+        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('demo_login')">🚀 ${isKn ? 'ತ್ವರಿತ ಡೆಮೋ ಲಾಗಿನ್' : 'Quick Demo Login'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('create_passkey')">🔐 ${isKn ? 'ಪಾಸ್‌ಕೀ ರಚಿಸಿ' : 'Create Passkey'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('toggle_gps_mode')">📡 ${isKn ? 'GPS / ಮ್ಯಾನ್ಯುವಲ್ ಬದಲಿಸಿ' : 'Switch GPS / Manual'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('delay_panel')">🚨 ${isKn ? 'ವಿಳಂಬ ವರದಿ' : 'Report Delay'}</button>
+      </div>`;
+    }
+
+    function askBot(txt) {
+      appendChat('user', escHtml(txt));
+      if (crewBotTimer) { clearTimeout(crewBotTimer); crewBotTimer = null; }
+      crewBotTimer = setTimeout(() => {
+        crewBotTimer = null;
+        if (!chatOpen) return;
+        const pair = getBotReplyPair(txt);
+        const isKn = lang === 'kn';
+        appendChat('bot', (isKn ? pair.kn : pair.en) + buildCrewShortcutsHtml(isKn));
+        if (chatOpen) speakCrewGuideOnly(isKn ? 'kn' : 'en', isKn ? pair.kn : pair.en);
+      }, 140);
+    }
+
+    window.toggleHelpChat = () => {
+      chatOpen = !chatOpen;
+      document.getElementById('chatDrawer').classList.toggle('open', chatOpen);
+      document.getElementById('chatFab').classList.toggle('hidden', chatOpen);
+      if (chatOpen) {
+        refreshChatChrome();
+        const isKn = lang === 'kn';
+        const greetKn = 'ನಮಸ್ಕಾರ! ನಮ್ಮ ಬಸ್ ಸಿಬ್ಬಂದಿ ಸಹಾಯಕಕ್ಕೆ ಸ್ವಾಗತ. ಕೆಳಗಿನ ತ್ವರಿತ ಶಾರ್ಟ್‌ಕಟ್ ಬಳಸಿ ಅಥವಾ ಪ್ರಶ್ನೆ ಕೇಳಿ.';
+        const greetEn = 'Hello! Welcome to Namma Bus Crew Guide. Tap a quick shortcut below or ask how to login, track, or report delays.';
+        if (!chatInit) { chatInit = true; appendChat('bot', (isKn ? greetKn : greetEn) + buildCrewShortcutsHtml(isKn)); }
+        speakCrewGuideOnly(isKn ? 'kn' : 'en', isKn ? greetKn : greetEn);
+      } else {
+        stopCrewAssistantAudio();
+      }
+    };
+
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && chatOpen) toggleHelpChat(); });
+    window.addEventListener('pagehide', () => { stopCrewAssistantAudio(); stopAutoStopTracker(); });
+    window.addEventListener('beforeunload', () => stopCrewAssistantAudio());
+    window.handleChatSubmit = (e) => { e.preventDefault(); const inp = document.getElementById('chatInput'); const v = inp.value.trim(); if (!v) return; inp.value = ''; askBot(v); };
+
+    document.getElementById('delayNoteInput').addEventListener('input', (e) => { draftDirty = true; draftNote = e.target.value; });
+    bindStopSuggest('routeFrom', 'routeFromSuggest');
+    bindStopSuggest('routeTo', 'routeToSuggest');
+    if (bc) bc.onmessage = (e) => {
+      if (e.data && e.data.type === 'fleet_update') handleIncomingFleet(e.data.payload);
+    };
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_CACHE_KEY && e.newValue) {
+        try { handleIncomingFleet(JSON.parse(e.newValue)); } catch (_) {}
+      }
+    });
+    window.addEventListener('online', () => { connectDriverStream(); flushOfflineQueue(); });
+    window.addEventListener('offline', () => { serverReachable = false; });
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+
+    setInterval(() => { if (activeBus) { if (activeBus.tripActive) autoSyncStationArrivalTick(); else renderDashboard(); } }, 1000);
+    setInterval(() => { updateDrvSyncPill(); if (offlineQueue.length && navigator.onLine) flushOfflineQueue(); if (!serverReachable && navigator.onLine && (!isFileProtocol || serverBase)) fetchFleet(); }, 5000);
+
+    (function initCrewMetroWelcomeVoice() {
+      if (!crewMetroVoice.supported || !crewMetroVoice.isEnabled()) return;
+      crewMetroVoice.autoPlayOnStart(
+        'ನಮ್ಮ ಬಸ್ ಸಿಬ್ಬಂದಿ ಪೋರ್ಟಲ್‌ಗೆ ಸುಸ್ವಾಗತ.',
+        'Welcome to Namma Bus Crew Portal.',
+        { ignoreSelector: '#chatFab' }
+      );
+    })();
+
+    document.getElementById('langBtn').textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
+
+    // --- SMART PWA INSTALL / LAN SHORTCUT HELPER ---
+    let deferredInstallPrompt = null;
+    const isStandalonePwa = () =>
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+    const isLanHttpContext = () =>
+      location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+
+    function syncInstallBtnVisibility() {
+      const btn = document.getElementById('installAppBtn');
+      if (!btn) return;
+      if (isStandalonePwa()) { btn.style.display = 'none'; return; }
+      btn.style.display = 'inline-flex';
+      btn.textContent = isLanHttpContext() ? '📲 Shortcut' : '⬇ Install';
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      syncInstallBtnVisibility();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      syncInstallBtnVisibility();
+      showToast('Namma Bus installed ✓');
+    });
+    window.triggerPwaInstall = async function() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (_) {}
+        deferredInstallPrompt = null;
+        return;
+      }
+      const titleEl = document.getElementById('installModalTitle');
+      const bodyEl = document.getElementById('installModalBody');
+      if (isLanHttpContext()) {
+        if (titleEl) titleEl.textContent = 'Add Home Screen Shortcut (Local Wi-Fi)';
+        if (bodyEl) bodyEl.innerHTML =
+          '<p style="margin-bottom:10px;color:#fde68a;"><strong>Why Chrome says "This app cannot be installed":</strong> Chrome requires <code>https://</code> for full PWA install and blocks it on local <code>http://' + escHtml(location.host) + '</code> IPs.</p>' +
+          '<p style="margin-bottom:8px;"><strong>✅ Instant Fix (5 seconds):</strong> Tap Chrome <strong>⋮ Menu → Add to Home screen → Create shortcut</strong> (choose <em>Create shortcut</em>, not <em>Install</em>).</p>' +
+          '<p><strong>🚀 For True Native App Install:</strong> Open via your live <strong>HTTPS Render URL</strong>, or enable <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> with <code>' + escHtml(location.origin) + '</code>.</p>';
+      } else {
+        if (titleEl) titleEl.textContent = 'Install Namma Bus App';
+        if (bodyEl) bodyEl.innerHTML =
+          '<strong>Android (Chrome):</strong> Tap <strong>⋮ Menu → Add to Home screen → Install</strong>.<br/>' +
+          '<strong>iPhone (Safari):</strong> Tap <strong>Share → Add to Home Screen</strong>.<br/>' +
+          '<strong>Desktop:</strong> Click the <strong>Install</strong> icon in the address bar.';
+      }
+      const m = document.getElementById('installModal');
+      if (m) m.classList.add('open');
+    };
+    syncInstallBtnVisibility();
+
+    bindCrewAutocomplete();
+    refreshChatChrome();
+    loadQueue();
+    fetchFleet().then(() => {
+      updateDrvSyncPill();
+      try {
+        const sess = JSON.parse(safeGetStorage(STORAGE_SESSION_KEY, 'null'));
+        if (sess && sess.busId) {
+          activeUsername = sess.username || '';
+          let found = fleet.find((b) => b.id === sess.busId);
+          if (!found && sess.busSnapshot) {
+            found = sess.busSnapshot;
+            fleet.unshift(found);
+            pushLocalSync();
+          }
+          if (found) {
+            activeBus = found;
+            draftReason = found.delayReason || '';
+            draftDelayMins = found.delayMins || 0;
+            draftNote = found.delayNote || '';
+            openDashboard();
+          }
+        }
+      } catch (_) {}
+      flushOfflineQueue();
+    });
+  })();
+  </script>
+</body>
+</html>

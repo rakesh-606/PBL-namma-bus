@@ -1,0 +1,2245 @@
+/* =========================================================================
+   NAMMA BUS v2.2 — MODERN TRANSPORT PRO DESIGN SYSTEM (Google Maps / Chalo Style)
+   100% Matched Dark Mode & Daylight Light Mode • Zero Click Shades • 5-Level Text Scale
+   ========================================================================= */
+:root {
+  --bg: #0b1120;
+  --bg-elevated: #0f172a;
+  --surface: #111827;
+  --surface-solid: #111827;
+  --surface-2: #1e293b;
+  --surface-3: #334155;
+
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-glow: rgba(56, 189, 248, 0.45);
+  --border-amethyst: rgba(37, 99, 235, 0.40);
+
+  --text: #f8fafc;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
+
+  --accent: #38bdf8;
+  --accent-strong: #2563eb;
+  --cyan: #38bdf8;
+  --cyan-strong: #0284c7;
+  --sky: #38bdf8;
+  --sky-strong: #0284c7;
+  --amethyst: #3b82f6;
+  --amethyst-strong: #2563eb;
+  --teal: #14b8a6;
+  --teal-strong: #0d9488;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #ef4444;
+
+  --grad-primary: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+  --grad-cyan: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+  --grad-amethyst: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  --grad-glass: #111827;
+
+  --shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 10px 30px -8px rgba(0, 0, 0, 0.55);
+  --shadow-glow-cyan: 0 6px 18px -6px rgba(37, 99, 235, 0.42);
+  --shadow-glow-amethyst: 0 6px 18px -6px rgba(37, 99, 235, 0.42);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fs: 1;
+}
+
+/* Remove ugly click shades, browser focus boxes, and tap highlights */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, input, select, textarea {
+  outline: none !important;
+}
+button:focus-visible, a:focus-visible, input:focus-visible {
+  box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.55) !important;
+}
+
+/* Strip tacky neon rainbow accent bars from old theme */
+.search-card::before, .hero-card::before, .card::before, a.portal::before, a.portal::after, .qr-card::before {
+  display: none !important;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+h1, h2, h3, .hero-title, .results-count, .trip-bus, .stop-now-name, .now-stop, .stat-val, .eta-big {
+  font-family: var(--font-display);
+}
+
+/* Crisp Modern Sticky Header */
+.topbar {
+  background: rgba(11, 17, 32, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+  border-radius: 12px !important;
+}
+
+/* Clean Elevated Cards — Zero Neon Clutter */
+.card, .bus-card, .hero-card, .search-card, .busno-card, .timeline-card, a.portal, .quick-jump-card, .hub-qr-section, .footer-card, .telemetry-tile {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+  border-radius: 18px !important;
+}
+.bus-card:hover, a.portal:hover {
+  border-color: var(--accent-strong) !important;
+  transform: translateY(-2px) !important;
+}
+
+.route-no, .busno-badge, .qj-badge {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  border-radius: 11px !important;
+}
+.bus-card.delayed-card .route-no { background: #dc2626 !important; }
+.bus-card.departed .route-no { background: #334155 !important; color: #cbd5e1 !important; }
+
+.find-btn, .busno-go-btn, .qj-btn, .primary-cta, .btn-primary, .hub-qr-link, .next-jump-btn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30) !important;
+}
+.find-btn:hover, .busno-go-btn:hover, .qj-btn:hover, .primary-cta:hover, .btn-primary:hover {
+  background: #1d4ed8 !important;
+  filter: none !important;
+}
+
+/* Clean Pill Buttons — Zero Heavy Glows */
+.pill-btn, .a11y-btn {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-soft) !important;
+  box-shadow: none !important;
+}
+.pill-btn:hover, .a11y-btn:hover {
+  background: var(--surface-3) !important;
+  color: var(--text) !important;
+  border-color: var(--accent) !important;
+}
+.pill-btn.install-pill, .a11y-btn.install-pill {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.pill-btn.install-pill:hover, .a11y-btn.install-pill:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+}
+.pill-btn.voice-on {
+  background: rgba(37, 99, 235, 0.18) !important;
+  border-color: #3b82f6 !important;
+  color: #93c5fd !important;
+  box-shadow: none !important;
+}
+.pill-btn.voice-on.speaking {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+.pill-btn.active-a11y, .a11y-btn.active {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Clean Bottom Toast — Never Overlaps Topbar */
+.toast, .hub-toast {
+  top: auto !important;
+  bottom: 24px !important;
+  transform: translateX(-50%) translateY(120px) !important;
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 14px !important;
+  padding: 12px 18px !important;
+  font-size: 13px !important;
+  z-index: 250 !important;
+}
+.toast.show, .hub-toast.show {
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Clean 2-Tab Switcher: Live Timeline | Live Map */
+.view-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.vtab-btn {
+  padding: 10px 10px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vtab-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Real Mangaluru Leaflet Map Shell */
+.live-map-shell {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.live-map-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+#realLeafletMap {
+  width: 100%;
+  height: 380px;
+  background: var(--bg-elevated);
+  z-index: 1;
+}
+
+/* AI Blend Bar */
+.ai-blend-bar {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ai-blend-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+.ai-blend-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2563eb, #10b981);
+}
+
+/* Mobile Layout & Overflow Safety */
+.shell, .container, .bento, .telemetry-strip, .hub-qr-grid, .preset-grid, .two-col {
+  min-width: 0;
+  max-width: 100%;
+}
+.card, a.portal, .telemetry-tile, .hub-qr-tile, .quick-jump-card, .bus-card, .stop-display, .footer-card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.suggest-box, .qj-suggest, .auto-stops-strip {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+@media (max-width: 640px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  input[type="text"], input[type="tel"], input[type="url"], input[type="search"], input[type="password"] {
+    font-size: 16px !important;
+  }
+}
+
+/* =========================================================================
+   TRUE 5-LEVEL TEXT SCALING (A-, A, A+, A++, A+++) — ZERO HEADER CLIPPING!
+   ========================================================================= */
+html[data-text-scale="0"] { --fs: 0.90; }
+html[data-text-scale="1"] { --fs: 1.00; }
+html[data-text-scale="2"] { --fs: 1.12; }
+html[data-text-scale="3"] { --fs: 1.24; }
+html[data-text-scale="4"] { --fs: 1.36; }
+
+html[data-text-scale="0"] body { --row-h: 88px; }
+html[data-text-scale="1"] body { --row-h: 96px; }
+html[data-text-scale="2"] body { --row-h: 110px; }
+html[data-text-scale="3"] body { --row-h: 122px; }
+html[data-text-scale="4"] body { --row-h: 136px; }
+
+.stop-name { font-size: calc(14.5px * var(--fs)) !important; line-height: 1.28; }
+.time-eta { font-size: calc(12.5px * var(--fs)) !important; }
+.eta-big { font-size: calc(16px * var(--fs)) !important; }
+.bus-reg { font-size: calc(14px * var(--fs)) !important; }
+.bus-meta, .waiting-sub, .ai-eta-sub, .portal p, .lead, .stop-sub { font-size: calc(12.5px * var(--fs)) !important; line-height: 1.5; }
+.waiting-main { font-size: calc(16px * var(--fs)) !important; }
+.hero-title { font-size: calc(20px * var(--fs)) !important; }
+.results-count { font-size: calc(17.5px * var(--fs)) !important; }
+.ai-eta-clock { font-size: calc(15px * var(--fs)) !important; }
+.stop-ai-meta { font-size: calc(10.5px * var(--fs)) !important; }
+.stop-now-name { font-size: calc(21px * var(--fs)) !important; }
+
+/* =========================================================================
+   DAYLIGHT LIGHT MODE (body.sunlight-mode) — 100% MATCHED TIMELINE & UI!
+   ========================================================================= */
+body.sunlight-mode {
+  --bg: #f1f5f9;
+  --bg-elevated: #e2e8f0;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #e2e8f0;
+
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text: #0f172a;
+  --text-soft: #334155;
+  --muted: #64748b;
+
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --cyan: #0284c7;
+  --cyan-strong: #0369a1;
+  --amethyst: #2563eb;
+  --emerald: #059669;
+  --amber: #d97706;
+  --rose: #dc2626;
+
+  --grad-glass: #ffffff;
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
+  --shadow-elevated: 0 6px 24px rgba(15, 23, 42, 0.08);
+
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+body.sunlight-mode .topbar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.sunlight-mode .hero h1 {
+  background: none !important;
+  -webkit-text-fill-color: #0f172a !important;
+  color: #0f172a !important;
+}
+
+body.sunlight-mode .eyebrow {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+  box-shadow: none !important;
+}
+
+body.sunlight-mode .pill-btn,
+body.sunlight-mode .a11y-btn,
+body.sunlight-mode .mini-act,
+body.sunlight-mode .quick-chip,
+body.sunlight-mode .reset-btn,
+body.sunlight-mode .back-btn,
+body.sunlight-mode .chip,
+body.sunlight-mode .role-tag,
+body.sunlight-mode .logout-btn {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .pill-btn:hover,
+body.sunlight-mode .a11y-btn:hover,
+body.sunlight-mode .mini-act:hover {
+  background: #f1f5f9 !important;
+  border-color: #2563eb !important;
+}
+body.sunlight-mode .pill-btn.install-pill,
+body.sunlight-mode .a11y-btn.install-pill,
+body.sunlight-mode .pill-btn.active-a11y,
+body.sunlight-mode .a11y-btn.active {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+body.sunlight-mode .pill-btn.voice-on {
+  background: #eff6ff !important;
+  border-color: #3b82f6 !important;
+  color: #1d4ed8 !important;
+}
+body.sunlight-mode .pill-btn.voice-on.speaking {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+body.sunlight-mode .search-input,
+body.sunlight-mode .busno-input,
+body.sunlight-mode .qj-input,
+body.sunlight-mode .input,
+body.sunlight-mode .chat-input,
+body.sunlight-mode .modal input {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .search-input:focus,
+body.sunlight-mode .busno-input:focus,
+body.sunlight-mode .qj-input:focus,
+body.sunlight-mode .input:focus {
+  background: #ffffff !important;
+  border-color: #2563eb !important;
+}
+
+body.sunlight-mode .suggest-box,
+body.sunlight-mode .qj-suggest,
+body.sunlight-mode .suggest-head,
+body.sunlight-mode .qj-suggest-head,
+body.sunlight-mode .modal,
+body.sunlight-mode .chat-drawer {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .suggest-item:hover,
+body.sunlight-mode .qj-item:hover {
+  background: #f1f5f9 !important;
+}
+
+body.sunlight-mode .bus-reg,
+body.sunlight-mode .stop-name,
+body.sunlight-mode .hero-title,
+body.sunlight-mode .waiting-main,
+body.sunlight-mode .results-count,
+body.sunlight-mode .hub-qr-meta strong,
+body.sunlight-mode .telemetry-val,
+body.sunlight-mode .ai-eta-main,
+body.sunlight-mode .why-ai-val,
+body.sunlight-mode .bus-mid span,
+body.sunlight-mode .empty-state strong,
+body.sunlight-mode .stop-now-name,
+body.sunlight-mode .preset-card-btn strong {
+  color: #0f172a !important;
+}
+
+/* 100% MATCHED LIGHT-MODE TIMELINE (Clean Daylight Road & Crisp White Station Cards!) */
+body.sunlight-mode .timeline-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+body.sunlight-mode .timeline-head {
+  border-bottom-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+body.sunlight-mode .road-surface {
+  background: linear-gradient(90deg, #cbd5e1 0%, #e2e8f0 50%, #cbd5e1 100%) !important;
+  border-left: 2px solid #94a3b8 !important;
+  border-right: 2px solid #94a3b8 !important;
+  box-shadow: inset 0 0 6px rgba(15, 23, 42, 0.12) !important;
+}
+body.sunlight-mode .road-dashes {
+  background: repeating-linear-gradient(to bottom, #ffffff 0 10px, transparent 10px 22px) !important;
+}
+body.sunlight-mode .road-progress {
+  background: linear-gradient(180deg, #2563eb, #10b981) !important;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.35) !important;
+}
+body.sunlight-mode .mini-station {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+body.sunlight-mode .mini-station::before {
+  background: #e2e8f0 !important;
+  border-top: 1.5px dashed #94a3b8 !important;
+  border-bottom: 1.5px dashed #94a3b8 !important;
+}
+body.sunlight-mode .stop-row {
+  border-bottom-color: #f1f5f9 !important;
+}
+body.sunlight-mode .stop-row.departed .mini-station {
+  background: #eff6ff !important;
+  border-color: #3b82f6 !important;
+}
+body.sunlight-mode .stop-row.current-stop .mini-station {
+  background: #ecfdf5 !important;
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
+}
+body.sunlight-mode .stop-row.user-from .mini-station {
+  background: #fffbeb !important;
+  border-color: #d97706 !important;
+}
+body.sunlight-mode .stop-row.user-to .mini-station {
+  background: #eff6ff !important;
+  border-color: #2563eb !important;
+}
+
+/* Light Mode Map Bar, AI Strip, Driver Boxes & Badges */
+body.sunlight-mode .live-map-shell {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+body.sunlight-mode .live-map-bar {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+body.sunlight-mode .view-tabs {
+  background: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+body.sunlight-mode .vtab-btn {
+  color: #475569 !important;
+}
+body.sunlight-mode .vtab-btn.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+body.sunlight-mode .ai-eta-strip,
+body.sunlight-mode .why-ai-box,
+body.sunlight-mode .demo-lab-bar,
+body.sunlight-mode .hub-qr-tile,
+body.sunlight-mode .preset-panel,
+body.sunlight-mode .stop-display {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .waiting-box {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+body.sunlight-mode .waiting-box.delayed {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+}
+body.sunlight-mode .waiting-box.reached {
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+}
+body.sunlight-mode .ai-eta-clock,
+body.sunlight-mode .busno-title,
+body.sunlight-mode .qj-label,
+body.sunlight-mode .hub-qr-title,
+body.sunlight-mode .hub-qr-url,
+body.sunlight-mode .portal .cta,
+body.sunlight-mode .tile-btn .tile-top {
+  color: #2563eb !important;
+}
+body.sunlight-mode .tile-btn {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .eta-big, body.sunlight-mode .time-eta { color: #059669 !important; }
+body.sunlight-mode .eta-big.late, body.sunlight-mode .time-eta.late { color: #dc2626 !important; }
+body.sunlight-mode .eta-big.left, body.sunlight-mode .time-eta.departed { color: #64748b !important; }
+body.sunlight-mode .ai-pill.ontime, body.sunlight-mode .tag.live, body.sunlight-mode .tag.crowd-low {
+  background: #ecfdf5 !important; color: #047857 !important; border-color: #a7f3d0 !important;
+}
+body.sunlight-mode .ai-pill.slight, body.sunlight-mode .tag.crowd-mid, body.sunlight-mode .ai-conf-tag.offline {
+  background: #fffbeb !important; color: #b45309 !important; border-color: #fde68a !important;
+}
+body.sunlight-mode .ai-pill.risk, body.sunlight-mode .tag.crowd-high, body.sunlight-mode .alert-strip.red {
+  background: #fef2f2 !important; color: #b91c1c !important; border-color: #fecaca !important;
+}
+body.sunlight-mode .ai-conf-tag, body.sunlight-mode .why-btn {
+  background: #eff6ff !important; color: #1d4ed8 !important; border-color: #bfdbfe !important;
+}
+body.sunlight-mode .stop-chip.board { background: #fffbeb !important; color: #b45309 !important; border-color: #fde68a !important; }
+body.sunlight-mode .stop-chip.dest { background: #eff6ff !important; color: #1d4ed8 !important; border-color: #bfdbfe !important; }
+body.sunlight-mode .stop-chip.next { background: #f0f9ff !important; color: #0369a1 !important; border-color: #bae6fd !important; }
+body.sunlight-mode .stop-chip.at-stop { background: #ecfdf5 !important; color: #047857 !important; border-color: #a7f3d0 !important; }
+body.sunlight-mode .stop-chip.departed { background: #f1f5f9 !important; color: #475569 !important; border-color: #cbd5e1 !important; }
+body.sunlight-mode .reason-btn, body.sunlight-mode .dur-chip, body.sunlight-mode .crowd-btn, body.sunlight-mode .preset-card-btn {
+  background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important;
+}
+body.sunlight-mode .reason-btn.active { background: #fef2f2 !important; border-color: #dc2626 !important; color: #b91c1c !important; }
+body.sunlight-mode .reason-btn.ok.active { background: #ecfdf5 !important; border-color: #059669 !important; color: #047857 !important; }
+body.sunlight-mode .dur-chip.active, body.sunlight-mode .crowd-btn.active { background: #eff6ff !important; border-color: #2563eb !important; color: #1d4ed8 !important; }
+body.sunlight-mode .chat-msg.bot { background: #f1f5f9 !important; color: #0f172a !important; border-color: #e2e8f0 !important; }
+
+/* Namma Bus App Logo Styling (Topbar, Hero & Favicon Match) */
+.brand-mark {
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
+  flex-shrink: 0;
+}
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+.hero-logo-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: block;
+  margin: 0 auto 14px;
+  box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.42);
+}
+
+/* =========================================================================
+   NAMMA BUS v3.0 — AI HEATMAP, RELIABILITY BADGE & CREW VERIFICATION AUTH
+   ========================================================================= */
+.ai-insight-row {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #e0f2fe;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body.sunlight-mode .ai-insight-row {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1e3a8a !important;
+}
+.ai-rel-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  white-space: nowrap;
+}
+body.sunlight-mode .ai-rel-badge {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+}
+.ai-leave-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.18);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+body.sunlight-mode .ai-leave-pill {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border-color: #fde68a !important;
+}
+.ai-heatmap-wrap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.ai-heatmap-title {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.ai-heatmap-bars {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  align-items: end;
+  height: 44px;
+}
+.ai-hbar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  height: 100%;
+}
+.ai-hbar-fill {
+  width: 100%;
+  border-radius: 4px 4px 2px 2px;
+  min-height: 5px;
+}
+.ai-hbar-fill.low { background: #10b981; }
+.ai-hbar-fill.med { background: #f59e0b; }
+.ai-hbar-fill.high { background: #ef4444; }
+.ai-hbar-lbl {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--muted);
+}
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.auth-tab-btn {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.auth-tab-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+.verify-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: rgba(37, 99, 235, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+body.sunlight-mode .verify-box {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #1e3a8a !important;
+}
+.verify-box input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #2563eb;
+  flex-shrink: 0;
+}
+.session-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  margin-top: 6px;
+}
+body.sunlight-mode .session-badge {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+}
+
+/* =========================================================================
+   NAMMA BUS v3.5 — HYBRID GPS/MANUAL DRIVER CONTROLS, KPI HUD & AWARD AI
+   ========================================================================= */
+.drv-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.drv-kpi-tile {
+  padding: 10px 8px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.drv-kpi-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.drv-kpi-val {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 3px;
+}
+.drv-kpi-val.ok { color: #10b981; }
+.drv-kpi-val.warn { color: #f59e0b; }
+.drv-kpi-val.danger { color: #ef4444; }
+body.sunlight-mode .drv-kpi-tile { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+body.sunlight-mode .drv-kpi-val { color: #0f172a; }
+body.sunlight-mode .drv-kpi-val.ok { color: #059669 !important; }
+body.sunlight-mode .drv-kpi-val.warn { color: #d97706 !important; }
+body.sunlight-mode .drv-kpi-val.danger { color: #dc2626 !important; }
+
+.gps-mode-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.gps-mode-btn {
+  padding: 9px 8px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gps-mode-btn.active { background: #2563eb; color: #ffffff; }
+body.sunlight-mode .gps-mode-row { background: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+body.sunlight-mode .gps-mode-btn { color: #475569; }
+body.sunlight-mode .gps-mode-btn.active { background: #2563eb !important; color: #ffffff !important; }
+
+.drv-override-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.drv-ctrl-btn {
+  padding: 11px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.drv-ctrl-btn:hover { border-color: #2563eb; background: rgba(37, 99, 235, 0.16); }
+.drv-ctrl-btn.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+body.sunlight-mode .drv-ctrl-btn { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+body.sunlight-mode .drv-ctrl-btn.primary { background: #2563eb !important; border-color: #2563eb !important; color: #ffffff !important; }
+
+button.auto-stop-pill {
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+}
+button.auto-stop-pill:hover { border-color: #38bdf8; background: rgba(37, 99, 235, 0.18); color: #ffffff; }
+body.sunlight-mode button.auto-stop-pill { background: #ffffff !important; border-color: #cbd5e1 !important; color: #334155 !important; }
+body.sunlight-mode button.auto-stop-pill.current { background: #ecfdf5 !important; border-color: #059669 !important; color: #047857 !important; }
+body.sunlight-mode button.auto-stop-pill.departed { background: #eff6ff !important; border-color: #3b82f6 !important; color: #1d4ed8 !important; }
+
+.tap-stop-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.drv-util-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.drv-util-btn {
+  padding: 10.5px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 800;
+}
+.drv-util-btn:hover { border-color: #38bdf8; color: var(--text); }
+body.sunlight-mode .drv-util-btn { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+
+.drv-ai-card { border-color: rgba(56, 189, 248, 0.34) !important; }
+.drv-ai-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.drv-ai-msg { font-size: 13px; line-height: 1.5; color: var(--text-soft); margin-bottom: 10px; }
+.drv-ai-act-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fde68a;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+body.sunlight-mode .drv-ai-act-btn { background: #fffbeb !important; border-color: #f59e0b !important; color: #b45309 !important; }
+
+.ai-trend-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.ai-trend-pill.recovering { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(16,185,129,0.34); }
+.ai-trend-pill.steady { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.30); }
+.ai-trend-pill.worsening { background: rgba(244,63,94,0.18); color: #fecdd3; border-color: rgba(244,63,94,0.40); }
+.ai-bottleneck-strip {
+  margin-top: 6px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.13);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+body.sunlight-mode .ai-bottleneck-strip { background: #fffbeb !important; border-color: #fde68a !important; color: #b45309 !important; }
+.ai-best-time { font-family: var(--font-mono); font-size: 10px; color: #6ee7b7; }
+body.sunlight-mode .ai-best-time { color: #047857 !important; }
+
+@media (max-width: 560px) {
+  .drv-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .drv-override-controls { grid-template-columns: 1fr 1fr; }
+  .drv-override-controls .drv-ctrl-btn.primary { grid-column: 1 / -1; order: -1; }
+  .drv-util-row { grid-template-columns: 1fr; }
+}
+
+/* =========================================================================
+   NAMMA BUS v4.0 — CREATIVE AI BOT MASCOT & GUIDE QUICK SHORTCUTS
+   ========================================================================= */
+.bot-mascot-svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+  flex-shrink: 0;
+}
+.chat-fab .bot-mascot-svg {
+  animation: botFloat 2.6s ease-in-out infinite;
+}
+@keyframes botFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
+}
+.chat-shortcut-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.chat-shortcut-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6.5px 10.5px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(37, 99, 235, 0.18);
+  color: #e0f2fe;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.chat-shortcut-btn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+body.sunlight-mode .chat-shortcut-btn {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+body.sunlight-mode .chat-shortcut-btn:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================================
+   NAMMA BUS v5.1 — BULLETPROOF BRIGHT SCREEN / SUNLIGHT MODE TEXT CONTRAST
+   Eliminates all pale/white text on light cards across Student, Driver & Hub!
+   ========================================================================= */
+body.sunlight-mode .card,
+body.sunlight-mode .bus-card,
+body.sunlight-mode .hero-card,
+body.sunlight-mode .search-card,
+body.sunlight-mode .busno-card,
+body.sunlight-mode .timeline-card,
+body.sunlight-mode a.portal,
+body.sunlight-mode .quick-jump-card,
+body.sunlight-mode .hub-qr-section,
+body.sunlight-mode .footer-card,
+body.sunlight-mode .telemetry-tile,
+body.sunlight-mode .empty-state {
+  color: #0f172a !important;
+}
+
+body.sunlight-mode .card h2,
+body.sunlight-mode .card h3,
+body.sunlight-mode .portal h2,
+body.sunlight-mode .trip-bus,
+body.sunlight-mode .chat-title,
+body.sunlight-mode .demo-lab-title,
+body.sunlight-mode .section-title,
+body.sunlight-mode .preset-lbl,
+body.sunlight-mode .field-lbl,
+body.sunlight-mode .form-group label,
+body.sunlight-mode .status-mono,
+body.sunlight-mode .drv-ai-msg,
+body.sunlight-mode .suggest-name,
+body.sunlight-mode .qj-item div,
+body.sunlight-mode .bus-card .bus-mid,
+body.sunlight-mode .bus-card .bus-mid span {
+  color: #0f172a !important;
+}
+
+body.sunlight-mode .card p,
+body.sunlight-mode .portal p,
+body.sunlight-mode .trip-route,
+body.sunlight-mode .bus-meta,
+body.sunlight-mode .hero-meta,
+body.sunlight-mode .waiting-sub,
+body.sunlight-mode .results-sub,
+body.sunlight-mode .tile-desc,
+body.sunlight-mode .stop-sub,
+body.sunlight-mode .stop-ai-meta,
+body.sunlight-mode .eta-small,
+body.sunlight-mode .ai-eta-sub,
+body.sunlight-mode .stop-now-sub,
+body.sunlight-mode .preset-card-btn small,
+body.sunlight-mode .hub-qr-sub,
+body.sunlight-mode .hub-qr-meta small,
+body.sunlight-mode .telemetry-sub,
+body.sunlight-mode .telemetry-lbl,
+body.sunlight-mode .chat-status,
+body.sunlight-mode .modal p,
+body.sunlight-mode .share-preview,
+body.sunlight-mode .empty-state p {
+  color: #334155 !important;
+}
+
+body.sunlight-mode .eta-box {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.sunlight-mode .alert-strip.amber {
+  background: #fffbeb !important;
+  border-color: #f59e0b !important;
+  color: #92400e !important;
+}
+body.sunlight-mode .alert-strip.info {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1e40af !important;
+}
+body.sunlight-mode .alert-strip.muted {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+body.sunlight-mode .tag.crowd-gps,
+body.sunlight-mode .suggest-cnt {
+  background: #e0f2fe !important;
+  border-color: #7dd3fc !important;
+  color: #0369a1 !important;
+}
+body.sunlight-mode .tag.est {
+  background: #fef3c7 !important;
+  border-color: #fcd34d !important;
+  color: #92400e !important;
+}
+
+body.sunlight-mode .auto-track-bar {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+}
+body.sunlight-mode .auto-track-left {
+  color: #0f172a !important;
+}
+body.sunlight-mode .auto-track-tag {
+  background: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+  color: #047857 !important;
+}
+
+body.sunlight-mode .demo-chip {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .demo-chip.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+body.sunlight-mode .demo-chip.warn {
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
+}
+
+body.sunlight-mode .alarm-banner {
+  background: #fffbeb !important;
+  border-color: #f59e0b !important;
+  color: #92400e !important;
+}
+body.sunlight-mode .alt-bus-banner {
+  background: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  color: #065f46 !important;
+}
+
+body.sunlight-mode .chat-chip {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+body.sunlight-mode .chat-close-btn {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .chat-mic-btn {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+body.sunlight-mode .why-ai-box,
+body.sunlight-mode .why-ai-cell {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .why-ai-box div {
+  color: #0f172a !important;
+}
+body.sunlight-mode .share-opt-btn {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .share-opt-btn.wa {
+  background: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+  color: #047857 !important;
+}
+body.sunlight-mode .share-opt-btn.sms {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+body.sunlight-mode .suggest-close,
+body.sunlight-mode .qj-close-btn {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .btn-ghost {
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* =========================================================================
+   NAMMA BUS v6.0 — SHOW AI PREDICTION GATE & INTERACTIVE DRIVER APP PORTAL
+   ========================================================================= */
+.ai-reveal-wrap {
+  margin-top: 11px;
+}
+.ai-reveal-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11.5px 15px;
+  border-radius: 13px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.20), rgba(14, 165, 233, 0.14));
+  color: #e0f2fe;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ai-reveal-btn:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+.ai-reveal-btn.shown,
+.ai-reveal-btn:disabled {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.34);
+  color: #6ee7b7;
+  cursor: default;
+  justify-content: center;
+}
+.ai-reveal-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.stu-bus-photo-bar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.stu-bus-photo-bar img {
+  width: 68px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+/* Interactive Driver Portal Header, Avatar, Quick Nav & Sub-Views */
+.drv-menu-trigger {
+  padding: 7px 11px !important;
+  font-weight: 800 !important;
+}
+.drv-top-avatar-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #38bdf8;
+  overflow: hidden;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+.drv-top-avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.drv-identity-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 12px;
+}
+.drv-id-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  flex: 1;
+}
+.drv-avatar-circle {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2.5px solid #2563eb;
+  overflow: hidden;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+.drv-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.drv-avatar-cam {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.drv-id-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.drv-pill-act {
+  padding: 8.5px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+}
+.drv-pill-act:hover {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.16);
+}
+.drv-pill-act.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.drv-quick-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.drv-qnav-btn {
+  padding: 9.5px 6px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+.drv-qnav-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+}
+
+.drv-home-bus-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  margin-bottom: 14px;
+}
+.drv-home-bus-banner img {
+  width: 78px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+.drv-home-bus-meta {
+  flex: 1;
+  min-width: 0;
+}
+.drv-home-bus-meta strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text);
+}
+.drv-home-bus-meta small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Bus Image Preview & Profile Hero */
+.drv-bus-preview-frame {
+  width: 100%;
+  min-height: 210px;
+  border-radius: 16px;
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.drv-bus-preview-frame img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+}
+.drv-photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text);
+}
+.drv-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.drv-avatar-lg-wrap {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 3px solid #2563eb;
+  overflow: hidden;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+.drv-avatar-lg-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Schedule Stop List */
+.drv-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.drv-schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.drv-schedule-row.current {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+.drv-schedule-row.done {
+  opacity: 0.72;
+}
+.drv-sch-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(37, 99, 235, 0.20);
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.drv-sch-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.drv-sch-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.drv-sch-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-soft);
+}
+.drv-sch-badge.live { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+.drv-sch-badge.next { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+.drv-sch-badge.done { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.drv-sch-set-btn {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.40);
+  background: rgba(37, 99, 235, 0.18);
+  color: #e0f2fe;
+  font-size: 11px;
+  font-weight: 800;
+}
+.drv-sch-set-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Slide-Out Navigation Drawer & Nested Sub-Menus */
+.drv-drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(3, 6, 16, 0.72);
+  backdrop-filter: blur(6px);
+}
+.drv-drawer-backdrop.open { display: block; }
+.drv-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(310px, 86vw);
+  z-index: 150;
+  background: #0d1324;
+  border-right: 1px solid var(--border-strong);
+  box-shadow: 20px 0 50px rgba(0, 0, 0, 0.65);
+  transform: translateX(-104%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+.drv-drawer.open { transform: translateX(0); }
+.drv-drawer-head {
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.drv-drawer-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #2563eb;
+  flex-shrink: 0;
+}
+.drv-drawer-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text); }
+.drv-drawer-sub { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.drv-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.drv-nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 11.5px 13px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drv-nav-item:hover {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.drv-nav-item.danger {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.32);
+  color: #fecaca;
+}
+.drv-submenu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 0 4px 16px;
+  border-left: 2px solid rgba(56, 189, 248, 0.28);
+  margin: 4px 0 4px 14px;
+}
+.drv-submenu.open { display: flex; }
+.drv-sub-item {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.drv-sub-item:hover {
+  background: rgba(37, 99, 235, 0.16);
+  color: #ffffff;
+}
+.drv-drawer-foot {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Fixed Bottom Mobile App Navigation Bar */
+.drv-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(11, 17, 32, 0.96);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-strong);
+}
+.drv-bnav-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 4px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.drv-bnav-btn small { font-size: 10px; font-weight: 700; }
+.drv-bnav-btn.active {
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+}
+
+
+/* Sunlight Mode Support for ALL v6.0 Components */
+body.sunlight-mode .ai-reveal-btn {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+body.sunlight-mode .ai-reveal-btn:hover:not(:disabled) {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+body.sunlight-mode .ai-reveal-btn.shown,
+body.sunlight-mode .ai-reveal-btn:disabled {
+  background: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+  color: #047857 !important;
+}
+body.sunlight-mode .stu-bus-photo-bar,
+body.sunlight-mode .drv-identity-strip,
+body.sunlight-mode .drv-home-bus-banner,
+body.sunlight-mode .drv-drawer {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .drv-quick-nav {
+  background: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+body.sunlight-mode .drv-qnav-btn { color: #475569 !important; }
+body.sunlight-mode .drv-qnav-btn.active { background: #2563eb !important; color: #ffffff !important; }
+body.sunlight-mode .drv-pill-act {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .drv-pill-act.primary {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+body.sunlight-mode .drv-schedule-row,
+body.sunlight-mode .drv-bus-preview-frame {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .drv-sch-num {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+body.sunlight-mode .drv-sch-name,
+body.sunlight-mode .drv-drawer-name,
+body.sunlight-mode .drv-home-bus-meta strong,
+body.sunlight-mode .drv-photo-empty strong {
+  color: #0f172a !important;
+}
+body.sunlight-mode .drv-sch-meta,
+body.sunlight-mode .drv-drawer-sub,
+body.sunlight-mode .drv-home-bus-meta small {
+  color: #475569 !important;
+}
+body.sunlight-mode .drv-sch-set-btn {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+body.sunlight-mode .drv-nav-item {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .drv-sub-item { color: #334155 !important; }
+body.sunlight-mode .drv-sub-item:hover { background: #eff6ff !important; color: #1d4ed8 !important; }
+body.sunlight-mode .drv-nav-item.danger {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border-color: #fecaca !important;
+}
+body.sunlight-mode .drv-bottom-nav {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top-color: #cbd5e1 !important;
+}
+body.sunlight-mode .drv-bnav-btn { color: #475569 !important; }
+body.sunlight-mode .drv-bnav-btn.active {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+@media (max-width: 560px) {
+  .drv-quick-nav { grid-template-columns: repeat(2, 1fr); }
+  .drv-schedule-row { flex-wrap: wrap; }
+}
+
+/* =========================================================================
+   NAMMA BUS v7.0 — LIVE IST CLOCK, AI CLOSE/REOPEN, NOT GOING TODAY & NOT MOVING
+   ========================================================================= */
+.live-clock-strip {
+  display: flex;
+  justify-content: center;
+  padding: 8px 14px 2px;
+}
+.live-clock-strip.hub-clock {
+  padding: 0 0 12px;
+}
+.live-clock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5.5px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  color: #e0f2fe;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.live-clock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: autoPulse 1.8s infinite;
+  flex-shrink: 0;
+}
+
+/* AI Prediction Window Close / Reopen Controls */
+.ai-close-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.16);
+  color: #fecdd3;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ai-close-btn:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+.ai-footer-actions {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+.ai-hide-footer-btn {
+  width: 100%;
+  padding: 8.5px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ai-hide-footer-btn:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.2);
+}
+
+/* Not Going Today & Not Moving Today Visual States */
+.bus-card.not-running-card {
+  border-color: rgba(244, 63, 94, 0.45) !important;
+  opacity: 0.88;
+}
+.bus-card.not-running-card .route-no {
+  background: #7f1d1d !important;
+  color: #fecaca !important;
+}
+.eta-big.notrun { color: #fb7185 !important; }
+.eta-big.notmove { color: #fbbf24 !important; }
+.alert-strip.notrun {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.42);
+  color: #fecdd3;
+}
+.waiting-box.notrun {
+  background: rgba(127, 29, 29, 0.26) !important;
+  border-color: rgba(244, 63, 94, 0.48) !important;
+}
+.waiting-box.notmove {
+  background: rgba(180, 83, 9, 0.18) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+.drv-service-card {
+  border-color: rgba(244, 63, 94, 0.30) !important;
+}
+.drv-sch-badge.notrun {
+  background: rgba(244, 63, 94, 0.22) !important;
+  color: #fecdd3 !important;
+}
+.drv-notrun-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(244, 63, 94, 0.16);
+  border: 1.5px solid rgba(244, 63, 94, 0.48);
+  color: #fecdd3;
+}
+.drv-notrun-banner strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+.drv-notrun-banner small { display: block; font-size: 11.5px; opacity: 0.9; }
+.drv-cancel-today-btn {
+  width: 100%;
+  padding: 13.5px;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 63, 94, 0.55);
+  background: linear-gradient(135deg, #e11d48, #9f1239);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.drv-resume-btn {
+  padding: 9px 14px;
+  border-radius: 11px;
+  border: none;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Bright / Sunlight Mode Support for v7.0 Components */
+body.sunlight-mode .live-clock-pill {
+  background: #ffffff !important;
+  border-color: #93c5fd !important;
+  color: #0f172a !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+body.sunlight-mode .ai-close-btn {
+  background: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
+}
+body.sunlight-mode .ai-hide-footer-btn {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+body.sunlight-mode .alert-strip.notrun,
+body.sunlight-mode .drv-notrun-banner {
+  background: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+  color: #991b1b !important;
+}
+body.sunlight-mode .waiting-box.notrun {
+  background: #fef2f2 !important;
+  border-color: #f87171 !important;
+}
+body.sunlight-mode .waiting-box.notmove {
+  background: #fffbeb !important;
+  border-color: #f59e0b !important;
+}
+body.sunlight-mode .eta-big.notrun { color: #b91c1c !important; }
+body.sunlight-mode .eta-big.notmove { color: #b45309 !important; }
+body.sunlight-mode .drv-sch-badge.notrun {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+}
+/* Pause bus pulse ring when bus is halted / not going today */
+.moving-bus-marker.halted-mode .bus-pulse-ring {
+  animation: none !important;
+  opacity: 0.25 !important;
+}
+.moving-bus-marker.halted-mode .bus-headlight-cone {
+  opacity: 0.15 !important;
+}
+
+/* =========================================================================
+   NAMMA BUS v7.2 — ZERO-OVERLAP DRIVER LAYOUT, COLLAPSIBLE CARDS & AUTOCOMPLETE
+   ========================================================================= */
+.drv-subview {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.drv-kpi-tile {
+  min-width: 0;
+  overflow: hidden;
+}
+.drv-kpi-val {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.drv-util-row.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 560px) {
+  .drv-util-row.three-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Collapsible Accordion Cards for Driver Portal (Zero Crowding on Mobile!) */
+details.drv-fold-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+details.drv-fold-card > summary.drv-fold-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  user-select: none;
+}
+details.drv-fold-card > summary.drv-fold-summary::-webkit-details-marker {
+  display: none;
+}
+.drv-fold-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.drv-fold-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.drv-fold-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.30);
+}
+.drv-fold-chev {
+  font-size: 16px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+details.drv-fold-card[open] > summary.drv-fold-summary {
+  border-bottom: 1px solid var(--border);
+}
+details.drv-fold-card[open] > summary.drv-fold-summary .drv-fold-chev {
+  transform: rotate(180deg);
+}
+.drv-fold-body {
+  padding: 16px 20px 20px;
+}
+@media (max-width: 600px) {
+  details.drv-fold-card > summary.drv-fold-summary { padding: 14px 15px; }
+  .drv-fold-body { padding: 14px 15px 16px; }
+}
+
+/* Sunlight Mode Support for v7.2 Components */
+body.sunlight-mode .drv-fold-title { color: #0f172a !important; }
+body.sunlight-mode .drv-fold-sub {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-color: #bfdbfe !important;
+}
+body.sunlight-mode .suggest-sub { color: #475569 !important; }
+body.sunlight-mode .suggest-pill {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-color: #93c5fd !important;
+}
+body.sunlight-mode .suggest-pill.ok {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+}
+body.sunlight-mode .suggest-pill.warn {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border-color: #fde68a !important;
+}
+body.sunlight-mode .suggest-pill.danger {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border-color: #fecaca !important;
+}
+body.sunlight-mode .drv-clear-x {
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+/* =========================================================================
+   NAMMA BUS v7.3 — CRYSTAL-CLEAR MOBILE DRIVER PORTAL CARDS & ZERO OVERLAP
+   ========================================================================= */
+.login-view .card,
+.dashboard .card,
+.drv-identity-strip {
+  background: #141e33 !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.30) !important;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.55) !important;
+  position: relative !important;
+  display: block;
+  width: 100%;
+  clear: both;
+}
+.drv-identity-strip {
+  display: flex !important;
+}
+.dashboard .stop-display,
+.dashboard .drv-kpi-tile,
+.dashboard .auto-track-bar {
+  background: #0d1526 !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.26) !important;
+}
+.dashboard .drv-kpi-val {
+  color: #f8fafc !important;
+}
+.dashboard .drv-kpi-val.ok { color: #34d399 !important; }
+.dashboard .drv-kpi-val.warn { color: #fbbf24 !important; }
+.dashboard .drv-kpi-val.danger { color: #fb7185 !important; }
+.dashboard .drv-fold-card {
+  margin-bottom: 16px !important;
+}
+.dashboard .drv-fold-summary {
+  background: rgba(255, 255, 255, 0.02);
+}
+.dashboard .drv-fold-body {
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+@media (max-width: 600px) {
+  .login-view .card,
+  .dashboard .card {
+    padding: 18px 15px !important;
+    margin-bottom: 16px !important;
+    border-radius: 18px !important;
+  }
+  .drv-identity-strip {
+    padding: 14px 15px !important;
+    margin-bottom: 14px !important;
+    border-radius: 18px !important;
+  }
+  .drv-id-actions {
+    width: 100%;
+  }
+  .drv-quick-nav {
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 16px;
+  }
+  .drv-qnav-btn {
+    padding: 10px 6px;
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+  .auth-tab-btn {
+    padding: 11px 8px;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .drv-kpi-grid {
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .drv-kpi-tile {
+    padding: 11px 8px;
+  }
+  .dur-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .dur-chip {
+    min-width: 0;
+    padding: 10px 4px;
+  }
+}
+body.sunlight-mode .login-view .card,
+body.sunlight-mode .dashboard .card,
+body.sunlight-mode .drv-identity-strip {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+}
+body.sunlight-mode .dashboard .stop-display,
+body.sunlight-mode .dashboard .drv-kpi-tile,
+body.sunlight-mode .dashboard .auto-track-bar {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+body.sunlight-mode .dashboard .drv-kpi-val {
+  color: #0f172a !important;
+}
+body.sunlight-mode .dashboard .drv-kpi-val.ok { color: #059669 !important; }
+body.sunlight-mode .dashboard .drv-kpi-val.warn { color: #d97706 !important; }
+body.sunlight-mode .dashboard .drv-kpi-val.danger { color: #dc2626 !important; }
+
+/* =========================================================================
+   NAMMA BUS v7.4 — CORNER DRIVER PHOTO (ONLY WHEN SET) & DISCREET BUS PHOTO SLOT
+   ========================================================================= */
+.stu-crew-corner-photo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  display: block;
+  flex-shrink: 0;
+}
+.drv-corner-avatar {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #38bdf8;
+  overflow: hidden;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.drv-corner-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.stu-bus-footer-slot {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+.stu-bus-footer-slot img {
+  width: 88px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+  display: block;
+}
+.stu-bus-footer-slot strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+}
+.stu-bus-footer-slot small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+@media (max-height: 540px) {
+  .stu-bus-footer-slot {
+    display: none !important;
+  }
+}
+body.sunlight-mode .stu-bus-footer-slot {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+body.sunlight-mode .stu-bus-footer-slot strong { color: #0f172a !important; }
+body.sunlight-mode .stu-bus-footer-slot small { color: #475569 !important; }

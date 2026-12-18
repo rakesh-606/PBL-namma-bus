@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Passenger Co-Pilot — Namma Bus</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ui-theme.css" />
+  <script src="shared-data.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    button { cursor: pointer; font-family: inherit; transition: transform 0.14s cubic-bezier(0.22,1,0.36,1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+    button:active { transform: scale(0.96); }
+
+    .topbar { position: sticky; top: 0; z-index: 50; padding: 13px 16px; }
+    .topbar-inner { max-width: 700px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 15px; border-radius: 13px;
+      background: rgba(139,92,246,0.14); border: 1px solid rgba(168,85,247,0.42);
+      color: #e9d5ff; font-size: 13px; font-weight: 700;
+    }
+    .back-btn:hover { background: rgba(139,92,246,0.26); border-color: var(--amethyst); color: #fff; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6.5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill.live { background: rgba(34,211,238,0.14); border-color: rgba(34,211,238,0.4); color: #67e8f9; }
+    .pill.offline { background: rgba(251,191,36,0.14); border-color: rgba(251,191,36,0.4); color: #fde68a; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    .container { max-width: 700px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: var(--grad-glass);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 24px; padding: 22px;
+    }
+    .hero {
+      position: relative; overflow: hidden;
+      border-color: rgba(168, 85, 247, 0.36);
+      box-shadow: var(--shadow-card), 0 0 54px -26px rgba(139, 92, 246, 0.42);
+    }
+    .hero::before {
+      content: ""; position: absolute; top: 0; left: 26px; right: 26px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amethyst), var(--cyan), transparent);
+      opacity: 0.85;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .hero h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.025em; }
+    .hero p { font-size: 13px; color: var(--text-soft); line-height: 1.5; margin-top: 4px; }
+
+    .now-box {
+      background: rgba(7, 8, 16, 0.72); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 17px; padding: 15px 17px; margin: 15px 0;
+    }
+    .now-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--cyan); }
+    .now-stop { font-size: 22px; font-weight: 700; margin: 4px 0 2px; letter-spacing: -0.025em; }
+    .now-sub { font-size: 12.5px; color: var(--muted); }
+    .prog-bar { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.07); margin-top: 13px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--amethyst), var(--cyan)); box-shadow: 0 0 12px rgba(34,211,238,0.65); transition: width 0.4s ease; }
+
+    .start-trip-btn {
+      width: 100%; padding: 15px; border-radius: 15px; border: none; margin-bottom: 12px;
+      background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+      font-size: 14.5px; font-weight: 800;
+      box-shadow: 0 10px 26px rgba(16,185,129,0.38);
+    }
+
+    .nav-grid { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 10px; }
+    .ctrl-btn {
+      padding: 13.5px 8px; border-radius: 14px; border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.045); color: var(--text); font-size: 13px; font-weight: 700;
+    }
+    .ctrl-btn:hover { border-color: var(--cyan); background: rgba(34,211,238,0.12); }
+    .ctrl-btn.primary {
+      background: var(--grad-primary); border: none; color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(139, 92, 246, 0.6);
+    }
+
+    .sec-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #c4b5fd; margin-bottom: 13px; }
+
+    .stop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 135px), 1fr)); gap: 9px; }
+    .stop-pick-btn {
+      padding: 12px 13px; border-radius: 14px; text-align: left;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.035); color: var(--text-soft);
+      font-size: 12.5px; font-weight: 700; display: flex; flex-direction: column; gap: 3px;
+    }
+    .stop-pick-btn small { font-family: var(--font-mono); font-size: 10px; color: var(--muted); font-weight: 500; }
+    .stop-pick-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(34,211,238,0.1); }
+    .stop-pick-btn.current {
+      background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(6,182,212,0.18));
+      border-color: var(--cyan); color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(34,211,238,0.16);
+    }
+    .stop-pick-btn.passed { opacity: 0.56; }
+
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      padding: 10.5px 14px; border-radius: 13px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); color: var(--text-soft); font-size: 12.5px; font-weight: 700;
+    }
+    .chip-btn.active { border-color: var(--cyan); background: rgba(34,211,238,0.18); color: #fff; }
+    .chip-btn.ok.active { border-color: var(--emerald); background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .chip-btn.danger.active { border-color: var(--rose); background: rgba(244,63,94,0.2); color: #fecdd3; }
+
+    .crowd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+
+    .exit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 4px; }
+    .exit-btn {
+      padding: 15px; border-radius: 15px; font-size: 13.5px; font-weight: 800;
+      border: 1px solid rgba(244,63,94,0.42); background: rgba(244,63,94,0.12); color: #fecdd3;
+    }
+    .exit-btn:hover { background: rgba(244,63,94,0.24); }
+    .map-open-btn {
+      padding: 15px; border-radius: 15px; font-size: 13.5px; font-weight: 800;
+      border: 1px solid rgba(34,211,238,0.42); background: rgba(34,211,238,0.12); color: #a5f3fc;
+    }
+    .map-open-btn:hover { background: rgba(34,211,238,0.22); color: #fff; }
+
+    .toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-110px);
+      background: rgba(12, 14, 28, 0.96); backdrop-filter: blur(16px);
+      border: 1px solid rgba(34,211,238,0.52); color: #fff;
+      padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.75); z-index: 120;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 560px) {
+      .topbar { padding: 10px 12px; }
+      .container { padding: 14px 12px; gap: 13px; }
+      .card { padding: 17px 14px; border-radius: 20px; }
+      .hero h1 { font-size: 18.5px; }
+      .now-stop { font-size: 19px; }
+      .nav-grid { grid-template-columns: 1fr 1fr; }
+      .nav-grid .ctrl-btn.primary { grid-column: 1 / -1; order: -1; }
+      .crowd-grid { grid-template-columns: 1fr; }
+      .exit-row { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="back-btn" onclick="returnToBus()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>Back to Bus</span>
+      </button>
+      <span id="syncPill" class="pill live"><span class="dot"></span><span id="syncText">CO-PILOT ACTIVE</span></span>
+    </div>
+  </header>
+
+  <div class="live-clock-strip"><span class="live-clock-pill"><span class="live-clock-dot"></span><span data-live-clock="full">Loading IST Date &amp; Time...</span></span></div>
+
+  <main class="container">
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <h1 id="cpBusTitle">Passenger Co-Pilot</h1>
+          <p id="cpBusMeta">Help waiting students by updating stops, starting an unstarted trip, or reporting delays.</p>
+        </div>
+      </div>
+
+      <div id="startWrap"></div>
+
+      <div class="now-box">
+        <div class="now-lbl" id="cpPosLabel">CURRENT LOCATION</div>
+        <div class="now-stop" id="cpStopName">Loading...</div>
+        <div class="now-sub" id="cpStopSub">Tap any station below to update live</div>
+        <div class="prog-bar"><div id="cpProgFill" class="prog-fill" style="width:15%;"></div></div>
+      </div>
+
+      <div class="nav-grid">
+        <button class="ctrl-btn" onclick="stepStop(-1)">◀ Prev Stop</button>
+        <button class="ctrl-btn primary" onclick="moveAhead()">Move Ahead 🚌</button>
+        <button class="ctrl-btn" onclick="stepStop(1)">Next Stop ▶</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">Tap the Stop You Just Crossed</div>
+      <div id="stopGrid" class="stop-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">Report Delay (1-Tap Broadcast)</div>
+      <div id="delayChips" class="chip-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">Crowd Inside This Bus</div>
+      <div id="crowdGrid" class="crowd-grid"></div>
+    </section>
+
+    <div class="exit-row">
+      <button class="map-open-btn" onclick="openTrackMapPage()">Live Track &amp; Map →</button>
+      <button class="exit-btn" onclick="exitCoPilot()">Exit Co-Pilot &amp; Return</button>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const { FLEET_VERSION, ACTIVE_CACHE_KEY, purgeLegacyCaches, STOP_CATALOG, getStopKannadaName, formatRouteNoForKannada, createMetroVoiceController, computeEffectivePosition, buildInitialBuses, safeGetStorage, safeSetStorage, escHtml, getBusServiceInfo } = window.WIMBData;
+    const STORAGE_CACHE_KEY = ACTIVE_CACHE_KEY;
+    const STORAGE_SERVER_KEY = 'wimb_server_url_v1';
+    const STORAGE_BEACON_QUEUE = 'wimb_student_beacon_queue_v2';
+
+    const params = new URLSearchParams(location.search);
+    const busId = params.get('bus') || 'bus_12A';
+    const fromStop = params.get('from') || '';
+    const toStop = params.get('to') || '';
+
+    let serverBase = String(safeGetStorage(STORAGE_SERVER_KEY, '') || '').trim();
+    if (serverBase && (location.protocol === 'http:' || location.protocol === 'https:') && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname) && /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(serverBase)) { serverBase = ''; try { localStorage.removeItem(STORAGE_SERVER_KEY); } catch (_) {} }
+    let buses = [];
+    let beaconQueue = [];
+    let serverConnected = false;
+    let lastGpsFix = null;
+    let gpsWatchId = null;
+
+    const bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('where_is_my_bus_sync') : null;
+
+    function apiUrl(path) {
+      if (serverBase) return serverBase.replace(/\/+$/, '') + path;
+      if (location.protocol === 'http:' || location.protocol === 'https:') return path;
+      return 'http://localhost:3000' + path;
+    }
+
+    const metroVoice = createMetroVoiceController();
+
+    function speakCoPilotMetro(knText, enText) {
+      if (!metroVoice.supported || !metroVoice.isEnabled()) return;
+      metroVoice.speakBilingual(knText, enText, { chime: true });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function loadLocal() {
+      purgeLegacyCaches();
+      try { beaconQueue = JSON.parse(safeGetStorage(STORAGE_BEACON_QUEUE, '[]')); } catch (_) { beaconQueue = []; }
+      try {
+        const cached = JSON.parse(safeGetStorage(STORAGE_CACHE_KEY, 'null'));
+        const versionOk = cached && Number(cached.fleetVersion) === FLEET_VERSION;
+        if (versionOk && Array.isArray(cached.buses) && cached.buses.length) {
+          buses = cached.buses;
+          return;
+        }
+      } catch (_) {}
+      buses = buildInitialBuses(Date.now());
+    }
+
+    function saveAndBroadcast() {
+      const payload = { fleetVersion: FLEET_VERSION, updatedAt: Date.now(), stops: STOP_CATALOG, buses };
+      safeSetStorage(STORAGE_CACHE_KEY, JSON.stringify(payload));
+      if (bc) bc.postMessage({ type: 'fleet_update', payload });
+    }
+
+    function getBus() {
+      return buses.find((b) => b.id === busId) || buses[0];
+    }
+
+    async function sendUpdate(patch, toastText) {
+      const bus = getBus();
+      if (!bus) return;
+
+      if (patch.joined) bus.passengerBeacons = Math.max(1, (bus.passengerBeacons || 0) + 1);
+      if (patch.left) bus.passengerBeacons = Math.max(0, (bus.passengerBeacons || 1) - 1);
+      if (bus.notRunningToday && !patch.left) {
+        showToast('🚫 This bus is marked Not Going Today by crew.');
+        return;
+      }
+      if (patch.startTrip) {
+        bus.tripActive = true;
+        if (bus.status === 'scheduled' || bus.status === 'completed') bus.status = 'live';
+        if (bus.delayNote && bus.delayNote.toLowerCase().includes('not started')) bus.delayNote = '';
+      }
+      if (typeof patch.stopIndex === 'number') {
+        bus.stopIndex = Math.max(0, Math.min(bus.stops.length - 1, patch.stopIndex));
+        bus.tripActive = true;
+      }
+      if (typeof patch.segmentProgress === 'number') {
+        bus.segmentProgress = bus.stopIndex >= bus.stops.length - 1 ? 0 : Math.max(0, Math.min(0.95, patch.segmentProgress));
+      }
+      if (typeof patch.delayMins === 'number') bus.delayMins = patch.delayMins;
+      if (typeof patch.delayReason === 'string') bus.delayReason = patch.delayReason;
+      if (typeof patch.delayNote === 'string') bus.delayNote = patch.delayNote;
+      if (typeof patch.crowd === 'string') bus.crowd = patch.crowd;
+
+      if (bus.tripActive) {
+        bus.status = (bus.delayMins >= 30 || bus.delayReason === 'Bus Breakdown') ? 'delayed' : 'live';
+      }
+      if (!patch.left) bus.source = 'passenger_crowd';
+      else if ((bus.passengerBeacons || 0) === 0 && bus.source === 'passenger_crowd') bus.source = 'driver_gps';
+      bus.lastUpdated = Date.now();
+      saveAndBroadcast();
+      render();
+
+      const payload = { id: bus.id, ...patch, ...(lastGpsFix ? { gps: lastGpsFix } : {}), queuedAt: Date.now() };
+      const isHttp = location.protocol === 'http:' || location.protocol === 'https:' || Boolean(serverBase);
+
+      if (!isHttp || !navigator.onLine) {
+        if (isHttp) {
+          beaconQueue.push(payload);
+          safeSetStorage(STORAGE_BEACON_QUEUE, JSON.stringify(beaconQueue));
+        }
+        render();
+        if (toastText) showToast(toastText);
+        return;
+      }
+
+      try {
+        const res = await fetch(apiUrl('/api/student/beacon'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        serverConnected = true;
+        if (data.bus) {
+          const i = buses.findIndex((b) => b.id === bus.id);
+          if (i !== -1) buses[i] = data.bus;
+          saveAndBroadcast();
+          render();
+        }
+        if (toastText) showToast(toastText);
+      } catch (_) {
+        serverConnected = false;
+        beaconQueue.push(payload);
+        safeSetStorage(STORAGE_BEACON_QUEUE, JSON.stringify(beaconQueue));
+        render();
+        if (toastText) showToast(toastText);
+      }
+    }
+
+    function render() {
+      const bus = getBus();
+      if (!bus) return;
+
+      const stops = bus.stops || [];
+      const maxIdx = Math.max(0, stops.length - 1);
+      const eff = computeEffectivePosition(bus, Date.now(), bus.lastUpdated || Date.now());
+      const idx = eff.stopIndex;
+      const prog = eff.segmentProgress;
+      const cur = stops[idx];
+      const next = stops[Math.min(maxIdx, idx + 1)];
+      const pct = stops.length > 1 ? ((idx + prog) / (stops.length - 1)) * 100 : 100;
+
+      document.getElementById('cpBusTitle').innerHTML = `Route ${escHtml(bus.routeNo)} <span class="mono" style="font-size:15px;color:#94a3b8;">• ${escHtml(bus.busNumber)}</span>`;
+      document.getElementById('cpBusMeta').textContent = `${bus.from} → ${bus.to} • Crowd Co-Pilot updates every student phone live`;
+
+      const pill = document.getElementById('syncPill');
+      const txt = document.getElementById('syncText');
+      pill.className = 'pill live';
+      txt.textContent = 'CO-PILOT LIVE';
+
+      const sInfo = getBusServiceInfo(bus, Date.now());
+      const unstarted = !sInfo.isNotRunning && (!bus.tripActive || bus.status === 'scheduled');
+      const swHtml = sInfo.isNotRunning
+        ? `<div class="alert-strip notrun" style="margin:0 0 12px;"><strong>🚫 Bus Not Going Today (${escHtml(sInfo.reason)}):</strong> ${escHtml(bus.delayNote || 'This bus is not scheduled to operate today. Passenger Co-Pilot tracking is disabled for cancelled trips.')}</div>`
+        : (unstarted
+          ? `<button class="start-trip-btn" onclick="startJourneyNow()">▶ Start Journey Now (Driver Inactive / Not Moving)</button>`
+          : '');
+      const swEl = document.getElementById('startWrap');
+      if (swEl && swEl.dataset.lastHtml !== swHtml) { swEl.dataset.lastHtml = swHtml; swEl.innerHTML = swHtml; }
+
+      document.getElementById('cpPosLabel').textContent = prog >= 0.15 && idx < maxIdx
+        ? `IN TRANSIT (${Math.round(prog * 100)}% TO NEXT STOP)`
+        : 'CURRENT STOP';
+      document.getElementById('cpStopName').textContent = prog >= 0.15 && idx < maxIdx
+        ? `${cur.name} → ${next.name}`
+        : cur.name;
+      document.getElementById('cpStopSub').textContent = idx < maxIdx
+        ? `Next Stop: ${next.name} • Stop ${idx + 1} of ${stops.length}`
+        : `Reached Final Terminus (${stops.length} of ${stops.length})`;
+      document.getElementById('cpProgFill').style.width = `${Math.max(4, Math.min(100, pct))}%`;
+
+      const stopGridHtml = stops.map((st, i) => {
+        let cls = 'stop-pick-btn';
+        if (i === idx) cls += ' current';
+        else if (i < idx) cls += ' passed';
+        return `<button class="${cls}" onclick="markStop(${i})"><span>${escHtml(st.name)}</span><small>${st.km.toFixed(1)} km${i === idx ? ' • HERE' : ''}</small></button>`;
+      }).join('');
+      const sgEl = document.getElementById('stopGrid');
+      if (sgEl.dataset.lastHtml !== stopGridHtml) { sgEl.dataset.lastHtml = stopGridHtml; sgEl.innerHTML = stopGridHtml; }
+
+      const delays = [
+        { label: 'On Time', reason: '', mins: 0, note: '', cls: 'ok' },
+        { label: 'Traffic +15m', reason: 'Traffic Jam', mins: 15, note: 'Traffic reported by student on board', cls: '' },
+        { label: 'Traffic +30m', reason: 'Traffic Jam', mins: 30, note: 'Heavy traffic reported by student', cls: '' },
+        { label: 'Rain / Block +30m', reason: 'Roadblock / Rain', mins: 30, note: 'Roadblock or heavy rain reported', cls: '' },
+        { label: 'Breakdown +2h', reason: 'Bus Breakdown', mins: 120, note: 'Bus breakdown reported by student on board', cls: 'danger' }
+      ];
+      const dcHtml = delays.map((d) => {
+        const isAct = (d.mins === 0 && (bus.delayMins || 0) === 0) || (d.mins > 0 && bus.delayReason === d.reason && bus.delayMins === d.mins);
+        return `<button class="chip-btn ${d.cls} ${isAct ? 'active' : ''}" onclick="reportDelay('${escHtml(d.reason)}', ${d.mins}, '${escHtml(d.note)}')">${escHtml(d.label)}</button>`;
+      }).join('');
+      const dcEl = document.getElementById('delayChips');
+      if (dcEl && dcEl.dataset.lastHtml !== dcHtml) { dcEl.dataset.lastHtml = dcHtml; dcEl.innerHTML = dcHtml; }
+
+      const crowds = [
+        { val: 'Seats Available', label: 'Seats Available', cls: 'ok' },
+        { val: 'Standing Room', label: 'Standing Room', cls: '' },
+        { val: 'Full', label: 'Bus Full', cls: 'danger' }
+      ];
+      const cgHtml = crowds.map((c) =>
+        `<button class="chip-btn ${c.cls} ${bus.crowd === c.val ? 'active' : ''}" onclick="setCrowd('${escHtml(c.val)}')">${escHtml(c.label)}</button>`
+      ).join('');
+      const cgEl = document.getElementById('crowdGrid');
+      if (cgEl && cgEl.dataset.lastHtml !== cgHtml) { cgEl.dataset.lastHtml = cgHtml; cgEl.innerHTML = cgHtml; }
+    }
+
+    window.startJourneyNow = () => sendUpdate({ startTrip: true, stopIndex: 0, segmentProgress: 0.1 }, 'Journey is now LIVE ✓');
+    window.markStop = (i) => {
+      const b = getBus();
+      if (!b || !b.stops || !b.stops[i]) return;
+      if (b.notRunningToday || b.status === 'not_running') return showToast('🚫 This bus is marked Not Going Today by crew.');
+      const name = b.stops[i].name;
+      sendUpdate({ startTrip: true, stopIndex: i, segmentProgress: 0.1 }, `Reached ${name} ✓`);
+      speakCoPilotMetro(`ಬಸ್ ${formatRouteNoForKannada(b.routeNo)} ಈಗ ${getStopKannadaName(name)} ತಲುಪಿದೆ.`, `Bus ${b.routeNo} has reached ${name}.`);
+    };
+    window.stepStop = (delta) => {
+      const b = getBus();
+      if (!b || !b.stops || !b.stops.length) return;
+      if (b.notRunningToday || b.status === 'not_running') return showToast('🚫 This bus is marked Not Going Today by crew.');
+      const eff = computeEffectivePosition(b, Date.now(), b.lastUpdated || Date.now());
+      const next = Math.max(0, Math.min(b.stops.length - 1, eff.stopIndex + delta));
+      sendUpdate({ startTrip: true, stopIndex: next, segmentProgress: 0 }, `Reached ${b.stops[next].name}`);
+      speakCoPilotMetro(`ಬಸ್ ${formatRouteNoForKannada(b.routeNo)} ಈಗ ${getStopKannadaName(b.stops[next].name)} ತಲುಪಿದೆ.`, `Bus ${b.routeNo} has reached ${b.stops[next].name}.`);
+    };
+    window.moveAhead = () => {
+      const b = getBus();
+      if (!b) return;
+      const eff = computeEffectivePosition(b, Date.now(), b.lastUpdated || Date.now());
+      let idx = eff.stopIndex;
+      let prog = eff.segmentProgress + 0.35;
+      if (idx >= b.stops.length - 1) prog = 0;
+      else if (prog >= 1) { idx += 1; prog = 0; }
+      sendUpdate({ startTrip: true, stopIndex: idx, segmentProgress: Number(prog.toFixed(2)) }, 'Moved bus forward ✓');
+    };
+    window.reportDelay = (reason, mins, note) => sendUpdate({ startTrip: true, delayReason: reason, delayMins: mins, delayNote: note }, mins > 0 ? `Delay reported: +${mins}m` : 'Marked On Time ✓');
+    window.setCrowd = (crowd) => sendUpdate({ crowd }, `Crowd set: ${crowd}`);
+
+    window.returnToBus = function() {
+      const backParams = new URLSearchParams({ bus: busId });
+      if (fromStop) backParams.set('from', fromStop);
+      if (toStop) backParams.set('to', toStop);
+      location.href = 'student.html?' + backParams.toString();
+    };
+
+    window.exitCoPilot = async function() {
+      await sendUpdate({ left: true }, 'Exited Co-Pilot');
+      returnToBus();
+    };
+
+    window.openTrackMapPage = function() {
+      const p = new URLSearchParams({ bus: busId });
+      if (fromStop) p.set('from', fromStop);
+      if (toStop) p.set('to', toStop);
+      p.set('tab', 'map'); location.href = 'student.html?' + p.toString();
+    };
+
+    async function flushCoPilotQueue() {
+      if (!beaconQueue.length || !navigator.onLine) return;
+      const isHttp = location.protocol === 'http:' || location.protocol === 'https:' || Boolean(serverBase);
+      if (!isHttp) return;
+      try {
+        const res = await fetch(apiUrl('/api/student/beacon-batch'), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ updates: beaconQueue })
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const cnt = beaconQueue.length;
+        beaconQueue = [];
+        safeSetStorage(STORAGE_BEACON_QUEUE, '[]');
+        serverConnected = true;
+        if (Array.isArray(data.buses)) { buses = data.buses; saveAndBroadcast(); }
+        render();
+        showToast(`Signal restored — synced ${cnt} update(s) ✓`);
+      } catch (_) {}
+    }
+
+    if (bc) bc.onmessage = (e) => {
+      if (e.data && e.data.type === 'fleet_update' && Array.isArray(e.data.payload && e.data.payload.buses)) {
+        buses = e.data.payload.buses;
+        render();
+      }
+    };
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_CACHE_KEY && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (Array.isArray(parsed.buses)) { buses = parsed.buses; render(); }
+        } catch (_) {}
+      }
+    });
+    window.addEventListener('online', flushCoPilotQueue);
+
+    async function init() {
+      loadLocal();
+      if (location.protocol === 'http:' || location.protocol === 'https:' || serverBase) {
+        try {
+          const res = await fetch(apiUrl('/api/buses'), { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.buses)) {
+              buses = data.buses;
+              serverConnected = true;
+            }
+          }
+        } catch (_) {}
+      }
+      flushCoPilotQueue();
+      render();
+      const curBus = getBus();
+      if (curBus) {
+        const sInit = getBusServiceInfo(curBus, Date.now());
+        if (sInit.isNotRunning) {
+          speakCoPilotMetro(`ಬಸ್ ${formatRouteNoForKannada(curBus.routeNo)} ಇಂದು ಸಂಚರಿಸುತ್ತಿಲ್ಲ.`, `Bus ${curBus.routeNo} is not running today.`);
+        } else if (curBus.tripActive) {
+          sendUpdate({ joined: true }, '');
+          speakCoPilotMetro(`ಬಸ್ ${formatRouteNoForKannada(curBus.routeNo)} ಗೆ ಪ್ರಯಾಣಿಕರ ಕೋ-ಪೈಲಟ್ ಆರಂಭವಾಗಿದೆ.`, `Passenger Co-Pilot is active for Bus ${curBus.routeNo}.`);
+        } else {
+          showToast('Tap "Start Journey Now" only if you are actually inside this bus.');
+        }
+      }
+      if (navigator.geolocation) {
+        try {
+          gpsWatchId = navigator.geolocation.watchPosition(
+            (p) => { if (p && p.coords) lastGpsFix = { lat: p.coords.latitude, lng: p.coords.longitude }; },
+            () => {},
+            { enableHighAccuracy: true, maximumAge: 10000, timeout: 10000 }
+          );
+        } catch (_) {}
+      }
+      setInterval(render, 3000);
+    }
+
+    window.addEventListener('pagehide', () => { metroVoice.cancel(); if (gpsWatchId !== null && navigator.geolocation) { try { navigator.geolocation.clearWatch(gpsWatchId); } catch (_) {} } });
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    init();
+  })();
+  </script>
+</body>
+</html>

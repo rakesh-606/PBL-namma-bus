@@ -1,0 +1,12 @@
+{
+  "name": "namma-bus-mangaluru",
+  "version": "7.4.0",
+  "description": "Namma Bus \u2014 Real-time online & offline-capable rural, city, and express bus transport tracking suite for Mangaluru, Puttur, Moodbidri, and Karkala.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

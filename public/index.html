@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Namma Bus" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>Namma Bus — Mangaluru Live Transport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ui-theme.css" />
+  <script src="shared-data.js"></script>
+  <script src="qr-engine.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { max-width: 920px; width: 100%; }
+
+
+    .a11y-bar {
+      display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .a11y-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 999px; font-family: inherit; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border-strong); background: rgba(255,255,255,0.05); color: var(--text-soft);
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .a11y-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(34,211,238,0.14); }
+    .a11y-btn.active { background: var(--grad-primary); border-color: transparent; color: #ffffff; }
+    .a11y-btn.install-pill {
+      border-color: rgba(6, 182, 212, 0.55);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(11, 17, 32, 0.92));
+      color: #67e8f9;
+      box-shadow: 0 0 18px -6px rgba(6, 182, 212, 0.55);
+    }
+    .a11y-btn.install-pill:hover { background: rgba(6, 182, 212, 0.28); color: #ffffff; border-color: #22d3ee; }
+    .ios-tip-box {
+      display: none; margin: 0 0 14px; padding: 12px 15px; border-radius: 14px;
+      background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(6, 182, 212, 0.48);
+      color: #e0f2fe; font-size: 12.5px; line-height: 1.55; text-align: center;
+    }
+    .ios-tip-box.show { display: block; }
+    .hub-toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-100px);
+      background: rgba(11, 17, 32, 0.96); border: 1px solid rgba(6, 182, 212, 0.55);
+      color: #ffffff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7); z-index: 200;
+      transition: transform 0.22s ease; pointer-events: none; max-width: 92vw; text-align: center;
+    }
+    .hub-toast.show { transform: translateX(-50%) translateY(0); }
+
+    .telemetry-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin-bottom: 20px;
+    }
+    .telemetry-tile {
+      background: var(--grad-glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 18px; padding: 13px 15px; text-align: center;
+    }
+    .telemetry-lbl {
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+    }
+    .telemetry-val {
+      font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #ffffff; margin-top: 4px;
+    }
+    .telemetry-tile.trust { border-color: rgba(16, 185, 129, 0.30); }
+    .telemetry-tile.trust .telemetry-val { color: #34d399; }
+    .telemetry-tile.ai { border-color: rgba(139, 92, 246, 0.30); }
+    .telemetry-tile.ai .telemetry-val { color: #c4b5fd; }
+    .telemetry-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    .hero { text-align: center; margin-bottom: 32px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 16px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.34);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.18);
+      color: #ddd6fe; font-size: 12px; font-weight: 700; letter-spacing: 0.03em;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--cyan);
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.8); animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.72); }
+      70% { box-shadow: 0 0 0 9px rgba(34, 211, 238, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700; letter-spacing: -0.04em; line-height: 1.04;
+      background: linear-gradient(120deg, #ffffff 18%, #c4b5fd 62%, #67e8f9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .lead {
+      color: var(--muted); font-size: 15.5px; line-height: 1.65;
+      max-width: 560px; margin: 0 auto;
+    }
+
+
+    .quick-jump-card {
+      position: relative; z-index: 55;
+      margin-bottom: 22px; padding: 14px 18px; border-radius: 22px;
+      background: var(--grad-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(34, 211, 238, 0.30);
+      box-shadow: var(--shadow-card), 0 0 44px -26px rgba(6, 182, 212, 0.36);
+    }
+    .qj-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .qj-label {
+      font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: #67e8f9; white-space: nowrap;
+    }
+    .qj-input-wrap { position: relative; flex: 1; min-width: 210px; }
+    .qj-input {
+      width: 100%; background: rgba(7, 8, 16, 0.8); border: 1.5px solid rgba(255,255,255,0.1);
+      color: var(--text); border-radius: 14px; padding: 11px 14px;
+      font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; outline: none;
+    }
+    .qj-input::placeholder { font-family: var(--font-sans); font-weight: 500; color: var(--muted); }
+    .qj-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(34,211,238,0.14); }
+    .qj-btn {
+      padding: 11px 18px; border-radius: 14px; border: none;
+      background: var(--grad-primary); color: #ffffff;
+      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(139, 92, 246, 0.6);
+    }
+    .qj-btn:hover { filter: brightness(1.08); }
+    .qj-suggest {
+      position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 999;
+      background: rgba(11, 13, 24, 0.98); backdrop-filter: blur(22px);
+      border: 1px solid rgba(34,211,238,0.38); border-radius: 16px;
+      box-shadow: 0 24px 52px rgba(0,0,0,0.85); max-height: 240px; overflow-y: auto; display: none;
+    }
+    .qj-suggest.open { display: block; }
+    .qj-suggest-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; border-bottom: 1px solid var(--border);
+      font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+      position: sticky; top: 0; background: rgba(11, 13, 24, 0.98); z-index: 2;
+    }
+    .qj-close-btn {
+      border: 1px solid var(--border-strong); background: rgba(255,255,255,0.06); color: #cbd5e1;
+      border-radius: 8px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .qj-item {
+      padding: 13px 15px; min-height: 58px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
+      touch-action: pan-y;
+    }
+    .qj-item:last-child { border-bottom: none; }
+    .qj-item:hover { background: rgba(139,92,246,0.16); }
+    .qj-badge {
+      font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      min-width: 42px; padding: 4px 8px; border-radius: 9px; text-align: center;
+      background: var(--grad-primary); color: #fff; flex-shrink: 0;
+    }
+
+    .bento {
+      position: relative; z-index: 10;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 20px;
+    }
+    a.portal {
+      position: relative; text-decoration: none; color: inherit;
+      background: var(--grad-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 26px; padding: 30px;
+      display: flex; flex-direction: column; gap: 18px;
+      transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), border-color 0.24s ease, box-shadow 0.24s ease;
+      overflow: hidden;
+    }
+    a.portal::before {
+      content: ""; position: absolute; top: 0; left: 24px; right: 24px; height: 2px;
+      border-radius: 99px; opacity: 0.75; transition: opacity 0.24s ease;
+    }
+    a.portal.student::before { background: linear-gradient(90deg, transparent, var(--cyan), transparent); }
+    a.portal.driver::before { background: linear-gradient(90deg, transparent, var(--amethyst), transparent); }
+    a.portal::after {
+      content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    a.portal.student::after { background: radial-gradient(circle at 92% 8%, rgba(34,211,238,0.16), transparent 58%); }
+    a.portal.driver::after { background: radial-gradient(circle at 92% 8%, rgba(168,85,247,0.18), transparent 58%); }
+    a.portal:hover { transform: translateY(-5px); }
+    a.portal.student:hover { border-color: rgba(34,211,238,0.52); box-shadow: 0 26px 60px -24px rgba(6, 182, 212, 0.36), inset 0 1px 0 rgba(255,255,255,0.12); }
+    a.portal.driver:hover { border-color: rgba(168,85,247,0.55); box-shadow: 0 26px 60px -24px rgba(139, 92, 246, 0.38), inset 0 1px 0 rgba(255,255,255,0.12); }
+    a.portal:hover::after { opacity: 1; }
+
+    .p-top { display: flex; justify-content: space-between; align-items: center; }
+    .icon-box {
+      width: 56px; height: 56px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-box.student {
+      background: linear-gradient(135deg, rgba(6,182,212,0.22), rgba(34,211,238,0.08));
+      border: 1px solid rgba(34,211,238,0.38); color: var(--cyan);
+      box-shadow: 0 10px 24px -10px rgba(34,211,238,0.5);
+    }
+    .icon-box.driver {
+      background: linear-gradient(135deg, rgba(139,92,246,0.25), rgba(168,85,247,0.08));
+      border: 1px solid rgba(168,85,247,0.42); color: #c4b5fd;
+      box-shadow: 0 10px 24px -10px rgba(139,92,246,0.55);
+    }
+    .role-tag {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border); color: var(--text-soft);
+    }
+    .portal h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+    .portal p { font-size: 13.8px; color: var(--muted); line-height: 1.6; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 9px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--text-soft);
+    }
+
+    .cta {
+      margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 14.5px; font-weight: 700; color: var(--cyan);
+    }
+    .portal.driver .cta { color: #c4b5fd; }
+    .arrow {
+      width: 32px; height: 32px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.28);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .portal.driver .arrow { background: rgba(168,85,247,0.14); border-color: rgba(168,85,247,0.32); }
+    a.portal:hover .arrow { transform: translateX(4px); }
+
+
+    .hub-qr-section {
+      margin-top: 22px; padding: 20px 22px; border-radius: 24px;
+      background: var(--grad-glass);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(34, 211, 238, 0.26);
+      box-shadow: var(--shadow-card);
+    }
+    .hub-qr-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .hub-qr-title {
+      font-family: var(--font-display); font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: #67e8f9;
+    }
+    .hub-qr-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hub-qr-link {
+      text-decoration: none; padding: 8px 14px; border-radius: 12px;
+      background: var(--grad-primary); color: #ffffff; font-size: 12px; font-weight: 800;
+      box-shadow: 0 8px 20px -8px rgba(139, 92, 246, 0.65);
+    }
+    .hub-qr-link:hover { filter: brightness(1.08); }
+    .hub-qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+    .hub-qr-tile {
+      display: flex; align-items: center; gap: 14px; padding: 13px; border-radius: 18px;
+      background: rgba(7, 8, 16, 0.70); border: 1px solid var(--border);
+    }
+    .hub-qr-tile.student { border-color: rgba(34, 211, 238, 0.28); }
+    .hub-qr-tile.driver { border-color: rgba(168, 85, 247, 0.30); }
+    .hub-qr-pad { background: #ffffff; padding: 7px; border-radius: 12px; flex-shrink: 0; display: inline-flex; }
+    .hub-qr-pad svg { width: 98px; height: 98px; display: block; }
+    .hub-qr-meta { min-width: 0; }
+    .hub-qr-meta strong { display: block; font-size: 14px; color: #f8fafc; margin-bottom: 3px; }
+    .hub-qr-meta small { display: block; font-size: 11px; color: var(--muted); line-height: 1.4; margin-bottom: 6px; }
+    .hub-qr-url {
+      font-family: var(--font-mono); font-size: 10.5px; color: #67e8f9; word-break: break-all;
+    }
+    .hub-qr-tile.driver .hub-qr-url { color: #c4b5fd; }
+
+    .footer-card {
+      margin-top: 22px; padding: 15px 20px; border-radius: 20px;
+      background: var(--grad-glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .status-mono { font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); }
+    .reset-btn {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-strong); color: var(--text-soft);
+      padding: 8px 15px; border-radius: 11px; font-family: inherit; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .reset-btn:hover { border-color: var(--cyan); color: #fff; background: rgba(34,211,238,0.14); }
+
+    @media (max-width: 640px) {
+      body {
+        align-items: flex-start;
+        padding: 18px 12px 40px;
+      }
+      .hero { margin-bottom: 20px; }
+      .telemetry-strip { grid-template-columns: 1fr; gap: 9px; margin-bottom: 16px; }
+      .telemetry-tile { display: flex; align-items: center; justify-content: space-between; text-align: left; padding: 11px 14px; }
+      .telemetry-val { font-size: 20px; margin-top: 0; }
+      .eyebrow { font-size: 11px; padding: 6px 13px; margin-bottom: 14px; }
+      h1 { font-size: clamp(30px, 9vw, 42px); margin-bottom: 10px; }
+      .lead { font-size: 14px; line-height: 1.55; }
+
+      .quick-jump-card { padding: 15px 14px; border-radius: 20px; margin-bottom: 16px; }
+      .qj-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .qj-input-wrap { min-width: 0; width: 100%; }
+      .qj-input { padding: 12px 14px; min-height: 48px; }
+      .qj-btn { width: 100%; min-height: 46px; padding: 12px 16px; font-size: 14px; }
+      .qj-suggest { max-height: min(300px, 46vh); }
+
+      .bento { gap: 14px; }
+      a.portal { padding: 20px 18px; border-radius: 22px; gap: 14px; }
+      .icon-box { width: 48px; height: 48px; border-radius: 15px; }
+      .portal h2 { font-size: 19px; }
+      .portal p { font-size: 13.2px; }
+
+      .hub-qr-section { padding: 18px 14px; border-radius: 20px; margin-top: 16px; }
+      .hub-qr-link { width: 100%; text-align: center; padding: 11px 14px; }
+      .hub-qr-tile { flex-direction: column; text-align: center; padding: 18px 14px; gap: 12px; }
+      .hub-qr-pad svg { width: 132px; height: 132px; }
+
+      .footer-card { flex-direction: column; align-items: stretch; text-align: center; padding: 14px; gap: 10px; }
+      .footer-card > div { width: 100%; justify-content: center; }
+      .reset-btn { flex: 1; padding: 10px 12px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div id="hubToast" class="hub-toast"></div>
+  <div class="shell">
+    <div class="live-clock-strip hub-clock"><span class="live-clock-pill"><span class="live-clock-dot"></span><span data-live-clock="full">Loading IST Date &amp; Time...</span></span></div>
+    <div class="a11y-bar">
+      <button type="button" id="installAppBtn" class="a11y-btn install-pill" onclick="triggerPwaInstall()">⬇ Install App</button>
+      <button type="button" id="sunlightBtn" class="a11y-btn" onclick="toggleSunlightMode()">☀️ Sunlight</button>
+      <button type="button" id="largeTextBtn" class="a11y-btn" onclick="toggleLargeText()">A+ Large Text</button>
+    </div>
+    <div id="iosInstallTip" class="ios-tip-box"><strong>Install on iPhone / iPad:</strong><br/>Tap Share → Add to Home Screen to install Namma Bus.</div>
+    <div class="hero">
+      <img src="/icons/icon-192.png" alt="Namma Bus Logo" class="hero-logo-img" />
+      <div class="eyebrow"><span class="dot"></span> Mangaluru Rural, City &amp; Express Transport</div>
+      <h1>Namma Bus</h1>
+      <p class="lead">Live rural, city &amp; express bus transport tracking across Mangaluru, Puttur, Moodbidri &amp; Karkala.</p>
+    </div>
+
+    <section class="telemetry-strip" aria-label="Live System Telemetry">
+      <div class="telemetry-tile">
+        <div>
+          <div class="telemetry-lbl">Active Routes</div>
+          <div class="telemetry-sub">Mangaluru Corridor</div>
+        </div>
+        <div id="metricRoutes" class="telemetry-val">33</div>
+      </div>
+      <div class="telemetry-tile ai">
+        <div>
+          <div class="telemetry-lbl">AI Learned Trips</div>
+          <div class="telemetry-sub">trip_history.json</div>
+        </div>
+        <div id="metricHistory" class="telemetry-val">48</div>
+      </div>
+      <div class="telemetry-tile trust">
+        <div>
+          <div class="telemetry-lbl">Pranks Blocked</div>
+          <div class="telemetry-sub">Outlier &amp; Geofence Guard</div>
+        </div>
+        <div id="metricBlocked" class="telemetry-val">0</div>
+      </div>
+    </section>
+
+    <div class="quick-jump-card">
+      <div class="qj-row">
+        <span class="qj-label">Quick Bus No.</span>
+        <div class="qj-input-wrap">
+          <input id="hubBusNoInput" class="qj-input" type="text" autocomplete="off" placeholder="Search bus route or bus number..." />
+          <div id="hubBusNoSuggest" class="qj-suggest"></div>
+        </div>
+        <button type="button" class="qj-btn" onclick="jumpFromHubByBusNo()">Open Bus →</button>
+      </div>
+    </div>
+
+    <div class="bento">
+      <a class="portal student" href="student.html">
+        <div class="p-top">
+          <div class="icon-box student">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>
+          </div>
+          <span class="role-tag">Passengers</span>
+        </div>
+        <h2>Student &amp; Passenger App</h2>
+        <p>Live Mangaluru bus tracking, route search, and arrival updates.</p>
+        <div class="cta">
+          <span>Open Student App</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+
+      <a class="portal driver" href="driver.html">
+        <div class="p-top">
+          <div class="icon-box driver">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/><path d="M12 14v8"/><path d="M2 12h8"/><path d="M14 12h8"/></svg>
+          </div>
+          <span class="role-tag">Bus Staff</span>
+        </div>
+        <h2>Driver &amp; Conductor Portal</h2>
+        <p>Verified crew login and live trip management for Mangaluru buses.</p>
+        <div class="cta">
+          <span>Open Crew Portal</span>
+          <span class="arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <section class="hub-qr-section" aria-label="Scan on Mobile QR Codes">
+      <div class="hub-qr-head">
+        <div>
+          <div class="hub-qr-title">Scan on Mobile (Auto-Synced to Your Laptop Server)</div>
+          <div id="hubQrNote" class="hub-qr-sub">Point your phone camera at either QR code on the same Wi-Fi or Mobile Hotspot</div>
+        </div>
+        <a class="hub-qr-link" href="qr.html">Full-Screen QR &amp; Download PNG →</a>
+      </div>
+      <div class="hub-qr-grid">
+        <div class="hub-qr-tile student">
+          <div id="hubStudentQr" class="hub-qr-pad"></div>
+          <div class="hub-qr-meta">
+            <strong>Student App QR</strong>
+            <small>Scan on passenger mobile to open Namma Bus live</small>
+            <div id="hubStudentUrl" class="hub-qr-url">Loading...</div>
+          </div>
+        </div>
+        <div class="hub-qr-tile driver">
+          <div id="hubDriverQr" class="hub-qr-pad"></div>
+          <div class="hub-qr-meta">
+            <strong>Driver Portal QR</strong>
+            <small>Scan on crew phone to open Crew Portal</small>
+            <div id="hubDriverUrl" class="hub-qr-url">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-card">
+      <span id="statusText" class="status-mono">Connecting to backend...</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="reset-btn" onclick="openBackendPrompt()">Set Backend</button>
+        <button class="reset-btn" onclick="resetFleet()">Reset Fleet Clock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { FLEET_VERSION, ACTIVE_CACHE_KEY, purgeLegacyCaches, findBusesByNumber, bindTapSafeSelection, buildInitialBuses, escHtml, safeGetStorage, safeSetStorage } = window.WIMBData;
+    const STORAGE_CACHE_KEY = ACTIVE_CACHE_KEY;
+    const STORAGE_SERVER_KEY = 'wimb_server_url_v1';
+
+    purgeLegacyCaches();
+
+    function getApiBase() {
+      let saved = String(safeGetStorage(STORAGE_SERVER_KEY, '')).trim().replace(/\/+$/, '');
+      if (saved && (location.protocol === 'http:' || location.protocol === 'https:') && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname) && /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(saved)) { saved = ''; try { localStorage.removeItem(STORAGE_SERVER_KEY); } catch (_) {} }
+      if (saved) return saved;
+      if (location.protocol === 'http:' || location.protocol === 'https:') return '';
+      return '';
+    }
+
+    function checkBackend() {
+      const base = getApiBase();
+      if (!base && location.protocol === 'file:') {
+        document.getElementById('statusText').textContent = '33 Mangaluru & Express routes loaded • Click "Set Backend" to link a server';
+        return;
+      }
+      fetch(base + '/api/health', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+        document.getElementById('statusText').textContent = `BACKEND LIVE • ${d.busCount} routes active • ${d.connectedClients} device(s)`;
+        const rEl = document.getElementById('metricRoutes');
+        const hEl = document.getElementById('metricHistory');
+        const bEl = document.getElementById('metricBlocked');
+        if (rEl && typeof d.busCount === 'number') rEl.textContent = String(d.busCount);
+        if (hEl && typeof d.historyCount === 'number') hEl.textContent = String(d.historyCount);
+        if (bEl) {
+          const blocked = (Number(d.rejectedOutliers) || 0) + (Number(d.rejectedUnverified) || 0);
+          bEl.textContent = String(blocked);
+        }
+      }).catch(() => {
+        document.getElementById('statusText').textContent = '33 Mangaluru & Express routes ready • Click "Set Backend" to change server';
+      });
+    }
+
+    async function loadHubQrCodes() {
+      if (!window.NammaQR) return;
+      const baseApi = getApiBase();
+      let targetBase = '';
+      let primaryIp = '';
+      if (baseApi || location.protocol === 'http:' || location.protocol === 'https:') {
+        try {
+          const r = await fetch(baseApi + '/api/network-info', { cache: 'no-store' });
+          if (r.ok) {
+            const info = await r.json();
+            primaryIp = info.primaryIp || '';
+            if (info.isPublicHost && info.publicOrigin) targetBase = info.publicOrigin;
+            else if (info.recommendedBase) targetBase = info.recommendedBase;
+            else if (primaryIp) targetBase = `http://${primaryIp}:${info.port || 3000}`;
+          }
+        } catch (_) {}
+      }
+      if (!targetBase) {
+        targetBase = baseApi || (location.protocol.startsWith('http') ? location.origin : 'http://192.168.1.10:3000');
+      }
+      const clean = targetBase.replace(/\/+$/, '');
+      const stuUrl = clean + '/student.html';
+      const drvUrl = clean + '/driver.html';
+      const qrPx = window.innerWidth <= 640 ? 132 : 98;
+      const sBox = document.getElementById('hubStudentQr');
+      const dBox = document.getElementById('hubDriverQr');
+      if (sBox) sBox.innerHTML = window.NammaQR.renderSvg(stuUrl, { pxSize: qrPx, quiet: 4 });
+      if (dBox) dBox.innerHTML = window.NammaQR.renderSvg(drvUrl, { pxSize: qrPx, quiet: 4 });
+      const sTxt = document.getElementById('hubStudentUrl');
+      const dTxt = document.getElementById('hubDriverUrl');
+      if (sTxt) sTxt.textContent = stuUrl;
+      if (dTxt) dTxt.textContent = drvUrl;
+      const note = document.getElementById('hubQrNote');
+      if (note && primaryIp) {
+        note.textContent = `Live laptop IP detected (${primaryIp}) — scan while node server.js is running`;
+      }
+    }
+
+    function openBackendPrompt() {
+      const cur = safeGetStorage(STORAGE_SERVER_KEY, '');
+      const next = prompt('Enter Backend Server URL (leave blank for automatic):', cur);
+      if (next === null) return;
+      safeSetStorage(STORAGE_SERVER_KEY, next.trim());
+      checkBackend();
+      loadHubQrCodes();
+    }
+
+    function getHubBuses() {
+      try {
+        const cached = JSON.parse(safeGetStorage(STORAGE_CACHE_KEY, 'null'));
+        if (cached && Number(cached.fleetVersion) === FLEET_VERSION && Array.isArray(cached.buses) && cached.buses.length) {
+          return cached.buses;
+        }
+      } catch (_) {}
+      return buildInitialBuses(Date.now());
+    }
+
+    function closeHubBusSuggestions() {
+      const box = document.getElementById('hubBusNoSuggest');
+      if (box) box.classList.remove('open');
+    }
+
+    function renderHubBusSuggestions() {
+      const inp = document.getElementById('hubBusNoInput');
+      const box = document.getElementById('hubBusNoSuggest');
+      if (!inp || !box) return;
+      const list = getHubBuses();
+      const q = inp.value.trim();
+      const hits = q ? findBusesByNumber(list, q, '').slice(0, 7) : list.slice(0, 6).map((b) => ({ bus: b, score: 50 }));
+      const headHtml = `<div class="qj-suggest-head"><span>${q ? `Matching Buses (${hits.length})` : 'Popular Routes — Scroll or Tap'}</span><button type="button" class="qj-close-btn" onclick="closeHubBusSuggestions()">Done ×</button></div>`;
+      if (!hits.length) {
+        box.innerHTML = headHtml + `<div class="qj-item"><span style="font-size:12.5px;color:#8e9bb5;">No bus found for "${escHtml(q)}"</span></div>`;
+        box.classList.add('open');
+        return;
+      }
+      box.innerHTML = headHtml + hits.map(({ bus }) => `
+        <div class="qj-item" data-busid="${escHtml(bus.id)}">
+          <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+            <span class="qj-badge">${escHtml(bus.routeNo)}</span>
+            <div style="min-width:0;text-align:left;">
+              <div style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:#f8fafc;">${escHtml(bus.busNumber)}</div>
+              <div style="font-size:12px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(bus.from)} → ${escHtml(bus.to)}</div>
+            </div>
+          </div>
+          <span style="font-size:11.5px;font-weight:800;color:#22d3ee;flex-shrink:0;">Open →</span>
+        </div>`).join('');
+
+      bindTapSafeSelection(box, '.qj-item[data-busid]', (el) => {
+        const id = el.getAttribute('data-busid');
+        closeHubBusSuggestions();
+        location.href = 'student.html?bus=' + encodeURIComponent(id);
+      });
+      box.classList.add('open');
+    }
+
+    function jumpFromHubByBusNo() {
+      const inp = document.getElementById('hubBusNoInput');
+      const q = inp ? inp.value.trim() : '';
+      closeHubBusSuggestions();
+      if (!q) { if (inp) inp.focus(); return; }
+      const hits = findBusesByNumber(getHubBuses(), q, '');
+      if (!hits.length) {
+        document.getElementById('statusText').textContent = `No matching bus found for "${q}"`;
+        return;
+      }
+      location.href = 'student.html?bus=' + encodeURIComponent(hits[0].bus.id);
+    }
+
+    async function resetFleet() {
+      const base = getApiBase();
+      purgeLegacyCaches();
+      if (window.WIMBData) {
+        const fresh = { fleetVersion: FLEET_VERSION, updatedAt: Date.now(), stops: window.WIMBData.STOP_CATALOG, buses: window.WIMBData.buildInitialBuses(Date.now()) };
+        safeSetStorage(STORAGE_CACHE_KEY, JSON.stringify(fresh));
+      }
+      if (base || location.protocol === 'http:' || location.protocol === 'https:') {
+        try { await fetch(base + '/api/reset', { method: 'POST' }); } catch (_) {}
+      }
+      document.getElementById('statusText').textContent = '33 routes reset & stale cache cleared ✓';
+    }
+
+    (function bindHubBusNoInput() {
+      const inp = document.getElementById('hubBusNoInput');
+      const box = document.getElementById('hubBusNoSuggest');
+      if (!inp || !box) return;
+      inp.addEventListener('focus', renderHubBusSuggestions);
+      inp.addEventListener('input', renderHubBusSuggestions);
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); jumpFromHubByBusNo(); }
+        if (e.key === 'Escape') closeHubBusSuggestions();
+      });
+      document.addEventListener('pointerdown', (e) => {
+        const wrap = inp.closest('.qj-input-wrap');
+        if (wrap && !wrap.contains(e.target)) closeHubBusSuggestions();
+      });
+    })();
+
+
+    const STORAGE_SUNLIGHT_KEY = 'wimb_sunlight_mode_v1';
+    const STORAGE_LARGE_KEY = 'wimb_large_text_v1';
+
+    const TEXT_SCALE_LABELS = ['A-', 'A', 'A+', 'A++', 'A+++'];
+    function getTextScaleLevel() {
+      const v = Number(safeGetStorage(STORAGE_LARGE_KEY, '1'));
+      return Number.isFinite(v) && v >= 0 && v <= 4 ? v : 1;
+    }
+
+    function applyA11yPrefs() {
+      const sun = safeGetStorage(STORAGE_SUNLIGHT_KEY, '0') === '1';
+      const lvl = getTextScaleLevel();
+      document.body.classList.toggle('sunlight-mode', sun);
+      document.documentElement.setAttribute('data-text-scale', String(lvl));
+      document.body.setAttribute('data-text-scale', String(lvl));
+      document.body.classList.toggle('large-text', lvl >= 2);
+      const sBtn = document.getElementById('sunlightBtn');
+      const lBtn = document.getElementById('largeTextBtn');
+      if (sBtn) { sBtn.classList.toggle('active', sun); sBtn.textContent = sun ? '🌙 Dark' : '☀️ Sunlight'; }
+      if (lBtn) { lBtn.classList.toggle('active', lvl !== 1); lBtn.textContent = 'Text: ' + TEXT_SCALE_LABELS[lvl]; }
+    }
+
+    function toggleSunlightMode() {
+      const nxt = safeGetStorage(STORAGE_SUNLIGHT_KEY, '0') !== '1';
+      safeSetStorage(STORAGE_SUNLIGHT_KEY, nxt ? '1' : '0');
+      applyA11yPrefs();
+    }
+
+    function showHubToast(msg) {
+      const el = document.getElementById('hubToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showHubToast._t);
+      showHubToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // --- PWA INSTALL BUTTON (Android beforeinstallprompt + Standalone Auto-Hide + iOS Safari / Manual Tip) ---
+    let deferredInstallPrompt = null;
+    const isStandalonePwa = () =>
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+    const isIosSafari = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+
+    const isLanHttpContext = () =>
+      location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+
+    function syncInstallBtnVisibility() {
+      const btn = document.getElementById('installAppBtn');
+      if (!btn) return;
+      if (isStandalonePwa()) {
+        btn.style.display = 'none';
+      } else {
+        btn.style.display = 'inline-flex';
+        btn.textContent = isLanHttpContext() ? '📲 Add Shortcut' : '⬇ Install App';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      syncInstallBtnVisibility();
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.textContent = '⬇ Install App (Ready)';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.style.display = 'none';
+      const tip = document.getElementById('iosInstallTip');
+      if (tip) tip.classList.remove('show');
+      showHubToast('Namma Bus installed to home screen ✓');
+    });
+
+    window.triggerPwaInstall = async function() {
+      const tip = document.getElementById('iosInstallTip');
+      if (isStandalonePwa()) {
+        showHubToast('Already running as an installed app ✓');
+        return;
+      }
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showHubToast('Installing Namma Bus...');
+          }
+        } catch (_) {}
+        deferredInstallPrompt = null;
+        return;
+      }
+      if (tip) {
+        tip.innerHTML = isIosSafari()
+          ? '<strong>Add on iPhone / iPad:</strong><br/>Tap Share → Add to Home Screen to save Namma Bus.'
+          : (isLanHttpContext()
+            ? '<strong>Local Wi-Fi Shortcut (Why "Cannot be installed" shows):</strong><br/>Chrome blocks full PWA install on plain <code>http://</code> LAN IPs. Tap Chrome <strong>⋮ Menu → Add to Home screen → Create shortcut</strong> (choose <em>Create shortcut</em>, NOT <em>Install</em>). For full native PWA install, open via an <strong>HTTPS Render URL</strong>.'
+            : '<strong>Install Namma Bus:</strong><br/>Tap browser menu (⋮) → <strong>Install app</strong> / <strong>Add to Home screen</strong>.');
+        tip.classList.add('show');
+      }
+      showHubToast(isIosSafari() ? 'Tap Share → Add to Home Screen' : 'Tap browser menu (⋮) → Add to Home Screen');
+    };
+
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+    syncInstallBtnVisibility();
+
+    function toggleLargeText() {
+      const nxt = (getTextScaleLevel() + 1) % TEXT_SCALE_LABELS.length;
+      safeSetStorage(STORAGE_LARGE_KEY, String(nxt));
+      applyA11yPrefs();
+      showHubToast('Text Size: ' + TEXT_SCALE_LABELS[nxt]);
+    }
+
+    applyA11yPrefs();
+    checkBackend();
+    setInterval(checkBackend, 10000);
+    loadHubQrCodes();
+
+    // Auto-start Pure Bilingual Welcome Voice (Kannada -> English)
+    (function initHomeWelcomeVoice() {
+      if (!window.WIMBData || !window.WIMBData.createMetroVoiceController) return;
+      const mv = window.WIMBData.createMetroVoiceController();
+      if (!mv.supported || !mv.isEnabled()) return;
+      window.addEventListener('pagehide', () => mv.cancel());
+      mv.autoPlayOnStart(
+        'ನಮ್ಮ ಬಸ್ ಆಪ್‌ಗೆ ಸುಸ್ವಾಗತ.',
+        'Welcome to Namma Bus.',
+        { ignoreSelector: 'a.portal, .quick-jump-card' }
+      );
+    })();
+  </script>
+</body>
+</html>
