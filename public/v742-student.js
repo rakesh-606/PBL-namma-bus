@@ -116,3 +116,83 @@
   document.addEventListener("DOMContentLoaded", nbNormalizeBusLabels);
   setInterval(nbNormalizeBusLabels, 15000);
 })();
+
+/* Namma Bus v7.4.4 Anti-Overlap & Pronunciation Engine */
+(function () {
+  if (!("speechSynthesis" in window) || window.__nbSpeechPatched) return;
+  window.__nbSpeechPatched = true;
+
+  const STATION_PHONETICS = [
+    [/\bKolthamajal\b/gi, "Koltha mah jal"],
+    [/\bHampankatta\b/gi, "Hum pun katta"],
+    [/\bKankanady\b/gi, "Kun ka naa dee"],
+    [/\bSurathkal\b/gi, "Soo rut kul"],
+    [/\bMoodabidri\b|\bMoodbidri\b/gi, "Moo da bid ree"],
+    [/\bVamanjoor\b/gi, "Vaa mun joor"],
+    [/\bThokkottu\b/gi, "Thok kot tu"],
+    [/\bDeralakatte\b/gi, "Deh ra la kat teh"],
+    [/\bFarangipete\b/gi, "Fa run gi peh teh"],
+    [/\bKaikamba\b/gi, "Kai kum baa"],
+    [/\bKinnigoli\b/gi, "Kin ni go lee"],
+    [/\bBantwal\b/gi, "Bunt waal"],
+    [/\bBC\s*Road\b/gi, "B C Road"],
+    [/\bKottara\b/gi, "Kot taa raa"],
+    [/\bBejai\b/gi, "Beh jai"],
+    [/\bDerebail\b/gi, "Deh reh bail"],
+    [/\bBondel\b/gi, "Bon del"],
+    [/\bKavoor\b/gi, "Kaa voor"],
+    [/\bBajpe\b/gi, "Buj peh"],
+    [/\bUllal\b/gi, "Ul laal"],
+    [/\bKonaje\b/gi, "Ko naa jeh"],
+    [/\bMudipu\b/gi, "Moo dee poo"],
+    [/\bAdyar\b/gi, "Ud yaar"],
+    [/\bPadil\b/gi, "Paa dil"],
+    [/\bNagori\b/gi, "Naa go ree"],
+    [/\bJeppu\b/gi, "Jep poo"],
+    [/\bMangaluru\b/gi, "Mun ga loo roo"],
+    [/\bPolali\b/gi, "Po laa lee"],
+    [/\bGurupura\b/gi, "Goo roo poo raa"],
+    [/\bKateel\b/gi, "Kaa teel"],
+    [/\bMulki\b/gi, "Mul kee"],
+    [/\bPuttur\b/gi, "Put toor"],
+    [/\bKarkala\b/gi, "Kaar ka laa"],
+    [/\bSJEC\b/gi, "Saint Joseph Engineering College"]
+  ];
+
+  function applyPronunciation(text, lang) {
+    if (!text || (lang && lang.toLowerCase().startsWith("kn"))) return text;
+    let out = String(text);
+    for (const [pattern, phonetic] of STATION_PHONETICS) {
+      out = out.replace(pattern, phonetic);
+    }
+    return out;
+  }
+
+  const synth = window.speechSynthesis;
+  const origSpeak = synth.speak.bind(synth);
+  let lastSpokenText = "";
+  let lastSpokenAt = 0;
+  let speakTimer = null;
+
+  synth.speak = function (utterance) {
+    if (!utterance || !utterance.text) return;
+    const raw = String(utterance.text).trim();
+    const now = Date.now();
+
+    // Block duplicate announcements triggered within 3 seconds
+    if (raw === lastSpokenText && now - lastSpokenAt < 3000) return;
+    lastSpokenText = raw;
+    lastSpokenAt = now;
+
+    // Fix English pronunciation of Mangaluru/Karnataka station names
+    utterance.text = applyPronunciation(raw, utterance.lang);
+
+    // Hard-cancel any previous voice so two voices never overlap
+    if (speakTimer) clearTimeout(speakTimer);
+    try { synth.cancel(); } catch (_) {}
+
+    speakTimer = setTimeout(() => {
+      try { origSpeak(utterance); } catch (_) {}
+    }, 60);
+  };
+})();
