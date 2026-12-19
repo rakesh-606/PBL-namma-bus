@@ -84,3 +84,35 @@
     } catch (_) {}
   }, 3000);
 })();
+
+/* Namma Bus v7.4.3 Clock-Aware Status Fix */
+(function () {
+  function nbParseMinutes(val) {
+    if (!val || typeof val !== "string") return null;
+    const m = val.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+    if (!m) return null;
+    let h = parseInt(m[1], 10);
+    const min = parseInt(m[2], 10);
+    const mer = (m[3] || "").toUpperCase();
+    if (mer === "PM" && h < 12) h += 12;
+    if (mer === "AM" && h === 12) h = 0;
+    return h * 60 + min;
+  }
+  function nbNormalizeBusLabels() {
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    document.querySelectorAll("[data-bus-card], .bus-card, .status-badge, .trip-status").forEach((el) => {
+      const txt = (el.textContent || "").trim();
+      if (/not started|starts from\s*6[:.]?00/i.test(txt)) {
+        const sched = el.getAttribute("data-start-time") || "06:00";
+        const startMin = nbParseMinutes(sched);
+        if (startMin !== null && nowMin >= startMin) {
+          el.textContent = txt.replace(/bus has not started|not started/i, "Scheduled / Awaiting GPS");
+          el.setAttribute("data-clock-synced", "1");
+        }
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", nbNormalizeBusLabels);
+  setInterval(nbNormalizeBusLabels, 15000);
+})();
