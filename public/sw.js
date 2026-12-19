@@ -1,4 +1,4 @@
-const CACHE_NAME = 'namma-bus-v30';
+const CACHE_NAME = 'namma-bus-v30-v1797665490704';
 const APP_SHELL = [
   '/',
   '/index.html',
