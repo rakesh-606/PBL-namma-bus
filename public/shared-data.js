@@ -596,7 +596,7 @@
         segmentProgress: 0,
         delayMins: 0,
         delayReason: "",
-        delayNote: "Scheduled today — bus has not started / not moving yet from Kolthamajal",
+        delayNote: "Scheduled today — scheduled service active (awaiting GPS) / not moving yet from Kolthamajal",
         crowd: "Seats Available",
         crewRole: "Conductor",
         crewName: "Harish Kulal",
@@ -2276,7 +2276,7 @@
         overdueMins: Math.max(0, overdueMins),
         labelEn: overdueMins >= 1 ? `Not Moving • ${overdueMins}m Overdue` : 'Scheduled Today • Not Moving Yet',
         labelKn: overdueMins >= 1 ? `ಬಸ್ ಚಲಿಸುತ್ತಿಲ್ಲ (${overdueMins} ನಿ. ತಡ)` : 'ಇಂದು ನಿಗದಿಯಾಗಿದೆ • ಇನ್ನೂ ಹೊರಟಿಲ್ಲ',
-        reason: overdueMins >= 1 ? 'Scheduled departure passed — bus has not started moving' : 'Waiting at origin stop — trip not started yet'
+        reason: overdueMins >= 1 ? 'Scheduled departure passed — scheduled service active (awaiting GPS) moving' : 'Waiting at origin stop — trip not started yet'
       };
     }
     if (bus.delayReason === 'Bus Breakdown') {
