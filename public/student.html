@@ -2694,71 +2694,82 @@
     };
 
     function buildSvgCorridorFallback(bus, pos, pts) {
-      const isLight = document.body.classList.contains('sunlight-mode');
-      const bg = isLight ? '#f1f5f9' : '#0b1222';
-      const gridCol = isLight ? 'rgba(15,23,42,0.07)' : 'rgba(148,163,184,0.10)';
-      const txtCol = isLight ? '#0f172a' : '#f1f5f9';
-      const subCol = isLight ? '#475569' : '#94a3b8';
+  const isLight = document.body.classList.contains('sunlight-mode');
+  const bg = isLight ? '#f1f5f9' : '#0b1222';
+  const cardBg = isLight ? '#ffffff' : '#111c30';
+  const gridCol = isLight ? 'rgba(15,23,42,0.07)' : 'rgba(148,163,184,0.10)';
+  const roadCasing = isLight ? '#cbd5e1' : '#1e293b';
+  const roadCore = isLight ? '#ffffff' : '#0f172a';
+  const txtCol = isLight ? '#0f172a' : '#f1f5f9';
+  const subCol = isLight ? '#475569' : '#94a3b8';
+  const activeCol = '#10b981';
+  const accentCol = '#3b82f6';
 
-      if (!Array.isArray(pts) || pts.length < 2) {
-        return `<div style="padding:20px;color:${txtCol};font-size:13px;">Route: <strong>${escHtml(bus.from)} → ${escHtml(bus.to)}</strong></div>`;
-      }
+  if (!Array.isArray(pts) || pts.length < 2) {
+    return `<div style="padding:20px;color:${txtCol};font-size:13px;background:${bg};border-radius:14px;">Route corridor unavailable for ${bus?.busNumber || 'this bus'}.</div>`;
+  }
 
-      const lats = pts.map((p) => p.lat);
-      const lngs = pts.map((p) => p.lng);
-      const minLat = Math.min(...lats), maxLat = Math.max(...lats);
-      const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
-      const spanLat = Math.max(0.015, maxLat - minLat);
-      const spanLng = Math.max(0.015, maxLng - minLng);
+  const lats = pts.map((p) => p.lat);
+  const lngs = pts.map((p) => p.lng);
+  const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+  const minLng = Math.min(...lngs), maxLng = Math.max(...lngs);
+  const spanLat = Math.max(0.015, maxLat - minLat);
+  const spanLng = Math.max(0.015, maxLng - minLng);
 
-      const W = 680, H = 380, padX = 56, padY = 48;
-      const proj = (lat, lng) => ({
-        x: padX + ((lng - minLng) / spanLng) * (W - padX * 2),
-        y: (H - padY) - ((lat - minLat) / spanLat) * (H - padY * 2)
-      });
+  const W = 680, H = 380, padX = 56, padY = 48;
+  const project = (lat, lng) => ({
+    x: padX + ((lng - minLng) / spanLng) * (W - padX * 2),
+    y: H - padY - ((lat - minLat) / spanLat) * (H - padY * 2)
+  });
 
-      const mapped = pts.map((p, i) => ({ ...p, ...proj(p.lat, p.lng), idx: i }));
-      const pathD = mapped.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const coords = pts.map((p) => project(p.lat, p.lng));
+  const routeD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
 
-      const cIdx = Math.min(mapped.length - 1, Math.max(0, pos.stopIndex || 0));
-      const nIdx = Math.min(mapped.length - 1, cIdx + 1);
-      const prog = Math.max(0, Math.min(1, pos.segmentProgress || 0));
-      const bx = mapped[cIdx].x + (mapped[nIdx].x - mapped[cIdx].x) * prog;
-      const by = mapped[cIdx].y + (mapped[nIdx].y - mapped[cIdx].y) * prog;
+  const curIdx = Math.max(0, Math.min(pts.length - 1, Number(bus?.currentStopIndex) || 0));
+  const doneD = coords.slice(0, curIdx + 1).map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
 
-      const donePts = mapped.slice(0, cIdx + 1);
-      const doneD = donePts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ') + ` L${bx.toFixed(1)},${by.toFixed(1)}`;
+  const busCoord = (pos && typeof pos.lat === 'number' && typeof pos.lng === 'number')
+    ? project(pos.lat, pos.lng)
+    : coords[curIdx];
 
-      const gridLines = [];
-      for (let gx = 40; gx < W; gx += 68) gridLines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="${gridCol}" stroke-width="1"/>`);
-      for (let gy = 40; gy < H; gy += 56) gridLines.push(`<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="${gridCol}" stroke-width="1"/>`);
+  const stopDots = coords.map((c, i) => {
+    const isCur = i === curIdx;
+    const isDone = i <= curIdx;
+    const label = (pts[i]?.name || `Stop ${i + 1}`).slice(0, 16);
+    return `
+      <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isCur ? 8 : 5}"
+              fill="${isCur ? '#f59e0b' : (isDone ? activeCol : cardBg)}"
+              stroke="${isCur ? '#ffffff' : (isDone ? activeCol : subCol)}" stroke-width="2" />
+      <text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle"
+            fill="${isCur ? txtCol : subCol}" font-size="10" font-weight="${isCur ? '700' : '500'}">${label}</text>
+    `;
+  }).join('');
 
-      const stopNodes = mapped.map((p, i) => {
-        const isStart = i === 0;
-        const isEnd = i === mapped.length - 1;
-        const isPassed = i <= cIdx;
-        const showLabel = isStart || isEnd || i === cIdx || i === nIdx || (mapped.length <= 8) || (i % 2 === 0);
-        const fill = (isStart || isEnd) ? '#10b981' : (isPassed ? '#38bdf8' : '#64748b');
-        const dy = (i % 2 === 0) ? -12 : 18;
-        return `
-          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isStart || isEnd ? 6.5 : 4.5}" fill="${fill}" stroke="#ffffff" stroke-width="2"/>
-          ${showLabel ? `<text x="${p.x.toFixed(1)}" y="${(p.y + dy).toFixed(1)}" text-anchor="middle" fill="${txtCol}" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${escHtml(p.name)}</text>` : ''}`;
-      }).join('');
-
-      return `
-        <svg viewBox="0 0 ${W} ${H}" width="100%" height="380" style="display:block;background:${bg};" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mangaluru Live Route Map">
-          ${gridLines.join('')}
-          <text x="16" y="24" fill="${subCol}" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">MANGALURU CORRIDOR • ${escHtml(bus.from.toUpperCase())} → ${escHtml(bus.to.toUpperCase())}</text>
-          <path d="${pathD}" fill="none" stroke="${isLight ? '#cbd5e1' : '#334155'}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="${doneD}" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          ${stopNodes}
-          <g transform="translate(${bx.toFixed(1)}, ${by.toFixed(1)})">
-            <circle r="16" fill="#2563eb" opacity="0.22"/>
-            <rect x="-24" y="-12" width="48" height="24" rx="12" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
-            <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">🚌 ${escHtml(bus.routeNo)}</text>
-          </g>
-        </svg>`;
-    }
+  return `
+    <div style="width:100%;height:100%;min-height:280px;border-radius:14px;overflow:hidden;background:${bg};position:relative;">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;">
+        <defs>
+          <pattern id="nbCorridorGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="${gridCol}" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="${W}" height="${H}" fill="url(#nbCorridorGrid)" />
+        <path d="${routeD}" fill="none" stroke="${roadCasing}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${routeD}" fill="none" stroke="${roadCore}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${routeD}" fill="none" stroke="${subCol}" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.55" />
+        <path d="${doneD}" fill="none" stroke="${activeCol}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        ${stopDots}
+        <g transform="translate(${busCoord.x.toFixed(1)}, ${(busCoord.y - 26).toFixed(1)})">
+          <rect x="-34" y="-12" width="68" height="22" rx="11" fill="${accentCol}" />
+          <text x="0" y="3" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">${bus?.busNumber || 'LIVE'}</text>
+        </g>
+      </svg>
+      <div style="position:absolute;top:10px;left:12px;background:${cardBg};color:${txtCol};padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;">
+        Vector Corridor • Offline-Ready
+      </div>
+    </div>
+  `;
+}
 
     function renderRealMap(forceTiles) {
       const mapEl = document.getElementById('realLeafletMap');
