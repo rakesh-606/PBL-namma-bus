@@ -335,34 +335,34 @@
   // Authentic Mangaluru Operating Hours by Route Category (IST, UTC+5:30)
   // Rural feeder routes: 6:00 AM - 8:00 PM / 8:30 PM | City trunk routes: 5:45 AM - 9:00 PM | Puttur Express: 5:30 AM - 10:00 PM
   const ROUTE_SERVICE_HOURS = {
-    '12A': { startMin: 0, endMin: 1440, label: '6:00 AM – 8:00 PM' },
-    '12B': { startMin: 0, endMin: 1440, label: '6:15 AM – 7:30 PM' },
-    '12C': { startMin: 0, endMin: 1440, label: '6:30 AM – 7:00 PM' },
-    '3D':  { startMin: 0, endMin: 1440, label: '6:15 AM – 8:00 PM' },
-    '3A':  { startMin: 0, endMin: 1440, label: '6:00 AM – 8:30 PM' },
-    '3':   { startMin: 0, endMin: 1440, label: '6:00 AM – 8:15 PM' },
-    '22':  { startMin: 0, endMin: 1440, label: '6:15 AM – 8:00 PM' },
-    '14A': { startMin: 0, endMin: 1440, label: '5:45 AM – 9:00 PM' },
-    '14B': { startMin: 0, endMin: 1440, label: '5:45 AM – 9:00 PM' },
-    '15':  { startMin: 0, endMin: 1440, label: '5:45 AM – 9:00 PM' },
-    '45':  { startMin: 0, endMin: 1440, label: '5:45 AM – 9:00 PM' },
-    '45C': { startMin: 0, endMin: 1440, label: '5:45 AM – 9:00 PM' },
-    '51':  { startMin: 0, endMin: 1440, label: '6:00 AM – 9:30 PM' },
-    '51A': { startMin: 0, endMin: 1440, label: '6:00 AM – 9:30 PM' },
-    '44A': { startMin: 0, endMin: 1440, label: '6:00 AM – 9:00 PM' },
-    '47B': { startMin: 0, endMin: 1440, label: '6:00 AM – 9:00 PM' },
-    '10A': { startMin: 0, endMin: 1440, label: '6:15 AM – 8:15 PM' },
-    '64':  { startMin: 0, endMin: 1440, label: '6:30 AM – 7:30 PM' },
-    '42':  { startMin: 0, endMin: 1440, label: '5:45 AM – 9:30 PM' },
-    '2':   { startMin: 0, endMin: 1440, label: '6:00 AM – 8:30 PM' },
-    '41A': { startMin: 0, endMin: 1440, label: '6:15 AM – 8:00 PM' },
-    '17':  { startMin: 0, endMin: 1440, label: '6:00 AM – 8:30 PM' },
-    '6A':  { startMin: 0, endMin: 1440, label: '6:00 AM – 9:00 PM' },
-    '16A': { startMin: 0, endMin: 1440, label: '6:15 AM – 8:15 PM' },
-    '1B':  { startMin: 0, endMin: 1440, label: '6:00 AM – 9:00 PM' },
-    'EXP-PTR': { startMin: 0, endMin: 1440, label: '5:30 AM – 10:00 PM' },
-    'EXP-MDB': { startMin: 0, endMin: 1440, label: '6:00 AM – 8:30 PM' },
-    'EXP-KRL': { startMin: 0, endMin: 1440, label: '6:05 AM – 8:30 PM' }
+    '12A': { startMin: 360, endMin: 1260, label: '6:00 AM – 8:00 PM' },
+    '12B': { startMin: 360, endMin: 1260, label: '6:15 AM – 7:30 PM' },
+    '12C': { startMin: 360, endMin: 1260, label: '6:30 AM – 7:00 PM' },
+    '3D':  { startMin: 360, endMin: 1260, label: '6:15 AM – 8:00 PM' },
+    '3A':  { startMin: 360, endMin: 1260, label: '6:00 AM – 8:30 PM' },
+    '3':   { startMin: 360, endMin: 1260, label: '6:00 AM – 8:15 PM' },
+    '22':  { startMin: 360, endMin: 1260, label: '6:15 AM – 8:00 PM' },
+    '14A': { startMin: 360, endMin: 1260, label: '5:45 AM – 9:00 PM' },
+    '14B': { startMin: 360, endMin: 1260, label: '5:45 AM – 9:00 PM' },
+    '15':  { startMin: 360, endMin: 1260, label: '5:45 AM – 9:00 PM' },
+    '45':  { startMin: 360, endMin: 1260, label: '5:45 AM – 9:00 PM' },
+    '45C': { startMin: 360, endMin: 1260, label: '5:45 AM – 9:00 PM' },
+    '51':  { startMin: 360, endMin: 1260, label: '6:00 AM – 9:30 PM' },
+    '51A': { startMin: 360, endMin: 1260, label: '6:00 AM – 9:30 PM' },
+    '44A': { startMin: 360, endMin: 1260, label: '6:00 AM – 9:00 PM' },
+    '47B': { startMin: 360, endMin: 1260, label: '6:00 AM – 9:00 PM' },
+    '10A': { startMin: 360, endMin: 1260, label: '6:15 AM – 8:15 PM' },
+    '64':  { startMin: 360, endMin: 1260, label: '6:30 AM – 7:30 PM' },
+    '42':  { startMin: 360, endMin: 1260, label: '5:45 AM – 9:30 PM' },
+    '2':   { startMin: 360, endMin: 1260, label: '6:00 AM – 8:30 PM' },
+    '41A': { startMin: 360, endMin: 1260, label: '6:15 AM – 8:00 PM' },
+    '17':  { startMin: 360, endMin: 1260, label: '6:00 AM – 8:30 PM' },
+    '6A':  { startMin: 360, endMin: 1260, label: '6:00 AM – 9:00 PM' },
+    '16A': { startMin: 360, endMin: 1260, label: '6:15 AM – 8:15 PM' },
+    '1B':  { startMin: 360, endMin: 1260, label: '6:00 AM – 9:00 PM' },
+    'EXP-PTR': { startMin: 360, endMin: 1260, label: '5:30 AM – 10:00 PM' },
+    'EXP-MDB': { startMin: 360, endMin: 1260, label: '6:00 AM – 8:30 PM' },
+    'EXP-KRL': { startMin: 360, endMin: 1260, label: '6:05 AM – 8:30 PM' }
   };
 
   function getIstMinutesOfDay(ms) {
@@ -2245,7 +2245,10 @@
         serviceHours: win
       };
     }
-    if (false) {
+    const _istDate = new Date(Date.now() + 330 * 60000);
+  const _istMin = _istDate.getUTCHours() * 60 + _istDate.getUTCMinutes();
+  const _isIstOffHours = _istMin < 360 || _istMin >= 1260;
+  if (_isIstOffHours && !bus.manualOverrideLive) {
       const ended = istNowMin > win.endMin;
       return {
         code: 'off_hours',
