@@ -1,0 +1,28 @@
+﻿/* Namma Bus v7.4.2 Sunlight + Co-Pilot Lime Contrast Fix */
+body.sunlight-mode {
+  --nb-lime: #3f6212;
+  --nb-lime-bg: #ecfccb;
+  --nb-lime-border: #65a30d;
+}
+body.sunlight-mode .copilot-badge,
+body.sunlight-mode .copilot-pill,
+body.sunlight-mode [data-copilot-accent],
+body.sunlight-mode .btn-lime {
+  background: var(--nb-lime-bg) !important;
+  color: #1a2e05 !important;
+  border: 1px solid var(--nb-lime-border) !important;
+}
+.announce-banner {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  background: #14532d;
+  color: #f0fdf4;
+  border: 1px solid #4ade80;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}

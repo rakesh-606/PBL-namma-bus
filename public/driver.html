@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -11,7 +11,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <title>Namma Bus — Crew Portal</title>
+  <title>Namma Bus â€” Crew Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -350,7 +350,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div style="display:flex;align-items:center;gap:9px;">
-        <button type="button" id="menuToggleBtn" class="pill-btn drv-menu-trigger" style="display:none;" onclick="toggleDriverDrawer(true)" aria-label="Open Driver Menu">☰ Menu</button>
+        <button type="button" id="menuToggleBtn" class="pill-btn drv-menu-trigger" style="display:none;" onclick="toggleDriverDrawer(true)" aria-label="Open Driver Menu">â˜° Menu</button>
         <a class="brand" href="index.html" title="Back to Home Hub">
         <div class="brand-mark"><img src="/icons/icon-192.png" alt="Namma Bus Logo" class="brand-logo-img" /></div>
         <div>
@@ -361,10 +361,10 @@
       </div>
       <div class="top-actions">
         <span id="drvSyncPill" class="pill-btn live" title="Server Sync Status"><span class="dot"></span><span id="drvSyncText">Connecting...</span></span>
-        <button id="installAppBtn" class="pill-btn install-pill" onclick="triggerPwaInstall()" title="Install or Add Shortcut">⬇ Install</button>
-        <button id="sunlightBtn" class="pill-btn icon-only" onclick="toggleSunlightMode()" title="Outdoor Sunlight Mode" aria-label="Toggle Sunlight Mode">☀️</button>
+        <button id="installAppBtn" class="pill-btn install-pill" onclick="triggerPwaInstall()" title="Install or Add Shortcut">â¬‡ Install</button>
+        <button id="sunlightBtn" class="pill-btn icon-only" onclick="toggleSunlightMode()" title="Outdoor Sunlight Mode" aria-label="Toggle Sunlight Mode">â˜€ï¸</button>
         <button id="largeTextBtn" class="pill-btn icon-only" onclick="toggleLargeText()" title="Large Text Mode" aria-label="Toggle Large Text">A+</button>
-        <button id="langBtn" class="pill-btn" onclick="toggleLang()">ಕನ್ನಡ</button>
+        <button id="langBtn" class="pill-btn" onclick="toggleLang()">à²•à²¨à³à²¨à²¡</button>
         <button class="pill-btn" onclick="openServerModal()" title="Set Backend Server URL">Set Backend</button>
       </div>
     </div>
@@ -382,8 +382,8 @@
         <p class="sub" id="loginSub">Tap <strong>Driver / Conductor Name</strong> to pick from suggestions and auto-fill all details instantly, or enter new crew details.</p>
 
         <div class="auth-mode-tabs" role="tablist">
-          <button type="button" id="tabRegister" class="auth-tab-btn active" onclick="setAuthMode('register')">✅ Verify &amp; Create Passkey</button>
-          <button type="button" id="tabSignin" class="auth-tab-btn" onclick="setAuthMode('signin')">🔐 Sign In (Saved Key)</button>
+          <button type="button" id="tabRegister" class="auth-tab-btn active" onclick="setAuthMode('register')">âœ… Verify &amp; Create Passkey</button>
+          <button type="button" id="tabSignin" class="auth-tab-btn" onclick="setAuthMode('signin')">ðŸ” Sign In (Saved Key)</button>
         </div>
 
         <div id="registerNameFirstWrap">
@@ -397,7 +397,7 @@
               <label id="lblName">Driver / Conductor Name</label>
               <div class="input-wrap">
                 <input id="crewName" class="input has-clear" type="text" autocomplete="off" placeholder="Search or tap driver / conductor name..." />
-                <button type="button" class="drv-clear-x" onclick="clearCrewNameField()" aria-label="Clear Name">×</button>
+                <button type="button" class="drv-clear-x" onclick="clearCrewNameField()" aria-label="Clear Name">Ã—</button>
               </div>
               <div id="crewNameSuggest" class="suggest-box"></div>
             </div>
@@ -413,7 +413,7 @@
             <label>Permanent Crew Username</label>
             <div class="input-wrap">
               <input id="crewUsername" class="input mono has-clear" type="text" autocomplete="off" placeholder="Search saved username or create new..." />
-              <button type="button" class="drv-clear-x" onclick="clearCrewUserField()" aria-label="Clear Username">×</button>
+              <button type="button" class="drv-clear-x" onclick="clearCrewUserField()" aria-label="Clear Username">Ã—</button>
             </div>
             <div id="crewUserSuggest" class="suggest-box"></div>
           </div>
@@ -460,7 +460,7 @@
         </div>
 
         <div id="loginError" class="err-msg"></div>
-        <button id="authSubmitBtn" class="primary-cta" onclick="submitLogin()">Verify, Save Passkey &amp; Open Trip Controls →</button>
+        <button id="authSubmitBtn" class="primary-cta" onclick="submitLogin()">Verify, Save Passkey &amp; Open Trip Controls â†’</button>
       </div>
     </section>
 
@@ -470,24 +470,24 @@
       <div class="drv-identity-strip">
         <div class="drv-id-left">
           <div style="min-width:0;">
-            <div class="trip-bus" id="dashBusTitle" style="font-size:18px;">Route 12A • KA-19-D-4182</div>
-            <div class="trip-route" id="dashMeta">Driver • Polali → State Bank</div>
-            <div id="dashVerifiedBadge" class="session-badge">✓ Verified Crew • Persistent Session</div>
+            <div class="trip-bus" id="dashBusTitle" style="font-size:18px;">Route 12A â€¢ KA-19-D-4182</div>
+            <div class="trip-route" id="dashMeta">Driver â€¢ Polali â†’ State Bank</div>
+            <div id="dashVerifiedBadge" class="session-badge">âœ“ Verified Crew â€¢ Persistent Session</div>
           </div>
         </div>
         <div class="drv-id-actions">
           <button type="button" id="dashProfileAvatarBtn" class="drv-corner-avatar" style="display:none;" onclick="switchDriverSection('profile')" title="Driver Profile Picture">
             <img id="dashProfileAvatar" src="" alt="Driver Profile" />
           </button>
-          <button type="button" class="logout-btn" onclick="logoutCrew()">🚪 Log Out</button>
+          <button type="button" class="logout-btn" onclick="logoutCrew()">ðŸšª Log Out</button>
         </div>
       </div>
 
       <div class="drv-quick-nav" role="tablist" aria-label="Driver Portal Sections">
-        <button type="button" id="qnavHome" class="drv-qnav-btn active" onclick="switchDriverSection('home')">🏠 Home</button>
-        <button type="button" id="qnavSchedule" class="drv-qnav-btn" onclick="switchDriverSection('schedule')">📅 Schedule</button>
-        <button type="button" id="qnavBusphoto" class="drv-qnav-btn" onclick="switchDriverSection('busphoto')">🚌 Bus Image</button>
-        <button type="button" id="qnavProfile" class="drv-qnav-btn" onclick="switchDriverSection('profile')">👤 Profile</button>
+        <button type="button" id="qnavHome" class="drv-qnav-btn active" onclick="switchDriverSection('home')">ðŸ  Home</button>
+        <button type="button" id="qnavSchedule" class="drv-qnav-btn" onclick="switchDriverSection('schedule')">ðŸ“… Schedule</button>
+        <button type="button" id="qnavBusphoto" class="drv-qnav-btn" onclick="switchDriverSection('busphoto')">ðŸšŒ Bus Image</button>
+        <button type="button" id="qnavProfile" class="drv-qnav-btn" onclick="switchDriverSection('profile')">ðŸ‘¤ Profile</button>
       </div>
 
       <!-- ==================== SUB-VIEW 1: HOME DASHBOARD ==================== -->
@@ -512,50 +512,50 @@
             </div>
           </div>
 
-          <button id="tripToggleBtn" class="big-trip-btn start" onclick="toggleTrip()">▶ START TRIP (GO LIVE)</button>
+          <button id="tripToggleBtn" class="big-trip-btn start" onclick="toggleTrip()">â–¶ START TRIP (GO LIVE)</button>
 
           <div class="stop-display">
             <div class="stop-now-label" id="dashPosLabel">AUTOMATIC STATION TRACKING</div>
             <div class="stop-now-name" id="dashStopName">Waiting to Start</div>
-            <div class="stop-now-sub" id="dashStopNext">Tap START TRIP above — auto-GPS or tap any stop below to override</div>
+            <div class="stop-now-sub" id="dashStopNext">Tap START TRIP above â€” auto-GPS or tap any stop below to override</div>
             <div class="progress-track"><div id="dashProgFill" class="progress-fill" style="width:4%;"></div></div>
           </div>
 
           <div class="gps-mode-row" role="tablist" aria-label="Location Tracking Mode">
-            <button type="button" id="btnModeAuto" class="gps-mode-btn active" onclick="setLocationMode('auto')">📡 Auto GPS Lock</button>
-            <button type="button" id="btnModeManual" class="gps-mode-btn" onclick="setLocationMode('manual')">🖐️ Manual Override</button>
+            <button type="button" id="btnModeAuto" class="gps-mode-btn active" onclick="setLocationMode('auto')">ðŸ“¡ Auto GPS Lock</button>
+            <button type="button" id="btnModeManual" class="gps-mode-btn" onclick="setLocationMode('manual')">ðŸ–ï¸ Manual Override</button>
           </div>
 
           <div id="autoTrackBar" class="auto-track-bar standby">
             <div class="auto-track-left">
               <span class="auto-pulse-dot"></span>
-              <span id="autoTrackDesc">Auto-GPS ready — tap any stop below anytime if GPS drops</span>
+              <span id="autoTrackDesc">Auto-GPS ready â€” tap any stop below anytime if GPS drops</span>
             </div>
             <span id="autoTrackTag" class="auto-track-tag">STANDBY</span>
           </div>
 
           <div class="drv-override-controls">
-            <button type="button" class="drv-ctrl-btn" onclick="manualStepStop(-1)">◀ Prev Stop</button>
-            <button type="button" class="drv-ctrl-btn primary" onclick="manualMoveAhead()">Move Ahead 🚌</button>
-            <button type="button" class="drv-ctrl-btn" onclick="manualStepStop(1)">Next Stop ▶</button>
+            <button type="button" class="drv-ctrl-btn" onclick="manualStepStop(-1)">â—€ Prev Stop</button>
+            <button type="button" class="drv-ctrl-btn primary" onclick="manualMoveAhead()">Move Ahead ðŸšŒ</button>
+            <button type="button" class="drv-ctrl-btn" onclick="manualStepStop(1)">Next Stop â–¶</button>
           </div>
 
           <div class="tap-stop-hint">
-            <span>📍 Tap any station below to set location instantly (even if Auto-GPS drifts)</span>
+            <span>ðŸ“ Tap any station below to set location instantly (even if Auto-GPS drifts)</span>
             <span id="overrideHoldText" class="mono" style="color:#67e8f9;"></span>
           </div>
           <div id="dashRouteStrip" class="auto-stops-strip" aria-label="Tap any station to set bus location"></div>
 
           <div class="drv-util-row three-col">
-            <button type="button" id="btnStationaryToggle" class="drv-util-btn" onclick="toggleStationaryNow()">⏸ Not Moving</button>
-            <button type="button" class="drv-util-btn" onclick="announceNextStopPA()">🔊 Announce</button>
-            <button type="button" class="drv-util-btn" onclick="reverseDriverTrip()">🔄 Reverse</button>
+            <button type="button" id="btnStationaryToggle" class="drv-util-btn" onclick="toggleStationaryNow()">â¸ Not Moving</button>
+            <button type="button" class="drv-util-btn" onclick="announceNextStopPA()">ðŸ”Š Announce</button>
+            <button type="button" class="drv-util-btn" onclick="reverseDriverTrip()">ðŸ”„ Reverse</button>
           </div>
         </div>
 
         <div class="card drv-ai-card" id="driverAiCard">
           <div class="drv-ai-top">
-            <div class="section-title" style="margin-bottom:0;">🤖 AI Driver Co-Pilot</div>
+            <div class="section-title" style="margin-bottom:0;">ðŸ¤– AI Driver Co-Pilot</div>
             <span id="drvAiRelBadge" class="ai-rel-badge">88% Reliable</span>
           </div>
           <div id="drvAiMsg" class="drv-ai-msg">Analyzing Mangaluru corridor congestion, monsoon risk &amp; live kNN trip history...</div>
@@ -565,15 +565,15 @@
         <details class="card drv-fold-card" id="delayCardSection">
           <summary class="drv-fold-summary">
             <div class="drv-fold-left">
-              <span class="drv-fold-title">🚨 Delay &amp; Bus Crowd</span>
-              <span id="foldDelaySummarySub" class="drv-fold-sub">On Time • Seats Available</span>
+              <span class="drv-fold-title">ðŸš¨ Delay &amp; Bus Crowd</span>
+              <span id="foldDelaySummarySub" class="drv-fold-sub">On Time â€¢ Seats Available</span>
             </div>
-            <span class="drv-fold-chev">▾</span>
+            <span class="drv-fold-chev">â–¾</span>
           </summary>
           <div class="drv-fold-body">
             <div class="section-title" style="margin-top:4px;">Report Delay Reason &amp; Time</div>
             <div class="reason-grid" id="reasonGrid">
-              <button type="button" class="reason-btn ok" data-reason="" onclick="clearTrafficAndBroadcast()">✓ Clear Traffic (On Time)</button>
+              <button type="button" class="reason-btn ok" data-reason="" onclick="clearTrafficAndBroadcast()">âœ“ Clear Traffic (On Time)</button>
               <button type="button" class="reason-btn" data-reason="Bus Breakdown" onclick="pickReason('Bus Breakdown')">Bus Breakdown</button>
               <button type="button" class="reason-btn" data-reason="Traffic Jam" onclick="pickReason('Traffic Jam')">Traffic Jam</button>
               <button type="button" class="reason-btn" data-reason="Roadblock / Rain" onclick="pickReason('Roadblock / Rain')">Roadblock / Rain</button>
@@ -603,18 +603,18 @@
         <details class="card drv-fold-card drv-service-card" id="serviceStatusCard">
           <summary class="drv-fold-summary">
             <div class="drv-fold-left">
-              <span class="drv-fold-title">🚫 Today's Service Status</span>
+              <span class="drv-fold-title">ðŸš« Today's Service Status</span>
               <span id="drvServiceBadge" class="drv-sch-badge live">Scheduled Today</span>
             </div>
-            <span class="drv-fold-chev">▾</span>
+            <span class="drv-fold-chev">â–¾</span>
           </summary>
           <div class="drv-fold-body">
             <div id="drvNotRunningBanner" class="drv-notrun-banner" style="display:none;">
               <div>
-                <strong>🚫 Bus Marked Not Going Today</strong>
+                <strong>ðŸš« Bus Marked Not Going Today</strong>
                 <small id="drvNotRunningDetail">Passengers see "Not Scheduled Today" on their phones.</small>
               </div>
-              <button type="button" class="drv-resume-btn" onclick="resumeTodayService()">✓ Resume Service</button>
+              <button type="button" class="drv-resume-btn" onclick="resumeTodayService()">âœ“ Resume Service</button>
             </div>
             <div id="drvNotRunningControls">
               <p class="sub" style="margin-bottom:10px;">If this bus is cancelled or not scheduled today (holiday, maintenance, strike), pick a reason below so waiting students know immediately.</p>
@@ -627,7 +627,7 @@
               <div class="form-group" style="margin-bottom:10px;">
                 <input id="notRunNoteInput" class="input" type="text" placeholder="Optional note (e.g. Take Route 12A instead)" />
               </div>
-              <button type="button" class="drv-cancel-today-btn" onclick="markNotRunningToday()">🚫 Mark Bus Not Going Today</button>
+              <button type="button" class="drv-cancel-today-btn" onclick="markNotRunningToday()">ðŸš« Mark Bus Not Going Today</button>
             </div>
           </div>
         </details>
@@ -638,15 +638,15 @@
         <div class="card">
           <div class="drv-ai-top">
             <div>
-              <h2 style="margin-bottom:2px;">📅 Route &amp; Shift Schedule</h2>
+              <h2 style="margin-bottom:2px;">ðŸ“… Route &amp; Shift Schedule</h2>
               <p class="sub" id="schedSummarySub" style="margin-bottom:0;">Full corridor timetable with live stop progress</p>
             </div>
-            <button type="button" class="drv-pill-act" onclick="reverseDriverTrip()">🔄 Reverse</button>
+            <button type="button" class="drv-pill-act" onclick="reverseDriverTrip()">ðŸ”„ Reverse</button>
           </div>
           <div class="drv-kpi-grid" style="margin-top:14px;" id="schedKpiGrid">
             <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Total Stops</div><div id="schedTotalStops" class="drv-kpi-val">14</div></div>
             <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Distance</div><div id="schedTotalKm" class="drv-kpi-val">29.8 km</div></div>
-            <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Full Fare</div><div id="schedFullFare" class="drv-kpi-val ok">₹30</div></div>
+            <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Full Fare</div><div id="schedFullFare" class="drv-kpi-val ok">â‚¹30</div></div>
             <div class="drv-kpi-tile"><div class="drv-kpi-lbl">Shift Slot</div><div id="schedShiftVal" class="drv-kpi-val" style="font-size:12px;">Morning</div></div>
           </div>
           <div id="schedServiceAlert" style="display:none;margin-top:12px;"></div>
@@ -657,13 +657,13 @@
       <!-- ==================== SUB-VIEW 3: UPLOAD BUS IMAGE (STRICT JPG/IMAGE ONLY) ==================== -->
       <div id="drvViewBusphoto" class="drv-subview" style="display:none;">
         <div class="card">
-          <h2>🚌 Upload Bus Image</h2>
+          <h2>ðŸšŒ Upload Bus Image</h2>
           <p class="sub">Upload a clear photo of your bus so passengers can identify it easily at rural stops. <strong>Only JPG, JPEG, PNG, or WEBP image files are accepted</strong> (PDF, Word, video, and other files are blocked).</p>
 
           <div id="busPhotoPreviewBox" class="drv-bus-preview-frame">
             <img id="busPhotoPreviewImg" src="" alt="Bus Photo Preview" style="display:none;" />
             <div id="busPhotoEmptyState" class="drv-photo-empty">
-              <div style="font-size:38px;margin-bottom:8px;">🚌📸</div>
+              <div style="font-size:38px;margin-bottom:8px;">ðŸšŒðŸ“¸</div>
               <strong>No bus image uploaded yet</strong>
               <p style="font-size:12px;color:var(--muted);margin-top:4px;">Tap below to choose a JPG / PNG photo from your phone or computer</p>
             </div>
@@ -673,8 +673,8 @@
 
           <input id="busImageFileInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none;" />
           <div class="drv-util-row" style="margin-top:14px;">
-            <button type="button" class="primary-cta" style="padding:13px;" onclick="document.getElementById('busImageFileInput').click()">📷 Choose Bus Image (JPG / PNG)</button>
-            <button type="button" id="removeBusImgBtn" class="drv-util-btn" onclick="removeBusImage()" style="display:none;">🗑️ Remove Bus Image</button>
+            <button type="button" class="primary-cta" style="padding:13px;" onclick="document.getElementById('busImageFileInput').click()">ðŸ“· Choose Bus Image (JPG / PNG)</button>
+            <button type="button" id="removeBusImgBtn" class="drv-util-btn" onclick="removeBusImage()" style="display:none;">ðŸ—‘ï¸ Remove Bus Image</button>
           </div>
           <div id="busPhotoMeta" style="font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center;"></div>
         </div>
@@ -689,10 +689,10 @@
             </div>
             <div style="flex:1;min-width:0;">
               <h2 id="profileDisplayName" style="margin-bottom:2px;">Driver Name</h2>
-              <div id="profileDisplayMeta" style="font-size:12.5px;color:var(--muted);">@username • Verified Crew Account</div>
+              <div id="profileDisplayMeta" style="font-size:12.5px;color:var(--muted);">@username â€¢ Verified Crew Account</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
                 <input id="profilePhotoInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none;" />
-                <button type="button" class="drv-pill-act primary" onclick="document.getElementById('profilePhotoInput').click()">📷 Update Profile Picture</button>
+                <button type="button" class="drv-pill-act primary" onclick="document.getElementById('profilePhotoInput').click()">ðŸ“· Update Profile Picture</button>
                 <button type="button" id="removeProfPhotoBtn" class="drv-pill-act" onclick="removeProfilePhoto()" style="display:none;">Remove</button>
               </div>
             </div>
@@ -731,18 +731,18 @@
             <div class="form-group">
               <label>Duty Shift Timing</label>
               <select id="profShiftSelect" class="input">
-                <option value="Morning (6 AM – 2 PM)">Morning (6 AM – 2 PM)</option>
-                <option value="Afternoon (2 PM – 10 PM)">Afternoon (2 PM – 10 PM)</option>
+                <option value="Morning (6 AM â€“ 2 PM)">Morning (6 AM â€“ 2 PM)</option>
+                <option value="Afternoon (2 PM â€“ 10 PM)">Afternoon (2 PM â€“ 10 PM)</option>
                 <option value="Full Day Shift">Full Day Shift</option>
               </select>
             </div>
           </div>
 
-          <button type="button" class="primary-cta" onclick="saveDriverProfile()">💾 Save Profile Changes</button>
+          <button type="button" class="primary-cta" onclick="saveDriverProfile()">ðŸ’¾ Save Profile Changes</button>
         </div>
 
         <div class="card" id="profPasskeyCard">
-          <div class="section-title">🔐 Security — Change Permanent Passkey</div>
+          <div class="section-title">ðŸ” Security â€” Change Permanent Passkey</div>
           <div class="form-group">
             <label>Current Passkey</label>
             <input id="curPassInput" class="input mono" type="password" placeholder="Enter current passkey" />
@@ -771,48 +771,48 @@
         <img id="drawerAvatarImg" src="" alt="Avatar" class="drv-drawer-avatar" style="display:none;" />
         <div style="min-width:0;">
           <div id="drawerCrewName" class="drv-drawer-name">Driver Account</div>
-          <div id="drawerCrewSub" class="drv-drawer-sub">Route • Bus No</div>
+          <div id="drawerCrewSub" class="drv-drawer-sub">Route â€¢ Bus No</div>
         </div>
       </div>
-      <button type="button" class="chat-close-btn" onclick="toggleDriverDrawer(false)" aria-label="Close Menu">×</button>
+      <button type="button" class="chat-close-btn" onclick="toggleDriverDrawer(false)" aria-label="Close Menu">Ã—</button>
     </div>
 
     <div class="drv-drawer-body">
-      <button type="button" class="drv-nav-item" onclick="navFromDrawer('home')">🏠 Home Dashboard</button>
-      <button type="button" class="drv-nav-item" onclick="navFromDrawer('schedule')">📅 Route &amp; Schedule</button>
+      <button type="button" class="drv-nav-item" onclick="navFromDrawer('home')">ðŸ  Home Dashboard</button>
+      <button type="button" class="drv-nav-item" onclick="navFromDrawer('schedule')">ðŸ“… Route &amp; Schedule</button>
 
       <!-- Nested Sub-Menu 1: Account & Profile -->
       <div class="drv-submenu-group">
         <button type="button" class="drv-nav-item has-sub" onclick="toggleSubmenu('subAccount', this)">
-          <span>👤 Account &amp; Profile</span><span class="drv-caret">▾</span>
+          <span>ðŸ‘¤ Account &amp; Profile</span><span class="drv-caret">â–¾</span>
         </button>
         <div id="subAccount" class="drv-submenu open">
-          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'profNameInput')">✏️ Edit Profile Details</button>
-          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'triggerAvatar')">📷 Update Profile Picture</button>
-          <button type="button" class="drv-sub-item" onclick="navFromDrawer('busphoto')">🚌 Upload Bus Image (JPG)</button>
-          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'profPasskeyCard')">🔐 Change Passkey</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'profNameInput')">âœï¸ Edit Profile Details</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'triggerAvatar')">ðŸ“· Update Profile Picture</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('busphoto')">ðŸšŒ Upload Bus Image (JPG)</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('profile', 'profPasskeyCard')">ðŸ” Change Passkey</button>
         </div>
       </div>
 
       <!-- Nested Sub-Menu 2: Trip & Fleet Tools -->
       <div class="drv-submenu-group">
         <button type="button" class="drv-nav-item has-sub" onclick="toggleSubmenu('subTools', this)">
-          <span>⚙️ Trip &amp; Fleet Tools</span><span class="drv-caret">▾</span>
+          <span>âš™ï¸ Trip &amp; Fleet Tools</span><span class="drv-caret">â–¾</span>
         </button>
         <div id="subTools" class="drv-submenu">
-          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'btnModeAuto')">📡 GPS / Manual Override</button>
-          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'driverAiCard')">🤖 AI Driver Co-Pilot</button>
-          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'serviceStatusCard')">🚫 Bus Not Going Today</button>
-          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'delayCardSection')">🚨 Report Delay &amp; Crowd</button>
-          <button type="button" class="drv-sub-item" onclick="toggleDriverDrawer(false); openServerModal();">🌐 Set Backend Server</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'btnModeAuto')">ðŸ“¡ GPS / Manual Override</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'driverAiCard')">ðŸ¤– AI Driver Co-Pilot</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'serviceStatusCard')">ðŸš« Bus Not Going Today</button>
+          <button type="button" class="drv-sub-item" onclick="navFromDrawer('home', 'delayCardSection')">ðŸš¨ Report Delay &amp; Crowd</button>
+          <button type="button" class="drv-sub-item" onclick="toggleDriverDrawer(false); openServerModal();">ðŸŒ Set Backend Server</button>
         </div>
       </div>
 
-      <a class="drv-nav-item" href="index.html" style="text-decoration:none;">🌐 Back to Home Hub</a>
+      <a class="drv-nav-item" href="index.html" style="text-decoration:none;">ðŸŒ Back to Home Hub</a>
     </div>
 
     <div class="drv-drawer-foot">
-      <button type="button" class="drv-nav-item danger" onclick="toggleDriverDrawer(false); logoutCrew();">🚪 Log Out</button>
+      <button type="button" class="drv-nav-item danger" onclick="toggleDriverDrawer(false); logoutCrew();">ðŸšª Log Out</button>
     </div>
   </nav>
 
@@ -877,7 +877,7 @@
           <div class="chat-status" id="chatSubtitle">Driver &amp; Conductor Guide</div>
         </div>
       </div>
-      <button class="chat-close-btn" onclick="toggleHelpChat()" aria-label="Close">×</button>
+      <button class="chat-close-btn" onclick="toggleHelpChat()" aria-label="Close">Ã—</button>
     </div>
     <div id="chatMessages" class="chat-messages"></div>
     <div id="chatQuickBar" class="chat-quick-bar"></div>
@@ -947,7 +947,7 @@
       crewName: '',
       crewPhone: '',
       licenseNo: '',
-      shiftSlot: 'Morning (6 AM – 2 PM)',
+      shiftSlot: 'Morning (6 AM â€“ 2 PM)',
       profilePhoto: '',
       busImage: ''
     };
@@ -1096,7 +1096,7 @@
         const chk = document.getElementById('crewVerifyCheck');
         if (chk) chk.checked = true;
       }
-      showToast(`Filled ${item.name} • Route ${item.routeNo} (${item.busNumber}) ✓`);
+      showToast(`Filled ${item.name} â€¢ Route ${item.routeNo} (${item.busNumber}) âœ“`);
     }
 
     function renderCrewSuggestBox(mode) {
@@ -1118,9 +1118,9 @@
         return bMatch - aMatch;
       });
 
-      const head = `<div class="suggest-head"><span>${isName ? 'Select Driver / Crew to Auto-Fill' : 'Select Saved Crew Account'} (${hits.length})</span><button type="button" class="suggest-close" onclick="closeCrewSuggestBoxes()">Done ×</button></div>`;
+      const head = `<div class="suggest-head"><span>${isName ? 'Select Driver / Crew to Auto-Fill' : 'Select Saved Crew Account'} (${hits.length})</span><button type="button" class="suggest-close" onclick="closeCrewSuggestBoxes()">Done Ã—</button></div>`;
       if (!hits.length) {
-        box.innerHTML = head + `<div class="suggest-item"><div class="suggest-sub">New crew member "${escHtml(inp.value.trim())}" — fill remaining details below</div></div>`;
+        box.innerHTML = head + `<div class="suggest-item"><div class="suggest-sub">New crew member "${escHtml(inp.value.trim())}" â€” fill remaining details below</div></div>`;
         box.classList.add('open');
         if (fg) fg.classList.add('dd-open');
         return;
@@ -1132,7 +1132,7 @@
           <div class="suggest-item" data-user="${escHtml(it.username)}">
             <div style="min-width:0;">
               <div>${escHtml(it.name)} <span style="font-size:10.5px;color:var(--muted);font-weight:700;">(${escHtml(it.role)})</span></div>
-              <div class="suggest-sub">Route ${escHtml(it.routeNo)} • ${escHtml(it.busNumber)} • ${escHtml(it.from)} → ${escHtml(it.to)}</div>
+              <div class="suggest-sub">Route ${escHtml(it.routeNo)} â€¢ ${escHtml(it.busNumber)} â€¢ ${escHtml(it.from)} â†’ ${escHtml(it.to)}</div>
             </div>
             <span class="suggest-pill ${pillCls}">${escHtml(it.label)}</span>
           </div>`;
@@ -1187,8 +1187,8 @@
       if (nameWrap) nameWrap.style.display = authMode === 'register' ? 'block' : 'none';
       if (wrap) wrap.style.display = authMode === 'register' ? 'block' : 'none';
       if (btn) btn.textContent = authMode === 'register'
-        ? 'Verify, Save Passkey & Open Trip Controls →'
-        : 'Sign In with Permanent Passkey →';
+        ? 'Verify, Save Passkey & Open Trip Controls â†’'
+        : 'Sign In with Permanent Passkey â†’';
     };
 
     function getLocalCrewMap() {
@@ -1228,7 +1228,7 @@
       const show = () => {
         const q = inp.value.trim().toLowerCase();
         const list = STOP_CATALOG.filter((s) => !q || s.name.toLowerCase().includes(q) || (s.aliases || []).some((a) => a.includes(q))).slice(0, 6);
-        box.innerHTML = list.map((s) => `<div class="suggest-item" data-val="${escHtml(s.name)}">${escHtml(s.name)} <span style="color:#8b9bb4;font-size:11px;">• ${escHtml(s.area)}</span></div>`).join('');
+        box.innerHTML = list.map((s) => `<div class="suggest-item" data-val="${escHtml(s.name)}">${escHtml(s.name)} <span style="color:#8b9bb4;font-size:11px;">â€¢ ${escHtml(s.area)}</span></div>`).join('');
         bindTapSafeSelection(box, '.suggest-item', (el) => {
           inp.value = el.getAttribute('data-val');
           box.classList.remove('open');
@@ -1405,7 +1405,7 @@
           const fmt = (m) => new Date(now + m * 60000).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
           activeBus = {
             id: 'bus_' + busNumber.toLowerCase().replace(/[^a-z0-9]/g, '_'),
-            routeNo: routeNo || 'LOCAL', busNumber, name: `${from} – ${to}`, from, to,
+            routeNo: routeNo || 'LOCAL', busNumber, name: `${from} â€“ ${to}`, from, to,
             status: 'scheduled', tripActive: false, stopIndex: 0, segmentProgress: 0,
             delayMins: 0, delayReason: '', delayNote: '', crowd: 'Seats Available',
             crewRole: selectedRole, crewName, crewPhone, source: 'driver_gps', lastUpdated: now,
@@ -1442,7 +1442,7 @@
         savedAt: Date.now()
       }));
       openDashboard();
-      showToast(`Verified & Logged In (@${activeUsername}) — Session Saved ✓`);
+      showToast(`Verified & Logged In (@${activeUsername}) â€” Session Saved âœ“`);
     };
 
     function openDashboard() {
@@ -1475,7 +1475,7 @@
       locationMode = 'auto';
       manualOverrideUntil = 0;
       lastAutoSyncedStop = -1;
-      crewProfile = { username: '', crewRole: 'Driver', crewName: '', crewPhone: '', licenseNo: '', shiftSlot: 'Morning (6 AM – 2 PM)', profilePhoto: '', busImage: '' };
+      crewProfile = { username: '', crewRole: 'Driver', crewName: '', crewPhone: '', licenseNo: '', shiftSlot: 'Morning (6 AM â€“ 2 PM)', profilePhoto: '', busImage: '' };
       safeRemoveStorage(STORAGE_SESSION_KEY);
       const mBtn = document.getElementById('menuToggleBtn');
       if (mBtn) mBtn.style.display = 'none';
@@ -1487,26 +1487,26 @@
 
     function renderDashboard() {
       if (!activeBus || !Array.isArray(activeBus.stops) || !activeBus.stops.length) return;
-      document.getElementById('dashBusTitle').innerHTML = `Route ${escHtml(activeBus.routeNo)} <span class="mono" style="font-size:15px;color:#8b9bb4;">• ${escHtml(activeBus.busNumber)}</span>`;
-      document.getElementById('dashMeta').textContent = `${activeBus.crewRole}: ${activeBus.crewName} • ${activeBus.from} → ${activeBus.to}`;
+      document.getElementById('dashBusTitle').innerHTML = `Route ${escHtml(activeBus.routeNo)} <span class="mono" style="font-size:15px;color:#8b9bb4;">â€¢ ${escHtml(activeBus.busNumber)}</span>`;
+      document.getElementById('dashMeta').textContent = `${activeBus.crewRole}: ${activeBus.crewName} â€¢ ${activeBus.from} â†’ ${activeBus.to}`;
       const vb = document.getElementById('dashVerifiedBadge');
-      if (vb) vb.textContent = activeUsername ? `✓ Verified @${activeUsername} • Persistent Session` : '✓ Verified Crew • Persistent Session';
+      if (vb) vb.textContent = activeUsername ? `âœ“ Verified @${activeUsername} â€¢ Persistent Session` : 'âœ“ Verified Crew â€¢ Persistent Session';
 
       const svcState = getBusServiceInfo(activeBus, Date.now());
       const tripBtn = document.getElementById('tripToggleBtn');
       if (svcState.isOffHours) {
         tripBtn.className = 'big-trip-btn start';
-        tripBtn.textContent = '▶ START SPECIAL / LIVE TRIP NOW';
+        tripBtn.textContent = 'â–¶ START SPECIAL / LIVE TRIP NOW';
       } else if (svcState.isNotRunning) {
         tripBtn.className = 'big-trip-btn start';
-        tripBtn.textContent = '✓ RESUME SERVICE & GO LIVE';
+        tripBtn.textContent = 'âœ“ RESUME SERVICE & GO LIVE';
       } else {
         tripBtn.className = activeBus.tripActive ? 'big-trip-btn stop' : 'big-trip-btn start';
-        tripBtn.textContent = activeBus.tripActive ? '⏹ END TRIP (CURRENTLY LIVE)' : '▶ START TRIP (GO LIVE)';
+        tripBtn.textContent = activeBus.tripActive ? 'â¹ END TRIP (CURRENTLY LIVE)' : 'â–¶ START TRIP (GO LIVE)';
       }
       const statBtn = document.getElementById('btnStationaryToggle');
       if (statBtn) {
-        statBtn.textContent = activeBus.isStationary && activeBus.tripActive ? '▶ Resume Move' : '⏸ Not Moving';
+        statBtn.textContent = activeBus.isStationary && activeBus.tripActive ? 'â–¶ Resume Move' : 'â¸ Not Moving';
       }
       const srvBadge = document.getElementById('drvServiceBadge');
       const nrBanner = document.getElementById('drvNotRunningBanner');
@@ -1519,7 +1519,7 @@
       const isCancelledManually = svcState.isNotRunning && !svcState.isOffHours;
       if (nrBanner) nrBanner.style.display = isCancelledManually ? 'flex' : 'none';
       if (nrControls) nrControls.style.display = isCancelledManually ? 'none' : 'block';
-      if (nrDetail && svcState.isNotRunning) nrDetail.textContent = `${svcState.reason} • ${activeBus.delayNote || 'Passengers see "Not Scheduled Today".'}`;
+      if (nrDetail && svcState.isNotRunning) nrDetail.textContent = `${svcState.reason} â€¢ ${activeBus.delayNote || 'Passengers see "Not Scheduled Today".'}`;
       document.querySelectorAll('#notRunReasonGrid .reason-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-nrr') === draftNotRunReason));
 
       const maxIdx = Math.max(0, (activeBus.stops ? activeBus.stops.length : 1) - 1);
@@ -1535,33 +1535,33 @@
       const nextEtaClock = idx < maxIdx ? formatClockAtDate(getStopClockDate(nowMs, computeStopEtaMs(activeBus, eff, idx + 1))) : '';
 
       if (svcState.isOffHours) {
-        document.getElementById('dashPosLabel').textContent = '🌙 OFF-HOURS (NORMAL SCHEDULE ENDED)';
+        document.getElementById('dashPosLabel').textContent = 'ðŸŒ™ OFF-HOURS (NORMAL SCHEDULE ENDED)';
         document.getElementById('dashStopName').textContent = svcState.labelEn;
         document.getElementById('dashStopNext').textContent = svcState.reason + ' Tap START above if operating a special trip.';
       } else if (svcState.isNotRunning) {
-        document.getElementById('dashPosLabel').textContent = '🚫 BUS NOT GOING TODAY';
+        document.getElementById('dashPosLabel').textContent = 'ðŸš« BUS NOT GOING TODAY';
         document.getElementById('dashStopName').textContent = svcState.reason || 'Not Scheduled Today';
         document.getElementById('dashStopNext').textContent = activeBus.delayNote || 'Tap "Resume Service" to restore this bus for today.';
       } else if (activeBus.tripActive && activeBus.isStationary) {
-        document.getElementById('dashPosLabel').textContent = '⏸ HALTED • NOT MOVING';
+        document.getElementById('dashPosLabel').textContent = 'â¸ HALTED â€¢ NOT MOVING';
         document.getElementById('dashStopName').textContent = cur.name;
-        document.getElementById('dashStopNext').textContent = 'Bus marked stationary — tap "Resume Move" when moving again.';
+        document.getElementById('dashStopNext').textContent = 'Bus marked stationary â€” tap "Resume Move" when moving again.';
       } else if (!activeBus.tripActive) {
         document.getElementById('dashPosLabel').textContent = 'TRIP STANDBY';
         document.getElementById('dashStopName').textContent = cur.name;
-        document.getElementById('dashStopNext').textContent = 'Tap START TRIP — stops update automatically as the bus arrives';
+        document.getElementById('dashStopNext').textContent = 'Tap START TRIP â€” stops update automatically as the bus arrives';
       } else if (idx >= maxIdx) {
         document.getElementById('dashPosLabel').textContent = 'ARRIVED AT DESTINATION';
         document.getElementById('dashStopName').textContent = cur.name;
-        document.getElementById('dashStopNext').textContent = `Destination reached (${activeBus.stops.length} of ${activeBus.stops.length}) • Tap END TRIP when ready`;
+        document.getElementById('dashStopNext').textContent = `Destination reached (${activeBus.stops.length} of ${activeBus.stops.length}) â€¢ Tap END TRIP when ready`;
       } else if (inMove) {
-        document.getElementById('dashPosLabel').textContent = `DEPARTED ${cur.name.toUpperCase()} • ${Math.round(prog * 100)}% TO NEXT STOP`;
-        document.getElementById('dashStopName').textContent = `${cur.name} → ${next.name}`;
-        document.getElementById('dashStopNext').textContent = `Auto-fetching next stop: ${next.name} (~${nextEtaClock}) • Stop ${idx + 2} of ${activeBus.stops.length}`;
+        document.getElementById('dashPosLabel').textContent = `DEPARTED ${cur.name.toUpperCase()} â€¢ ${Math.round(prog * 100)}% TO NEXT STOP`;
+        document.getElementById('dashStopName').textContent = `${cur.name} â†’ ${next.name}`;
+        document.getElementById('dashStopNext').textContent = `Auto-fetching next stop: ${next.name} (~${nextEtaClock}) â€¢ Stop ${idx + 2} of ${activeBus.stops.length}`;
       } else {
         document.getElementById('dashPosLabel').textContent = 'AT STATION (AUTO-DETECTED)';
         document.getElementById('dashStopName').textContent = cur.name;
-        document.getElementById('dashStopNext').textContent = `Next Stop: ${next.name} (~${nextEtaClock}) • Stop ${idx + 1} of ${activeBus.stops.length}`;
+        document.getElementById('dashStopNext').textContent = `Next Stop: ${next.name} (~${nextEtaClock}) â€¢ Stop ${idx + 1} of ${activeBus.stops.length}`;
       }
       document.getElementById('dashProgFill').style.width = `${Math.max(4, Math.min(100, pct))}%`;
 
@@ -1626,7 +1626,7 @@
           tagEl.textContent = 'STANDBY';
         } else if (locationMode === 'manual') {
           barEl.className = 'auto-track-bar';
-          descEl.textContent = 'Manual Override active — tap any stop or Prev/Next to update';
+          descEl.textContent = 'Manual Override active â€” tap any stop or Prev/Next to update';
           tagEl.textContent = 'MANUAL MODE';
         } else if (isOverrideHold) {
           barEl.className = 'auto-track-bar';
@@ -1634,11 +1634,11 @@
           tagEl.textContent = 'GPS OVERRIDE';
         } else if (gpsLockedOnRoute) {
           barEl.className = 'auto-track-bar';
-          descEl.textContent = 'Live GPS Lock active — tap any stop below if GPS drifts';
+          descEl.textContent = 'Live GPS Lock active â€” tap any stop below if GPS drifts';
           tagEl.textContent = 'GPS AUTO-LOCK';
         } else {
           barEl.className = 'auto-track-bar';
-          descEl.textContent = 'Auto-GPS syncing — tap any stop below anytime to override';
+          descEl.textContent = 'Auto-GPS syncing â€” tap any stop below anytime to override';
           tagEl.textContent = 'AUTO LIVE';
         }
       }
@@ -1648,10 +1648,10 @@
         const stripHtml = activeBus.stops.map((st, sIdx) => {
           let cls = 'auto-stop-pill';
           let prefix = '';
-          if (activeBus.tripActive && sIdx === idx && prog <= 0.12) { cls += ' current'; prefix = '● '; }
-          else if (activeBus.tripActive && (sIdx < idx || (sIdx === idx && prog > 0.12))) { cls += ' departed'; prefix = '✓ '; }
-          else if (activeBus.tripActive && sIdx === idx + 1) { cls += ' next'; prefix = '→ '; }
-          else if (sIdx === maxIdx) { cls += ' dest'; prefix = '🏁 '; }
+          if (activeBus.tripActive && sIdx === idx && prog <= 0.12) { cls += ' current'; prefix = 'â— '; }
+          else if (activeBus.tripActive && (sIdx < idx || (sIdx === idx && prog > 0.12))) { cls += ' departed'; prefix = 'âœ“ '; }
+          else if (activeBus.tripActive && sIdx === idx + 1) { cls += ' next'; prefix = 'â†’ '; }
+          else if (sIdx === maxIdx) { cls += ' dest'; prefix = 'ðŸ '; }
           return `<button type="button" class="${cls}" onclick="manualSelectStop(${sIdx})">${prefix}${escHtml(st.name)}</button>`;
         }).join('');
         if (stripEl.dataset.lastHtml !== stripHtml) {
@@ -1671,7 +1671,7 @@
       const foldSum = document.getElementById('foldDelaySummarySub');
       if (foldSum) {
         const dTxt = (activeBus.delayMins || 0) > 0 ? `+${activeBus.delayMins}m ${activeBus.delayReason || 'Delay'}` : 'On Time';
-        foldSum.textContent = `${dTxt} • ${activeBus.crowd || 'Seats Available'}`;
+        foldSum.textContent = `${dTxt} â€¢ ${activeBus.crowd || 'Seats Available'}`;
       }
       const srvFold = document.getElementById('serviceStatusCard');
       if (srvFold && isCancelledManually && !srvFold.open) srvFold.open = true;
@@ -1741,7 +1741,7 @@
         saveQueue();
         pushLocalSync();
         updateDrvSyncPill();
-        showToast('Server unreachable — update queued & retrying...');
+        showToast('Server unreachable â€” update queued & retrying...');
       }
     }
 
@@ -1763,7 +1763,7 @@
         saveQueue();
         pushLocalSync();
         renderDashboard();
-        showToast(`Synced ${cnt} queued update(s) ✓`);
+        showToast(`Synced ${cnt} queued update(s) âœ“`);
       } catch (_) { serverReachable = false; }
     }
 
@@ -1811,7 +1811,7 @@
                   lastGpsSyncAt = nowTs;
                   lastAutoSyncedStop = matched.stopIndex;
                   const toastMsg = stopChanged && matched.atStation
-                    ? `Arrived at ${matched.nearestStopName} (Auto GPS ✓)`
+                    ? `Arrived at ${matched.nearestStopName} (Auto GPS âœ“)`
                     : '';
                   sendBusUpdate({
                     tripActive: true,
@@ -1852,13 +1852,13 @@
           if (eff.stopIndex >= maxIdx) {
             await sendBusUpdate(
               { tripActive: false, stopIndex: maxIdx, segmentProgress: 0 },
-              `Arrived at Destination: ${arrivedName} — Trip Completed ✓`
+              `Arrived at Destination: ${arrivedName} â€” Trip Completed âœ“`
             );
             stopAutoStopTracker();
           } else {
             await sendBusUpdate(
               { tripActive: true, stopIndex: eff.stopIndex, segmentProgress: eff.segmentProgress },
-              `Auto-fetched arrival: ${arrivedName} ✓`
+              `Auto-fetched arrival: ${arrivedName} âœ“`
             );
           }
         } finally {
@@ -1872,9 +1872,9 @@
       locationMode = mode === 'manual' ? 'manual' : 'auto';
       if (locationMode === 'auto') {
         manualOverrideUntil = 0;
-        showToast('📡 Auto GPS Lock resumed ✓');
+        showToast('ðŸ“¡ Auto GPS Lock resumed âœ“');
       } else {
-        showToast('🖐️ Manual Override ON — tap any stop to set location');
+        showToast('ðŸ–ï¸ Manual Override ON â€” tap any stop to set location');
       }
       renderDashboard();
     };
@@ -1888,7 +1888,7 @@
       const stopName = activeBus.stops[targetIdx].name;
       sendBusUpdate(
         { tripActive: true, notRunningToday: false, notRunningReason: '', isStationary: false, stopIndex: targetIdx, segmentProgress: 0 },
-        `Location set to ${stopName} ✓`
+        `Location set to ${stopName} âœ“`
       );
       if (gpsWatchId === null) startAutoStopTracker();
     };
@@ -1911,7 +1911,7 @@
       lastAutoSyncedStop = idx;
       sendBusUpdate(
         { tripActive: true, notRunningToday: false, notRunningReason: '', isStationary: false, stopIndex: idx, segmentProgress: Number(prog.toFixed(2)) },
-        `Moved forward (${activeBus.stops[idx].name}) ✓`
+        `Moved forward (${activeBus.stops[idx].name}) âœ“`
       );
       if (gpsWatchId === null) startAutoStopTracker();
     };
@@ -1926,13 +1926,13 @@
       const cKn = getStopKannadaName(curName);
       const nKn = getStopKannadaName(nxtName);
       const knText = eff.stopIndex >= activeBus.stops.length - 1
-        ? `ಬಸ್ ${rKn} ಅಂತಿಮ ನಿಲ್ದಾಣ ${cKn} ತಲುಪಿದೆ.`
-        : `ಬಸ್ ${rKn} ಈಗ ${cKn} ದಲ್ಲಿದೆ. ಮುಂದಿನ ನಿಲ್ದಾಣ ${nKn}.`;
+        ? `à²¬à²¸à³ ${rKn} à²…à²‚à²¤à²¿à²® à²¨à²¿à²²à³à²¦à²¾à²£ ${cKn} à²¤à²²à³à²ªà²¿à²¦à³†.`
+        : `à²¬à²¸à³ ${rKn} à²ˆà²— ${cKn} à²¦à²²à³à²²à²¿à²¦à³†. à²®à³à²‚à²¦à²¿à²¨ à²¨à²¿à²²à³à²¦à²¾à²£ ${nKn}.`;
       const enText = eff.stopIndex >= activeBus.stops.length - 1
         ? `Bus ${activeBus.routeNo} has arrived at final terminus ${curName}.`
         : `Bus ${activeBus.routeNo} is at ${curName}. Next stop is ${nxtName}.`;
       speakCrewMetro(knText, enText);
-      showToast(`🔊 Announcing: ${curName} → ${nxtName}`);
+      showToast(`ðŸ”Š Announcing: ${curName} â†’ ${nxtName}`);
     };
 
     window.reverseDriverTrip = function() {
@@ -1954,14 +1954,14 @@
       });
       activeBus.from = newFrom;
       activeBus.to = newTo;
-      activeBus.name = `${newFrom} – ${newTo}`;
+      activeBus.name = `${newFrom} â€“ ${newTo}`;
       lastAutoSyncedStop = 0;
       draftReason = '';
       draftDelayMins = 0;
       draftNote = '';
       sendBusUpdate(
         { reverseTrip: true, tripActive: true, stopIndex: 0, segmentProgress: 0, delayMins: 0, delayReason: '', delayNote: '' },
-        `🔄 Reversed Trip: ${newFrom} → ${newTo} (LIVE ✓)`
+        `ðŸ”„ Reversed Trip: ${newFrom} â†’ ${newTo} (LIVE âœ“)`
       );
       startAutoStopTracker();
       fetchDriverAiAdvisory();
@@ -1981,12 +1981,12 @@
       const rel = typeof driverAiData.reliabilityScore === 'number' ? driverAiData.reliabilityScore : 86;
       const trend = driverAiData.trendLabel || 'Steady';
       const adv = driverAiData.driverAdvisory || {};
-      relEl.textContent = `${rel}% Reliable • ${trend}`;
+      relEl.textContent = `${rel}% Reliable â€¢ ${trend}`;
       msgEl.textContent = lang === 'kn' ? (adv.actionKn || adv.actionEn || '') : (adv.actionEn || '');
       const sugMins = Number(adv.suggestedDelayBroadcastMin || 0);
       const bnName = adv.nextBottleneck ? adv.nextBottleneck.name : 'Corridor';
       const btnHtml = sugMins > 0
-        ? `<button type="button" class="drv-ai-act-btn" onclick="applyAiSuggestedDelay(${sugMins}, '${escHtml(bnName)}')">📢 1-Tap Broadcast AI Warning (+${sugMins}m near ${escHtml(bnName)})</button>`
+        ? `<button type="button" class="drv-ai-act-btn" onclick="applyAiSuggestedDelay(${sugMins}, '${escHtml(bnName)}')">ðŸ“¢ 1-Tap Broadcast AI Warning (+${sugMins}m near ${escHtml(bnName)})</button>`
         : '';
       if (actEl.dataset.lastHtml !== btnHtml) {
         actEl.dataset.lastHtml = btnHtml;
@@ -2002,7 +2002,7 @@
       if (nEl) nEl.value = draftNote;
       sendBusUpdate(
         { delayReason: draftReason, delayMins: draftDelayMins, delayNote: draftNote },
-        `Broadcasted AI warning: +${mins}m near ${stopName} ✓`
+        `Broadcasted AI warning: +${mins}m near ${stopName} âœ“`
       );
     };
 
@@ -2059,7 +2059,7 @@
         crewName: (activeBus && activeBus.crewName) || saved.crewName || 'Crew Member',
         crewPhone: (activeBus && activeBus.crewPhone) || saved.crewPhone || '',
         licenseNo: saved.licenseNo || '',
-        shiftSlot: saved.shiftSlot || 'Morning (6 AM – 2 PM)',
+        shiftSlot: saved.shiftSlot || 'Morning (6 AM â€“ 2 PM)',
         profilePhoto: saved.profilePhoto || crewProfile.profilePhoto || '',
         busImage: saved.busImage || (activeBus && activeBus.busImage) || crewProfile.busImage || ''
       };
@@ -2082,7 +2082,7 @@
       const isOpen = el.classList.toggle('open');
       if (btnEl) {
         const c = btnEl.querySelector('.drv-caret');
-        if (c) c.textContent = isOpen ? '▾' : '▸';
+        if (c) c.textContent = isOpen ? 'â–¾' : 'â–¸';
       }
     };
 
@@ -2145,20 +2145,20 @@
       const dName = document.getElementById('drawerCrewName');
       const dSub = document.getElementById('drawerCrewSub');
       if (dName) dName.textContent = crewProfile.crewName || 'Crew Member';
-      if (dSub && activeBus) dSub.textContent = `Route ${activeBus.routeNo} • ${activeBus.busNumber}`;
+      if (dSub && activeBus) dSub.textContent = `Route ${activeBus.routeNo} â€¢ ${activeBus.busNumber}`;
 
       const pName = document.getElementById('profileDisplayName');
       const pMeta = document.getElementById('profileDisplayMeta');
       if (pName) pName.textContent = crewProfile.crewName || 'Crew Member';
-      if (pMeta) pMeta.textContent = `@${crewProfile.username || 'crew'} • ${crewProfile.crewRole || 'Driver'} • Verified`;
+      if (pMeta) pMeta.textContent = `@${crewProfile.username || 'crew'} â€¢ ${crewProfile.crewRole || 'Driver'} â€¢ Verified`;
 
       const setVal = (id, v) => { const e = document.getElementById(id); if (e && document.activeElement !== e) e.value = v || ''; };
       setVal('profNameInput', crewProfile.crewName);
       setVal('profPhoneInput', crewProfile.crewPhone);
       setVal('profRoleSelect', crewProfile.crewRole || 'Driver');
       setVal('profLicenseInput', crewProfile.licenseNo || '');
-      setVal('profShiftSelect', crewProfile.shiftSlot || 'Morning (6 AM – 2 PM)');
-      if (activeBus) setVal('profBusReadonly', `Route ${activeBus.routeNo} • ${activeBus.busNumber} (${activeBus.from} → ${activeBus.to})`);
+      setVal('profShiftSelect', crewProfile.shiftSlot || 'Morning (6 AM â€“ 2 PM)');
+      if (activeBus) setVal('profBusReadonly', `Route ${activeBus.routeNo} â€¢ ${activeBus.busNumber} (${activeBus.from} â†’ ${activeBus.to})`);
 
       const rmProf = document.getElementById('removeProfPhotoBtn');
       if (rmProf) rmProf.style.display = crewProfile.profilePhoto ? 'inline-flex' : 'none';
@@ -2184,14 +2184,14 @@
       const totalKm = Number((stops[maxIdx] && stops[maxIdx].km) || 0);
 
       const subEl = document.getElementById('schedSummarySub');
-      if (subEl) subEl.textContent = `Route ${activeBus.routeNo} (${activeBus.busNumber}) • ${activeBus.from} → ${activeBus.to}`;
+      if (subEl) subEl.textContent = `Route ${activeBus.routeNo} (${activeBus.busNumber}) â€¢ ${activeBus.from} â†’ ${activeBus.to}`;
       const stCount = document.getElementById('schedTotalStops');
       const stKm = document.getElementById('schedTotalKm');
       const stFare = document.getElementById('schedFullFare');
       const stShift = document.getElementById('schedShiftVal');
       if (stCount) stCount.textContent = String(stops.length);
       if (stKm) stKm.textContent = `${totalKm.toFixed(1)} km`;
-      if (stFare) stFare.textContent = `₹${estimateFareRs(totalKm)}`;
+      if (stFare) stFare.textContent = `â‚¹${estimateFareRs(totalKm)}`;
       if (stShift) stShift.textContent = (crewProfile.shiftSlot || 'Morning').split(' ')[0];
 
       const svcAlertEl = document.getElementById('schedServiceAlert');
@@ -2199,10 +2199,10 @@
         const sInf = getBusServiceInfo(activeBus, nowMs);
         if (sInf.isNotRunning) {
           svcAlertEl.style.display = 'block';
-          svcAlertEl.innerHTML = `<div class="drv-notrun-banner"><div><strong>🚫 Bus Not Going Today (${escHtml(sInf.reason)})</strong><small>${escHtml(activeBus.delayNote || 'Service suspended for today.')}</small></div><button type="button" class="drv-resume-btn" onclick="resumeTodayService()">Resume</button></div>`;
+          svcAlertEl.innerHTML = `<div class="drv-notrun-banner"><div><strong>ðŸš« Bus Not Going Today (${escHtml(sInf.reason)})</strong><small>${escHtml(activeBus.delayNote || 'Service suspended for today.')}</small></div><button type="button" class="drv-resume-btn" onclick="resumeTodayService()">Resume</button></div>`;
         } else if (sInf.isNotMoving) {
           svcAlertEl.style.display = 'block';
-          svcAlertEl.innerHTML = `<div class="alert-strip amber" style="margin:0;"><strong>⏸ ${escHtml(sInf.labelEn)}:</strong> ${escHtml(sInf.reason)}</div>`;
+          svcAlertEl.innerHTML = `<div class="alert-strip amber" style="margin:0;"><strong>â¸ ${escHtml(sInf.labelEn)}:</strong> ${escHtml(sInf.reason)}</div>`;
         } else {
           svcAlertEl.style.display = 'none';
           svcAlertEl.innerHTML = '';
@@ -2224,7 +2224,7 @@
             <div class="drv-sch-num mono">${i + 1}</div>
             <div style="flex:1;min-width:0;">
               <div class="drv-sch-name">${escHtml(st.name)} <span style="font-size:11px;color:var(--muted);">(${escHtml(getStopKannadaName(st.name))})</span></div>
-              <div class="drv-sch-meta mono">${Number(st.km || 0).toFixed(1)} km • Sch ${escHtml(st.schedTime || liveClock)} • Live ${escHtml(liveClock)}</div>
+              <div class="drv-sch-meta mono">${Number(st.km || 0).toFixed(1)} km â€¢ Sch ${escHtml(st.schedTime || liveClock)} â€¢ Live ${escHtml(liveClock)}</div>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
               ${badge}
@@ -2249,7 +2249,7 @@
       const mime = String(file.type || '').toLowerCase();
       const name = String(file.name || '');
       if (!ALLOWED_IMAGE_MIME.has(mime) || !ALLOWED_IMAGE_EXT.test(name)) {
-        const msg = `Invalid file "${name}". Only JPG, JPEG, PNG, or WEBP image files are accepted — nothing else!`;
+        const msg = `Invalid file "${name}". Only JPG, JPEG, PNG, or WEBP image files are accepted â€” nothing else!`;
         if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
         showToast('Only JPG / PNG image files are allowed!');
         return;
@@ -2346,7 +2346,7 @@
       const phone = String(document.getElementById('profPhoneInput').value || '').replace(/\D/g, '');
       const role = document.getElementById('profRoleSelect').value === 'Conductor' ? 'Conductor' : 'Driver';
       const lic = String(document.getElementById('profLicenseInput').value || '').trim();
-      const shift = String(document.getElementById('profShiftSelect').value || 'Morning (6 AM – 2 PM)');
+      const shift = String(document.getElementById('profShiftSelect').value || 'Morning (6 AM â€“ 2 PM)');
       if (!name || phone.length < 10) {
         return showToast('Enter a valid Name and 10-digit Phone Number.');
       }
@@ -2355,7 +2355,7 @@
       crewProfile.crewRole = role;
       crewProfile.licenseNo = lic;
       crewProfile.shiftSlot = shift;
-      await syncProfileToBackend(null, 'Driver Profile Saved ✓');
+      await syncProfileToBackend(null, 'Driver Profile Saved âœ“');
     };
 
     window.removeProfilePhoto = async function() {
@@ -2403,7 +2403,7 @@
       document.getElementById('curPassInput').value = '';
       document.getElementById('newPassInput').value = '';
       document.getElementById('confNewPassInput').value = '';
-      showToast('Permanent Passkey updated ✓');
+      showToast('Permanent Passkey updated âœ“');
     };
 
     // Bind strict JPG/Image-only file inputs
@@ -2414,7 +2414,7 @@
         e.target.value = '';
         processStrictImageUpload(file, 420, 'profilePhotoErr', async (dataUrl) => {
           crewProfile.profilePhoto = dataUrl;
-          await syncProfileToBackend({ profilePhoto: dataUrl }, 'Profile Picture Updated ✓');
+          await syncProfileToBackend({ profilePhoto: dataUrl }, 'Profile Picture Updated âœ“');
         });
       });
     }
@@ -2425,7 +2425,7 @@
         e.target.value = '';
         processStrictImageUpload(file, 960, 'busPhotoErr', async (dataUrl) => {
           crewProfile.busImage = dataUrl;
-          await syncProfileToBackend({ busImage: dataUrl }, 'Bus Image Uploaded & Saved ✓');
+          await syncProfileToBackend({ busImage: dataUrl }, 'Bus Image Uploaded & Saved âœ“');
         });
       });
     }
@@ -2455,10 +2455,10 @@
           delayReason: 'Not Running Today',
           delayNote: finalNote
         },
-        `Marked Not Going Today (${draftNotRunReason}) ✓`
+        `Marked Not Going Today (${draftNotRunReason}) âœ“`
       );
       speakCrewMetro(
-        `ಬಸ್ ${formatRouteNoForKannada(activeBus.routeNo)} ಇಂದು ಸಂಚರಿಸುವುದಿಲ್ಲ ಎಂದು ನವೀಕರಿಸಲಾಗಿದೆ.`,
+        `à²¬à²¸à³ ${formatRouteNoForKannada(activeBus.routeNo)} à²‡à²‚à²¦à³ à²¸à²‚à²šà²°à²¿à²¸à³à²µà³à²¦à²¿à²²à³à²² à²Žà²‚à²¦à³ à²¨à²µà³€à²•à²°à²¿à²¸à²²à²¾à²—à²¿à²¦à³†.`,
         `Bus ${activeBus.routeNo} is marked not running today.`
       );
     };
@@ -2481,7 +2481,7 @@
           delayMins: 0,
           delayNote: ''
         },
-        'Service restored for today — tap START TRIP when departing ✓'
+        'Service restored for today â€” tap START TRIP when departing âœ“'
       );
     };
 
@@ -2491,12 +2491,12 @@
         return showToast('Resume today\'s service first.');
       }
       if (!activeBus.tripActive) {
-        return showToast('Tap START TRIP first — scheduled bus is already waiting / not moving.');
+        return showToast('Tap START TRIP first â€” scheduled bus is already waiting / not moving.');
       }
       const nextStat = !activeBus.isStationary;
       sendBusUpdate(
         { isStationary: nextStat },
-        nextStat ? '⏸ Marked Halted / Not Moving' : '▶ Resumed Live Movement ✓'
+        nextStat ? 'â¸ Marked Halted / Not Moving' : 'â–¶ Resumed Live Movement âœ“'
       );
     };
 
@@ -2524,7 +2524,7 @@
         stopAutoStopTracker();
       }
 
-      sendBusUpdate(patch, nxt ? 'Trip LIVE — Stops will fetch automatically ✓' : 'Trip ended');
+      sendBusUpdate(patch, nxt ? 'Trip LIVE â€” Stops will fetch automatically âœ“' : 'Trip ended');
       if (nxt) startAutoStopTracker();
     };
     window.pickReason = (r) => {
@@ -2556,7 +2556,7 @@
       renderDashboard();
     };
     window.clearTrafficAndBroadcast = () => {
-      if (activeBus && activeBus.notRunningToday) return showToast('Bus is marked Not Going Today — tap "Resume Service" first.');
+      if (activeBus && activeBus.notRunningToday) return showToast('Bus is marked Not Going Today â€” tap "Resume Service" first.');
       draftDirty = false;
       draftReason = '';
       draftDelayMins = 0;
@@ -2564,15 +2564,15 @@
       const nEl = document.getElementById('delayNoteInput');
       if (nEl) nEl.value = '';
       renderDashboard();
-      sendBusUpdate({ delayReason: '', delayMins: 0, delayNote: '' }, 'Traffic & delay cleared — Bus is On Time ✓');
+      sendBusUpdate({ delayReason: '', delayMins: 0, delayNote: '' }, 'Traffic & delay cleared â€” Bus is On Time âœ“');
     };
     window.broadcastDelay = () => {
-      if (activeBus && activeBus.notRunningToday) return showToast('Bus is marked Not Going Today — tap "Resume Service" first.');
+      if (activeBus && activeBus.notRunningToday) return showToast('Bus is marked Not Going Today â€” tap "Resume Service" first.');
       draftDirty = false;
       const note = document.getElementById('delayNoteInput').value.trim();
       draftNote = note;
       if (draftDelayMins === 0) draftReason = '';
-      sendBusUpdate({ delayReason: draftReason, delayMins: draftDelayMins, delayNote: note }, draftDelayMins > 0 ? `Delay broadcasted (+${draftDelayMins}m)` : 'Marked On Time ✓');
+      sendBusUpdate({ delayReason: draftReason, delayMins: draftDelayMins, delayNote: note }, draftDelayMins > 0 ? `Delay broadcasted (+${draftDelayMins}m)` : 'Marked On Time âœ“');
     };
 
     const DRV_TEXT_LABELS = ['A-', 'A', 'A+', 'A++', 'A+++'];
@@ -2589,14 +2589,14 @@
       document.body.classList.toggle('large-text', lvl >= 2);
       const sBtn = document.getElementById('sunlightBtn');
       const lBtn = document.getElementById('largeTextBtn');
-      if (sBtn) sBtn.textContent = sun ? '🌙' : '☀️';
+      if (sBtn) sBtn.textContent = sun ? 'ðŸŒ™' : 'â˜€ï¸';
       if (lBtn) lBtn.textContent = DRV_TEXT_LABELS[lvl];
     }
     window.toggleSunlightMode = () => {
       const nxt = safeGetStorage('wimb_sunlight_mode_v1', '0') !== '1';
       safeSetStorage('wimb_sunlight_mode_v1', nxt ? '1' : '0');
       applyDriverA11y();
-      showToast(nxt ? 'Sunlight Mode ON ☀️' : 'Dark Mode ON 🌙');
+      showToast(nxt ? 'Sunlight Mode ON â˜€ï¸' : 'Dark Mode ON ðŸŒ™');
     };
     window.toggleLargeText = () => {
       const nxt = (getDrvTextLevel() + 1) % DRV_TEXT_LABELS.length;
@@ -2610,20 +2610,20 @@
     window.toggleLang = () => {
       lang = lang === 'en' ? 'kn' : 'en';
       safeSetStorage('wimb_lang_v1', lang);
-      document.getElementById('langBtn').textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
-      document.getElementById('appTitle').textContent = lang === 'en' ? 'Namma Bus Crew' : 'ನಮ್ಮ ಬಸ್ ಸಿಬ್ಬಂದಿ';
-      document.getElementById('appSub').textContent = lang === 'en' ? 'Driver & Conductor Control' : 'ಲೈವ್ ಬಸ್ ನಿಯಂತ್ರಣ';
-      document.getElementById('loginHeading').textContent = lang === 'en' ? 'Crew Sign In' : 'ಸಿಬ್ಬಂದಿ ಲಾಗಿನ್';
-      document.getElementById('lblName').textContent = lang === 'en' ? 'Full Name' : 'ಪೂರ್ಣ ಹೆಸರು';
-      document.getElementById('lblPhone').textContent = lang === 'en' ? 'Phone Number (10 digits)' : 'ಫೋನ್ ಸಂಖ್ಯೆ';
-      document.getElementById('lblBusNo').textContent = lang === 'en' ? 'Bus Number' : 'ಬಸ್ ಸಂಖ್ಯೆ';
-      document.getElementById('lblStart').textContent = lang === 'en' ? 'Route Start Point' : 'ಆರಂಭಿಕ ನಿಲ್ದಾಣ';
-      document.getElementById('lblEnd').textContent = lang === 'en' ? 'Route End Point' : 'ಅಂತಿಮ ನಿಲ್ದಾಣ';
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'à²•à²¨à³à²¨à²¡' : 'English';
+      document.getElementById('appTitle').textContent = lang === 'en' ? 'Namma Bus Crew' : 'à²¨à²®à³à²® à²¬à²¸à³ à²¸à²¿à²¬à³à²¬à²‚à²¦à²¿';
+      document.getElementById('appSub').textContent = lang === 'en' ? 'Driver & Conductor Control' : 'à²²à³ˆà²µà³ à²¬à²¸à³ à²¨à²¿à²¯à²‚à²¤à³à²°à²£';
+      document.getElementById('loginHeading').textContent = lang === 'en' ? 'Crew Sign In' : 'à²¸à²¿à²¬à³à²¬à²‚à²¦à²¿ à²²à²¾à²—à²¿à²¨à³';
+      document.getElementById('lblName').textContent = lang === 'en' ? 'Full Name' : 'à²ªà³‚à²°à³à²£ à²¹à³†à²¸à²°à³';
+      document.getElementById('lblPhone').textContent = lang === 'en' ? 'Phone Number (10 digits)' : 'à²«à³‹à²¨à³ à²¸à²‚à²–à³à²¯à³†';
+      document.getElementById('lblBusNo').textContent = lang === 'en' ? 'Bus Number' : 'à²¬à²¸à³ à²¸à²‚à²–à³à²¯à³†';
+      document.getElementById('lblStart').textContent = lang === 'en' ? 'Route Start Point' : 'à²†à²°à²‚à²­à²¿à²• à²¨à²¿à²²à³à²¦à²¾à²£';
+      document.getElementById('lblEnd').textContent = lang === 'en' ? 'Route End Point' : 'à²…à²‚à²¤à²¿à²® à²¨à²¿à²²à³à²¦à²¾à²£';
       refreshChatChrome();
     };
     window.openServerModal = () => { document.getElementById('serverUrlInput').value = serverBase; document.getElementById('serverModal').classList.add('open'); };
     window.closeServerModal = () => document.getElementById('serverModal').classList.remove('open');
-    window.saveServerUrl = () => { serverBase = document.getElementById('serverUrlInput').value.trim(); safeSetStorage(STORAGE_SERVER_KEY, serverBase); closeServerModal(); fetchFleet().then(flushOfflineQueue); showToast('Backend URL saved ✓'); };
+    window.saveServerUrl = () => { serverBase = document.getElementById('serverUrlInput').value.trim(); safeSetStorage(STORAGE_SERVER_KEY, serverBase); closeServerModal(); fetchFleet().then(flushOfflineQueue); showToast('Backend URL saved âœ“'); };
 
     // --- CREW HELP CHATBOT ---
     let chatOpen = false, chatInit = false;
@@ -2635,9 +2635,9 @@
         { label: 'Report Delay', q: 'How do I report breakdown or delay?' }
       ],
       kn: [
-        { label: 'ಟ್ರಿಪ್ ಆರಂಭಿಸಿ', q: 'ಟ್ರಿಪ್ ಆರಂಭಿಸಿ' },
-        { label: 'ಮ್ಯಾನ್ಯುವಲ್ ಮೋಡ್', q: 'ಮ್ಯಾನ್ಯುವಲ್ ಮೋಡ್ ಆನ್ ಮಾಡಿ' },
-        { label: 'ವಿಳಂಬ ವರದಿ', q: 'ವಿಳಂಬ ವರದಿ ಹೇಗೆ?' }
+        { label: 'à²Ÿà³à²°à²¿à²ªà³ à²†à²°à²‚à²­à²¿à²¸à²¿', q: 'à²Ÿà³à²°à²¿à²ªà³ à²†à²°à²‚à²­à²¿à²¸à²¿' },
+        { label: 'à²®à³à²¯à²¾à²¨à³à²¯à³à²µà²²à³ à²®à³‹à²¡à³', q: 'à²®à³à²¯à²¾à²¨à³à²¯à³à²µà²²à³ à²®à³‹à²¡à³ à²†à²¨à³ à²®à²¾à²¡à²¿' },
+        { label: 'à²µà²¿à²³à²‚à²¬ à²µà²°à²¦à²¿', q: 'à²µà²¿à²³à²‚à²¬ à²µà²°à²¦à²¿ à²¹à³‡à²—à³†?' }
       ]
     };
     function appendChat(role, html) {
@@ -2650,35 +2650,35 @@
     }
     function refreshChatChrome() {
       const kn = lang === 'kn';
-      document.getElementById('chatFabLabel').textContent = kn ? 'ಸಿಬ್ಬಂದಿ ಸಹಾಯ' : 'Crew Guide';
-      document.getElementById('chatTitle').textContent = kn ? 'ಸಿಬ್ಬಂದಿ ಸಹಾಯಕ' : 'Crew Assistant';
+      document.getElementById('chatFabLabel').textContent = kn ? 'à²¸à²¿à²¬à³à²¬à²‚à²¦à²¿ à²¸à²¹à²¾à²¯' : 'Crew Guide';
+      document.getElementById('chatTitle').textContent = kn ? 'à²¸à²¿à²¬à³à²¬à²‚à²¦à²¿ à²¸à²¹à²¾à²¯à²•' : 'Crew Assistant';
       const bar = document.getElementById('chatQuickBar');
       bar.innerHTML = (CHAT_CHIPS[lang] || CHAT_CHIPS.en).map((c) => `<button type="button" class="chat-chip" data-q="${escHtml(c.q)}">${escHtml(c.label)}</button>`).join('');
       bar.querySelectorAll('.chat-chip').forEach((b) => b.addEventListener('click', () => askBot(b.getAttribute('data-q'))));
     }
     function getBotReplyPair(text) {
       const q = String(text || '').toLowerCase();
-      if (/(conductor|login|preset|pre-fill|ನಿರ್ವಾಹಕ|ಲಾಗಿನ್)/.test(q)) {
+      if (/(conductor|login|preset|pre-fill|à²¨à²¿à²°à³à²µà²¾à²¹à²•|à²²à²¾à²—à²¿à²¨à³)/.test(q)) {
         return {
-          kn: 'ಮೇಲೆ ಇರುವ <strong>5 Demo Scenarios</strong> ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಶಾಶ್ವತ <strong>Username &amp; Passkey</strong> ರಚಿಸಿ ಲಾಗಿನ್ ಆಗಿ.',
-          en: 'Tap the <strong>Full Name</strong> or <strong>Username</strong> box to pick from preloaded crew suggestions, or create your permanent <strong>Username &amp; Passkey</strong> once—your session stays logged in until you tap <strong>Log Out</strong>.'
+          kn: 'à²®à³‡à²²à³† à²‡à²°à³à²µ <strong>5 Demo Scenarios</strong> à²†à²¯à³à²•à³†à²®à²¾à²¡à²¿ à²…à²¥à²µà²¾ à²¨à²¿à²®à³à²® à²¶à²¾à²¶à³à²µà²¤ <strong>Username &amp; Passkey</strong> à²°à²šà²¿à²¸à²¿ à²²à²¾à²—à²¿à²¨à³ à²†à²—à²¿.',
+          en: 'Tap the <strong>Full Name</strong> or <strong>Username</strong> box to pick from preloaded crew suggestions, or create your permanent <strong>Username &amp; Passkey</strong> onceâ€”your session stays logged in until you tap <strong>Log Out</strong>.'
         };
       }
-      if (/(breakdown|delay|traffic|ವಿಳಂಬ|ಬ್ರೇಕ್)/.test(q)) {
+      if (/(breakdown|delay|traffic|à²µà²¿à²³à²‚à²¬|à²¬à³à²°à³‡à²•à³)/.test(q)) {
         return {
-          kn: 'ವಿಳಂಬದ ಕಾರಣ ಮತ್ತು ಸಮಯ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ <strong>Broadcast Delay Update</strong> ಒತ್ತಿ.',
+          kn: 'à²µà²¿à²³à²‚à²¬à²¦ à²•à²¾à²°à²£ à²®à²¤à³à²¤à³ à²¸à²®à²¯ à²†à²¯à³à²•à³†à²®à²¾à²¡à²¿, à²¨à²‚à²¤à²° <strong>Broadcast Delay Update</strong> à²’à²¤à³à²¤à²¿.',
           en: 'Pick a delay reason and duration, then tap <strong>Broadcast Delay Update to Students</strong>.'
         };
       }
-      if (/(backend|server|offline|dead|queue|signal|ಆಫ್)/.test(q)) {
+      if (/(backend|server|offline|dead|queue|signal|à²†à²«à³)/.test(q)) {
         return {
-          kn: 'ಮೇಲ್ಭಾಗದ <strong>Set Backend</strong> ಒತ್ತಿ ಸರ್ವರ್ ವಿಳಾಸ ನಮೂದಿಸಿ. ನೆಟ್‌ವರ್ಕ್ ಇಲ್ಲದಿದ್ದಾಗ ಅಪ್‌ಡೇಟ್‌ಗಳು ತಾನಾಗಿಯೇ ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್‌ನಲ್ಲಿ ಸಿಂಕ್ ಆಗುತ್ತವೆ.',
+          kn: 'à²®à³‡à²²à³à²­à²¾à²—à²¦ <strong>Set Backend</strong> à²’à²¤à³à²¤à²¿ à²¸à²°à³à²µà²°à³ à²µà²¿à²³à²¾à²¸ à²¨à²®à³‚à²¦à²¿à²¸à²¿. à²¨à³†à²Ÿà³â€Œà²µà²°à³à²•à³ à²‡à²²à³à²²à²¦à²¿à²¦à³à²¦à²¾à²— à²…à²ªà³â€Œà²¡à³‡à²Ÿà³â€Œà²—à²³à³ à²¤à²¾à²¨à²¾à²—à²¿à²¯à³‡ à²¬à³à²¯à²¾à²•à³â€Œà²—à³à²°à³Œà²‚à²¡à³â€Œà²¨à²²à³à²²à²¿ à²¸à²¿à²‚à²•à³ à²†à²—à³à²¤à³à²¤à²µà³†.',
           en: 'Tap <strong>Set Backend</strong> in the top-right bar to enter your server URL. Updates automatically sync in the background if signal drops.'
         };
       }
       return {
-        kn: 'ನೀವು ಕೇವಲ <strong>START TRIP</strong> ಒತ್ತಿದರೆ ಸಾಕು — ಬಸ್ ಪ್ರತಿ ನಿಲ್ದಾಣ ತಲುಪಿದಾಗ ತಾನಾಗಿಯೇ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ. ಟ್ರಿಪ್ ಮುಗಿದಾಗ <strong>END TRIP</strong> ಒತ್ತಿ.',
-        en: 'You only need to tap <strong>START TRIP (GO LIVE)</strong> — stations are automatically fetched via live GPS & route sync as the bus arrives. Tap <strong>END TRIP</strong> when finished.'
+        kn: 'à²¨à³€à²µà³ à²•à³‡à²µà²² <strong>START TRIP</strong> à²’à²¤à³à²¤à²¿à²¦à²°à³† à²¸à²¾à²•à³ â€” à²¬à²¸à³ à²ªà³à²°à²¤à²¿ à²¨à²¿à²²à³à²¦à²¾à²£ à²¤à²²à³à²ªà²¿à²¦à²¾à²— à²¤à²¾à²¨à²¾à²—à²¿à²¯à³‡ à²…à²ªà³â€Œà²¡à³‡à²Ÿà³ à²†à²—à³à²¤à³à²¤à²¦à³†. à²Ÿà³à²°à²¿à²ªà³ à²®à³à²—à²¿à²¦à²¾à²— <strong>END TRIP</strong> à²’à²¤à³à²¤à²¿.',
+        en: 'You only need to tap <strong>START TRIP (GO LIVE)</strong> â€” stations are automatically fetched via live GPS & route sync as the bus arrives. Tap <strong>END TRIP</strong> when finished.'
       };
     }
     const crewMetroVoice = createMetroVoiceController();
@@ -2733,7 +2733,7 @@
     window.runCrewShortcut = function(action) {
       if (chatOpen) toggleHelpChat();
       if (action === 'demo_login') {
-        if (activeBus) { showToast('Already logged in ✓'); return; }
+        if (activeBus) { showToast('Already logged in âœ“'); return; }
         applyDemoProfile(0);
         const btn = document.getElementById('authSubmitBtn');
         if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2753,10 +2753,10 @@
 
     function buildCrewShortcutsHtml(isKn) {
       return `<div class="chat-shortcut-row">
-        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('demo_login')">🚀 ${isKn ? 'ತ್ವರಿತ ಡೆಮೋ ಲಾಗಿನ್' : 'Quick Demo Login'}</button>
-        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('create_passkey')">🔐 ${isKn ? 'ಪಾಸ್‌ಕೀ ರಚಿಸಿ' : 'Create Passkey'}</button>
-        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('toggle_gps_mode')">📡 ${isKn ? 'GPS / ಮ್ಯಾನ್ಯುವಲ್ ಬದಲಿಸಿ' : 'Switch GPS / Manual'}</button>
-        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('delay_panel')">🚨 ${isKn ? 'ವಿಳಂಬ ವರದಿ' : 'Report Delay'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('demo_login')">ðŸš€ ${isKn ? 'à²¤à³à²µà²°à²¿à²¤ à²¡à³†à²®à³‹ à²²à²¾à²—à²¿à²¨à³' : 'Quick Demo Login'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('create_passkey')">ðŸ” ${isKn ? 'à²ªà²¾à²¸à³â€Œà²•à³€ à²°à²šà²¿à²¸à²¿' : 'Create Passkey'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('toggle_gps_mode')">ðŸ“¡ ${isKn ? 'GPS / à²®à³à²¯à²¾à²¨à³à²¯à³à²µà²²à³ à²¬à²¦à²²à²¿à²¸à²¿' : 'Switch GPS / Manual'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runCrewShortcut('delay_panel')">ðŸš¨ ${isKn ? 'à²µà²¿à²³à²‚à²¬ à²µà²°à²¦à²¿' : 'Report Delay'}</button>
       </div>`;
     }
 
@@ -2780,7 +2780,7 @@
       if (chatOpen) {
         refreshChatChrome();
         const isKn = lang === 'kn';
-        const greetKn = 'ನಮಸ್ಕಾರ! ನಮ್ಮ ಬಸ್ ಸಿಬ್ಬಂದಿ ಸಹಾಯಕಕ್ಕೆ ಸ್ವಾಗತ. ಕೆಳಗಿನ ತ್ವರಿತ ಶಾರ್ಟ್‌ಕಟ್ ಬಳಸಿ ಅಥವಾ ಪ್ರಶ್ನೆ ಕೇಳಿ.';
+        const greetKn = 'à²¨à²®à²¸à³à²•à²¾à²°! à²¨à²®à³à²® à²¬à²¸à³ à²¸à²¿à²¬à³à²¬à²‚à²¦à²¿ à²¸à²¹à²¾à²¯à²•à²•à³à²•à³† à²¸à³à²µà²¾à²—à²¤. à²•à³†à²³à²—à²¿à²¨ à²¤à³à²µà²°à²¿à²¤ à²¶à²¾à²°à³à²Ÿà³â€Œà²•à²Ÿà³ à²¬à²³à²¸à²¿ à²…à²¥à²µà²¾ à²ªà³à²°à²¶à³à²¨à³† à²•à³‡à²³à²¿.';
         const greetEn = 'Hello! Welcome to Namma Bus Crew Guide. Tap a quick shortcut below or ask how to login, track, or report delays.';
         if (!chatInit) { chatInit = true; appendChat('bot', (isKn ? greetKn : greetEn) + buildCrewShortcutsHtml(isKn)); }
         speakCrewGuideOnly(isKn ? 'kn' : 'en', isKn ? greetKn : greetEn);
@@ -2815,13 +2815,13 @@
     (function initCrewMetroWelcomeVoice() {
       if (!crewMetroVoice.supported || !crewMetroVoice.isEnabled()) return;
       crewMetroVoice.autoPlayOnStart(
-        'ನಮ್ಮ ಬಸ್ ಸಿಬ್ಬಂದಿ ಪೋರ್ಟಲ್‌ಗೆ ಸುಸ್ವಾಗತ.',
+        'à²¨à²®à³à²® à²¬à²¸à³ à²¸à²¿à²¬à³à²¬à²‚à²¦à²¿ à²ªà³‹à²°à³à²Ÿà²²à³â€Œà²—à³† à²¸à³à²¸à³à²µà²¾à²—à²¤.',
         'Welcome to Namma Bus Crew Portal.',
         { ignoreSelector: '#chatFab' }
       );
     })();
 
-    document.getElementById('langBtn').textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
+    document.getElementById('langBtn').textContent = lang === 'en' ? 'à²•à²¨à³à²¨à²¡' : 'English';
 
     // --- SMART PWA INSTALL / LAN SHORTCUT HELPER ---
     let deferredInstallPrompt = null;
@@ -2836,7 +2836,7 @@
       if (!btn) return;
       if (isStandalonePwa()) { btn.style.display = 'none'; return; }
       btn.style.display = 'inline-flex';
-      btn.textContent = isLanHttpContext() ? '📲 Shortcut' : '⬇ Install';
+      btn.textContent = isLanHttpContext() ? 'ðŸ“² Shortcut' : 'â¬‡ Install';
     }
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -2846,7 +2846,7 @@
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       syncInstallBtnVisibility();
-      showToast('Namma Bus installed ✓');
+      showToast('Namma Bus installed âœ“');
     });
     window.triggerPwaInstall = async function() {
       if (deferredInstallPrompt) {
@@ -2861,13 +2861,13 @@
         if (titleEl) titleEl.textContent = 'Add Home Screen Shortcut (Local Wi-Fi)';
         if (bodyEl) bodyEl.innerHTML =
           '<p style="margin-bottom:10px;color:#fde68a;"><strong>Why Chrome says "This app cannot be installed":</strong> Chrome requires <code>https://</code> for full PWA install and blocks it on local <code>http://' + escHtml(location.host) + '</code> IPs.</p>' +
-          '<p style="margin-bottom:8px;"><strong>✅ Instant Fix (5 seconds):</strong> Tap Chrome <strong>⋮ Menu → Add to Home screen → Create shortcut</strong> (choose <em>Create shortcut</em>, not <em>Install</em>).</p>' +
-          '<p><strong>🚀 For True Native App Install:</strong> Open via your live <strong>HTTPS Render URL</strong>, or enable <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> with <code>' + escHtml(location.origin) + '</code>.</p>';
+          '<p style="margin-bottom:8px;"><strong>âœ… Instant Fix (5 seconds):</strong> Tap Chrome <strong>â‹® Menu â†’ Add to Home screen â†’ Create shortcut</strong> (choose <em>Create shortcut</em>, not <em>Install</em>).</p>' +
+          '<p><strong>ðŸš€ For True Native App Install:</strong> Open via your live <strong>HTTPS Render URL</strong>, or enable <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> with <code>' + escHtml(location.origin) + '</code>.</p>';
       } else {
         if (titleEl) titleEl.textContent = 'Install Namma Bus App';
         if (bodyEl) bodyEl.innerHTML =
-          '<strong>Android (Chrome):</strong> Tap <strong>⋮ Menu → Add to Home screen → Install</strong>.<br/>' +
-          '<strong>iPhone (Safari):</strong> Tap <strong>Share → Add to Home Screen</strong>.<br/>' +
+          '<strong>Android (Chrome):</strong> Tap <strong>â‹® Menu â†’ Add to Home screen â†’ Install</strong>.<br/>' +
+          '<strong>iPhone (Safari):</strong> Tap <strong>Share â†’ Add to Home Screen</strong>.<br/>' +
           '<strong>Desktop:</strong> Click the <strong>Install</strong> icon in the address bar.';
       }
       const m = document.getElementById('installModal');
@@ -2903,5 +2903,7 @@
     });
   })();
   </script>
+  <script src="/v742-driver.js"></script>
 </body>
 </html>
+

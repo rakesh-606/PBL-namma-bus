@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -11,7 +11,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <title>Namma Bus — Mangaluru Live Transport</title>
+  <title>Namma Bus â€” Mangaluru Live Transport</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -653,7 +653,7 @@
     .stop-row.user-to { background: linear-gradient(90deg, rgba(168,85,247,0.12), transparent 90%); border-radius: 14px; }
     .stop-row.current-stop { background: linear-gradient(90deg, rgba(16,185,129,0.10), transparent 90%); border-radius: 14px; }
 
-    /* Crisp Time Column — ZERO Strikethrough Anywhere */
+    /* Crisp Time Column â€” ZERO Strikethrough Anywhere */
     .time-col { text-align: right; padding-right: 10px; }
     .time-eta { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: #34d399; letter-spacing: -0.02em; }
     .time-eta.late { color: var(--rose); }
@@ -865,7 +865,7 @@
       .launch-tiles { grid-template-columns: 1fr; gap: 10px; }
       .tile-btn { padding: 14px 15px; border-radius: 18px; }
 
-      /* Mobile-Adapted Vertical Asphalt Road Timeline — Zero Collisions! */
+      /* Mobile-Adapted Vertical Asphalt Road Timeline â€” Zero Collisions! */
       .timeline-card { padding: 14px 10px 20px; border-radius: 20px; }
       .timeline-head { grid-template-columns: 64px 76px 1fr; font-size: 9.5px; padding: 0 2px 11px; }
       .stop-row { grid-template-columns: 64px 76px 1fr; padding: 0 2px; }
@@ -902,6 +902,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/v742-theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -915,13 +916,13 @@
       </a>
       <div class="top-actions">
         <span id="stuSyncPill" class="pill-btn live" title="Live Server Sync"><span class="status-dot"></span><span id="stuSyncText">Live</span></span>
-        <button id="installAppBtn" class="pill-btn install-pill" onclick="triggerPwaInstall()" title="Install Namma Bus App">⬇ Install App</button>
-        <button id="sunlightBtn" class="pill-btn icon-only" onclick="toggleSunlightMode()" title="Outdoor High-Contrast Sunlight Mode" aria-label="Toggle Sunlight Mode">☀️</button>
+        <button id="installAppBtn" class="pill-btn install-pill" onclick="triggerPwaInstall()" title="Install Namma Bus App">â¬‡ Install App</button>
+        <button id="sunlightBtn" class="pill-btn icon-only" onclick="toggleSunlightMode()" title="Outdoor High-Contrast Sunlight Mode" aria-label="Toggle Sunlight Mode">â˜€ï¸</button>
         <button id="largeTextBtn" class="pill-btn icon-only" onclick="toggleLargeText()" title="Elder-Friendly Large Text" aria-label="Toggle Large Text">A+</button>
         <button id="voiceBtn" class="pill-btn voice-on" onclick="toggleVoiceAlerts()" aria-pressed="true" title="Toggle automatic live voice updates">
           <span id="voiceLabel">Voice ON</span>
         </button>
-        <button id="langBtn" class="pill-btn" onclick="toggleLang()">ಕನ್ನಡ</button>
+        <button id="langBtn" class="pill-btn" onclick="toggleLang()">à²•à²¨à³à²¨à²¡</button>
         <button class="pill-btn" onclick="openServerModal()" title="Set Backend & Demo Lab">Set Backend</button>
       </div>
     </div>
@@ -932,18 +933,18 @@
   <main class="container">
     <section id="demoLabBar" class="demo-lab-bar" aria-label="Judge Demo Simulator">
       <div class="demo-lab-head">
-        <span id="demoLabStatus" class="demo-lab-title">🧪 AI Demo Lab • Live Real-Time</span>
-        <button type="button" class="suggest-close" onclick="toggleDemoLab(false)">Hide ×</button>
+        <span id="demoLabStatus" class="demo-lab-title">ðŸ§ª AI Demo Lab â€¢ Live Real-Time</span>
+        <button type="button" class="suggest-close" onclick="toggleDemoLab(false)">Hide Ã—</button>
       </div>
       <div style="font-size:11.5px;color:var(--text-soft);margin-bottom:9px;line-height:1.45;">
         <strong>How to use for Judges:</strong> Open any bus (e.g. Route 12A) and tap a button below to test how the AI reacts to weather, rural signal loss, or fake +90m prank delays.
       </div>
       <div class="demo-lab-chips">
-        <button type="button" id="demoBtnDry" class="demo-chip" onclick="applyDemoPreset('dry')">☀️ Dry Midday</button>
-        <button type="button" id="demoBtnRain" class="demo-chip" onclick="applyDemoPreset('monsoon')">🌧️ Monsoon Rush</button>
-        <button type="button" id="demoBtnDrop" class="demo-chip" onclick="applyDemoPreset('drop30')">📡 30m Signal Drop</button>
-        <button type="button" id="demoBtnPrank" class="demo-chip warn" onclick="testPrankFilter()">🛡️ Test Prank (+90m)</button>
-        <button type="button" id="demoBtnLive" class="demo-chip active" onclick="applyDemoPreset('live')">↻ Reset Live</button>
+        <button type="button" id="demoBtnDry" class="demo-chip" onclick="applyDemoPreset('dry')">â˜€ï¸ Dry Midday</button>
+        <button type="button" id="demoBtnRain" class="demo-chip" onclick="applyDemoPreset('monsoon')">ðŸŒ§ï¸ Monsoon Rush</button>
+        <button type="button" id="demoBtnDrop" class="demo-chip" onclick="applyDemoPreset('drop30')">ðŸ“¡ 30m Signal Drop</button>
+        <button type="button" id="demoBtnPrank" class="demo-chip warn" onclick="testPrankFilter()">ðŸ›¡ï¸ Test Prank (+90m)</button>
+        <button type="button" id="demoBtnLive" class="demo-chip active" onclick="applyDemoPreset('live')">â†» Reset Live</button>
       </div>
     </section>
 
@@ -957,11 +958,11 @@
         <div class="busno-row">
           <div class="busno-input-wrap">
             <input id="busNoInput" class="busno-input" type="text" autocomplete="off" placeholder="Search route or bus number..." />
-            <button type="button" class="clear-x" onclick="clearBusNoField()" aria-label="Clear Bus Number">×</button>
+            <button type="button" class="clear-x" onclick="clearBusNoField()" aria-label="Clear Bus Number">Ã—</button>
             <div id="busNoSuggest" class="suggest-box"></div>
           </div>
           <button type="button" id="busNoGoBtn" class="busno-go-btn" onclick="openBusByNumber()">
-            <span id="lblBusNoGo">Track →</span>
+            <span id="lblBusNoGo">Track â†’</span>
           </button>
         </div>
       </div>
@@ -974,14 +975,14 @@
               <span class="field-dot"></span>
               <span class="field-lbl" id="lblFrom">From (Boarding Stop)</span>
               <input id="fromInput" class="search-input" type="text" autocomplete="off" value="" placeholder="Enter boarding village or stop..." />
-              <button class="clear-x" onclick="clearField('from')" aria-label="Clear From">×</button>
+              <button class="clear-x" onclick="clearField('from')" aria-label="Clear From">Ã—</button>
               <div id="fromSuggest" class="suggest-box"></div>
             </div>
             <div class="field">
               <span class="field-dot to"></span>
               <span class="field-lbl" id="lblTo">To (Destination)</span>
               <input id="toInput" class="search-input" type="text" autocomplete="off" value="" placeholder="Enter destination stop..." />
-              <button class="clear-x" onclick="clearField('to')" aria-label="Clear To">×</button>
+              <button class="clear-x" onclick="clearField('to')" aria-label="Clear To">Ã—</button>
               <div id="toSuggest" class="suggest-box"></div>
             </div>
           </div>
@@ -1020,8 +1021,8 @@
       <div id="heroCard" class="hero-card"></div>
 
       <div class="view-tabs" role="tablist" aria-label="Tracking View">
-        <button type="button" id="vtabTimeline" class="vtab-btn active" onclick="switchBusTab('timeline')">🛣️ Live Timeline</button>
-        <button type="button" id="vtabMap" class="vtab-btn" onclick="switchBusTab('map')">🗺️ Live Map</button>
+        <button type="button" id="vtabTimeline" class="vtab-btn active" onclick="switchBusTab('timeline')">ðŸ›£ï¸ Live Timeline</button>
+        <button type="button" id="vtabMap" class="vtab-btn" onclick="switchBusTab('map')">ðŸ—ºï¸ Live Map</button>
       </div>
 
       <div id="panelTimeline" class="timeline-card">
@@ -1035,11 +1036,11 @@
 
       <div id="panelMap" class="live-map-shell" style="display:none;">
         <div class="live-map-bar">
-          <span id="mapStatusLabel">🗺️ Real Mangaluru Road Map (Live Street Map)</span>
+          <span id="mapStatusLabel">ðŸ—ºï¸ Real Mangaluru Road Map (Live Street Map)</span>
           <div style="display:flex;gap:6px;">
-            <button type="button" class="mini-act" style="padding:5px 9px;font-size:11px;" onclick="toggleVectorMapMode()">🗺️ Vector</button>
-            <button type="button" class="mini-act" style="padding:5px 9px;font-size:11px;" onclick="toggleMapTheme()">🌓 Style</button>
-            <button type="button" class="mini-act" style="padding:5px 9px;font-size:11px;" onclick="locateUserOnMap()">◎ My GPS</button>
+            <button type="button" class="mini-act" style="padding:5px 9px;font-size:11px;" onclick="toggleVectorMapMode()">ðŸ—ºï¸ Vector</button>
+            <button type="button" class="mini-act" style="padding:5px 9px;font-size:11px;" onclick="toggleMapTheme()">ðŸŒ“ Style</button>
+            <button type="button" class="mini-act" style="padding:5px 9px;font-size:11px;" onclick="locateUserOnMap()">â—Ž My GPS</button>
           </div>
         </div>
         <div id="realLeafletMap"></div>
@@ -1051,7 +1052,7 @@
         <button type="button" class="tile-btn cp-tile" style="width:100%;" onclick="openCoPilotPage()">
           <div class="tile-top">
             <span id="lblTileCp">Passenger Co-Pilot (Inside This Bus?)</span>
-            <span>→</span>
+            <span>â†’</span>
           </div>
           <div class="tile-desc" id="lblTileCpSub">Tap to start an unstarted trip, mark crossed stops, or report live delays</div>
         </button>
@@ -1065,7 +1066,7 @@
       <p>Enter your backend server URL (e.g. <code>http://192.168.43.105:3000</code> or your Render URL), or leave blank for automatic backend connection.</p>
       <input id="serverUrlInput" type="url" placeholder="Automatic backend (leave blank for default)" />
       <div class="modal-actions" style="justify-content:space-between;flex-wrap:wrap;">
-        <button type="button" class="btn-ghost" style="border-color:rgba(168,85,247,0.45);color:#ddd6fe;" onclick="openDemoLabFromModal()">🧪 Demo Lab</button>
+        <button type="button" class="btn-ghost" style="border-color:rgba(168,85,247,0.45);color:#ddd6fe;" onclick="openDemoLabFromModal()">ðŸ§ª Demo Lab</button>
         <div style="display:flex;gap:8px;">
           <button class="btn-ghost" onclick="closeServerModal()">Cancel</button>
           <button class="btn-primary" onclick="saveServerUrl()">Save &amp; Connect</button>
@@ -1079,8 +1080,8 @@
       <h3>Install Namma Bus App</h3>
       <p id="installModalText">Install Namma Bus on your Home Screen for full-screen offline access:</p>
       <div style="font-size:12.5px;line-height:1.65;color:var(--text-soft);margin-bottom:14px;">
-        <strong>Android (Chrome):</strong> Tap the <strong>⋮ Menu</strong> (top-right) → <strong>Add to Home screen</strong> / <strong>Install app</strong>.<br/>
-        <strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon → <strong>Add to Home Screen</strong>.<br/>
+        <strong>Android (Chrome):</strong> Tap the <strong>â‹® Menu</strong> (top-right) â†’ <strong>Add to Home screen</strong> / <strong>Install app</strong>.<br/>
+        <strong>iPhone (Safari):</strong> Tap the <strong>Share</strong> icon â†’ <strong>Add to Home Screen</strong>.<br/>
         <strong>Desktop (Chrome/Edge):</strong> Click the <strong>Install icon</strong> in the address bar (or use <code>http://localhost:3000</code> / HTTPS).
       </div>
       <div class="modal-actions">
@@ -1141,7 +1142,7 @@
           <div class="chat-status" id="chatSubtitle">Ask by Voice or Text</div>
         </div>
       </div>
-      <button class="chat-close-btn" onclick="toggleHelpChat()" aria-label="Close Help">×</button>
+      <button class="chat-close-btn" onclick="toggleHelpChat()" aria-label="Close Help">Ã—</button>
     </div>
     <div id="chatMessages" class="chat-messages"></div>
     <div id="chatQuickBar" class="chat-quick-bar"></div>
@@ -1203,38 +1204,38 @@
         tileCpSub: 'Inside this bus? Open dedicated page to start trip or mark stops',
         busNoTitle: 'Direct Track by Bus Number',
         busNoPlaceholder: 'Search route or bus number...',
-        busNoGo: 'Track →'
+        busNoGo: 'Track â†’'
       },
       kn: {
-        appTitle: 'ನಮ್ಮ ಬಸ್',
-        appSub: 'ಮಂಗಳೂರು ಲೈವ್ ಬಸ್ ಟ್ರ್ಯಾಕರ್',
-        from: 'ಹೊರಡುವ ನಿಲ್ದಾಣ (From)',
-        to: 'ತಲುಪುವ ನಿಲ್ದಾಣ (To)',
-        back: 'ಎಲ್ಲಾ ಬಸ್‌ಗಳು',
-        thTime: 'ಸಮಯ',
-        thStop: 'ನಿಲ್ದಾಣ ಮತ್ತು ದೂರ',
-        findBuses: 'ಬಸ್ ಹುಡುಕಿ',
-        busesFound: (n) => `ಈ ಮಾರ್ಗದಲ್ಲಿ ${n} ಬಸ್‌ಗಳು ಲಭ್ಯವಿವೆ`,
-        tapHint: 'ಲೈವ್ ನೋಡಲು ನಿಮಗೆ ಬೇಕಾದ ಬಸ್ ಒತ್ತಿ',
-        shareBtn: 'ಹಂಚಿಕೊಳ್ಳಿ',
-        busLeft: 'ನಿಲ್ದಾಣದಿಂದ ಹೊರಟಿದೆ',
-        reachedNow: 'ನಿಮ್ಮ ನಿಲ್ದಾಣದಲ್ಲಿದೆ',
-        reachedDest: 'ಗಮ್ಯಸ್ಥಾನ ತಲುಪಿದೆ',
-        arrivingIn: (m) => m <= 1 ? 'ಈಗ ತಲುಪುತ್ತಿದೆ' : `${m} ನಿಮಿಷದಲ್ಲಿ ಬರಲಿದೆ`,
-        leftAgo: (m) => `${m} ನಿಮಿಷದ ಹಿಂದೆ ಹೊರಟಿದೆ`,
-        stopsAway: (s) => s === 0 ? 'ನಿಮ್ಮ ನಿಲ್ದಾಣದಲ್ಲಿದೆ' : `${s} ನಿಲ್ದಾಣ ದೂರದಲ್ಲಿದೆ`,
-        voiceOff: 'ಧ್ವನಿ OFF',
-        voiceOn: 'ಧ್ವನಿ ON',
-        idleTitle: 'ನಿಮ್ಮ ಮಾರ್ಗ ಹುಡುಕಿ',
-        idleSub: 'ಹೊರಡುವ ಮತ್ತು ತಲುಪುವ ನಿಲ್ದಾಣ ನಮೂದಿಸಿ ಬಸ್ ಹುಡುಕಿ ಒತ್ತಿ',
-        idleBody: 'ಮೇಲೆ ನಿಮ್ಮ <strong>From</strong> ಮತ್ತು <strong>To</strong> ನಿಲ್ದಾಣ ನಮೂದಿಸಿ <strong>ಬಸ್ ಹುಡುಕಿ</strong> ಒತ್ತಿ. ನಂತರ ಬೇಕಾದ ಬಸ್ ಆಯ್ಕೆಮಾಡಿ.',
-        tileMap: 'ಲೈವ್ ಟ್ರ್ಯಾಕ್ ಮತ್ತು ಮ್ಯಾಪ್',
-        tileMapSub: 'ಹೊಸ ಪುಟದಲ್ಲಿ ಬಸ್ ಚಲನೆ ಮತ್ತು ಮಾರ್ಗದ ನಕ್ಷೆ ತೆರೆಯಿರಿ',
-        tileCp: 'ಪ್ರಯಾಣಿಕರ ಕೋ-ಪೈಲಟ್',
-        tileCpSub: 'ಬಸ್ ಒಳಗಿದ್ದೀರಾ? ಟ್ರಿಪ್ ಆರಂಭಿಸಲು ಅಥವಾ ನಿಲ್ದಾಣ ಗುರುತಿಸಲು ತೆರೆಯಿರಿ',
-        busNoTitle: 'ಬಸ್ ಸಂಖ್ಯೆಯಿಂದ ನೇರವಾಗಿ ತೆರೆಯಿರಿ',
-        busNoPlaceholder: 'ಬಸ್ ಅಥವಾ ರೂಟ್ ಸಂಖ್ಯೆ ಹುಡುಕಿ...',
-        busNoGo: 'ನೋಡಿ →'
+        appTitle: 'à²¨à²®à³à²® à²¬à²¸à³',
+        appSub: 'à²®à²‚à²—à²³à³‚à²°à³ à²²à³ˆà²µà³ à²¬à²¸à³ à²Ÿà³à²°à³à²¯à²¾à²•à²°à³',
+        from: 'à²¹à³Šà²°à²¡à³à²µ à²¨à²¿à²²à³à²¦à²¾à²£ (From)',
+        to: 'à²¤à²²à³à²ªà³à²µ à²¨à²¿à²²à³à²¦à²¾à²£ (To)',
+        back: 'à²Žà²²à³à²²à²¾ à²¬à²¸à³â€Œà²—à²³à³',
+        thTime: 'à²¸à²®à²¯',
+        thStop: 'à²¨à²¿à²²à³à²¦à²¾à²£ à²®à²¤à³à²¤à³ à²¦à³‚à²°',
+        findBuses: 'à²¬à²¸à³ à²¹à³à²¡à³à²•à²¿',
+        busesFound: (n) => `à²ˆ à²®à²¾à²°à³à²—à²¦à²²à³à²²à²¿ ${n} à²¬à²¸à³â€Œà²—à²³à³ à²²à²­à³à²¯à²µà²¿à²µà³†`,
+        tapHint: 'à²²à³ˆà²µà³ à²¨à³‹à²¡à²²à³ à²¨à²¿à²®à²—à³† à²¬à³‡à²•à²¾à²¦ à²¬à²¸à³ à²’à²¤à³à²¤à²¿',
+        shareBtn: 'à²¹à²‚à²šà²¿à²•à³Šà²³à³à²³à²¿',
+        busLeft: 'à²¨à²¿à²²à³à²¦à²¾à²£à²¦à²¿à²‚à²¦ à²¹à³Šà²°à²Ÿà²¿à²¦à³†',
+        reachedNow: 'à²¨à²¿à²®à³à²® à²¨à²¿à²²à³à²¦à²¾à²£à²¦à²²à³à²²à²¿à²¦à³†',
+        reachedDest: 'à²—à²®à³à²¯à²¸à³à²¥à²¾à²¨ à²¤à²²à³à²ªà²¿à²¦à³†',
+        arrivingIn: (m) => m <= 1 ? 'à²ˆà²— à²¤à²²à³à²ªà³à²¤à³à²¤à²¿à²¦à³†' : `${m} à²¨à²¿à²®à²¿à²·à²¦à²²à³à²²à²¿ à²¬à²°à²²à²¿à²¦à³†`,
+        leftAgo: (m) => `${m} à²¨à²¿à²®à²¿à²·à²¦ à²¹à²¿à²‚à²¦à³† à²¹à³Šà²°à²Ÿà²¿à²¦à³†`,
+        stopsAway: (s) => s === 0 ? 'à²¨à²¿à²®à³à²® à²¨à²¿à²²à³à²¦à²¾à²£à²¦à²²à³à²²à²¿à²¦à³†' : `${s} à²¨à²¿à²²à³à²¦à²¾à²£ à²¦à³‚à²°à²¦à²²à³à²²à²¿à²¦à³†`,
+        voiceOff: 'à²§à³à²µà²¨à²¿ OFF',
+        voiceOn: 'à²§à³à²µà²¨à²¿ ON',
+        idleTitle: 'à²¨à²¿à²®à³à²® à²®à²¾à²°à³à²— à²¹à³à²¡à³à²•à²¿',
+        idleSub: 'à²¹à³Šà²°à²¡à³à²µ à²®à²¤à³à²¤à³ à²¤à²²à³à²ªà³à²µ à²¨à²¿à²²à³à²¦à²¾à²£ à²¨à²®à³‚à²¦à²¿à²¸à²¿ à²¬à²¸à³ à²¹à³à²¡à³à²•à²¿ à²’à²¤à³à²¤à²¿',
+        idleBody: 'à²®à³‡à²²à³† à²¨à²¿à²®à³à²® <strong>From</strong> à²®à²¤à³à²¤à³ <strong>To</strong> à²¨à²¿à²²à³à²¦à²¾à²£ à²¨à²®à³‚à²¦à²¿à²¸à²¿ <strong>à²¬à²¸à³ à²¹à³à²¡à³à²•à²¿</strong> à²’à²¤à³à²¤à²¿. à²¨à²‚à²¤à²° à²¬à³‡à²•à²¾à²¦ à²¬à²¸à³ à²†à²¯à³à²•à³†à²®à²¾à²¡à²¿.',
+        tileMap: 'à²²à³ˆà²µà³ à²Ÿà³à²°à³à²¯à²¾à²•à³ à²®à²¤à³à²¤à³ à²®à³à²¯à²¾à²ªà³',
+        tileMapSub: 'à²¹à³Šà²¸ à²ªà³à²Ÿà²¦à²²à³à²²à²¿ à²¬à²¸à³ à²šà²²à²¨à³† à²®à²¤à³à²¤à³ à²®à²¾à²°à³à²—à²¦ à²¨à²•à³à²·à³† à²¤à³†à²°à³†à²¯à²¿à²°à²¿',
+        tileCp: 'à²ªà³à²°à²¯à²¾à²£à²¿à²•à²° à²•à³‹-à²ªà³ˆà²²à²Ÿà³',
+        tileCpSub: 'à²¬à²¸à³ à²’à²³à²—à²¿à²¦à³à²¦à³€à²°à²¾? à²Ÿà³à²°à²¿à²ªà³ à²†à²°à²‚à²­à²¿à²¸à²²à³ à²…à²¥à²µà²¾ à²¨à²¿à²²à³à²¦à²¾à²£ à²—à³à²°à³à²¤à²¿à²¸à²²à³ à²¤à³†à²°à³†à²¯à²¿à²°à²¿',
+        busNoTitle: 'à²¬à²¸à³ à²¸à²‚à²–à³à²¯à³†à²¯à²¿à²‚à²¦ à²¨à³‡à²°à²µà²¾à²—à²¿ à²¤à³†à²°à³†à²¯à²¿à²°à²¿',
+        busNoPlaceholder: 'à²¬à²¸à³ à²…à²¥à²µà²¾ à²°à³‚à²Ÿà³ à²¸à²‚à²–à³à²¯à³† à²¹à³à²¡à³à²•à²¿...',
+        busNoGo: 'à²¨à³‹à²¡à²¿ â†’'
       }
     };
 
@@ -1351,14 +1352,14 @@
     }
 
     function getAiPillMeta(ai) {
-      if (!ai) return { cls: 'ontime', en: 'Likely On Time', kn: 'ಸರಿಯಾದ ಸಮಯಕ್ಕೆ' };
+      if (!ai) return { cls: 'ontime', en: 'Likely On Time', kn: 'à²¸à²°à²¿à²¯à²¾à²¦ à²¸à²®à²¯à²•à³à²•à³†' };
       if (ai.statusLabel === 'High Delay Risk' || ai.lateRiskPercent >= 35 || ai.predictedDelayMin >= 10) {
-        return { cls: 'risk', en: 'High Delay Risk', kn: 'ಹೆಚ್ಚು ವಿಳಂಬ ಸಾಧ್ಯತೆ' };
+        return { cls: 'risk', en: 'High Delay Risk', kn: 'à²¹à³†à²šà³à²šà³ à²µà²¿à²³à²‚à²¬ à²¸à²¾à²§à³à²¯à²¤à³†' };
       }
       if (ai.statusLabel === 'Slight Delay' || ai.lateRiskPercent >= 15 || ai.predictedDelayMin >= 4) {
-        return { cls: 'slight', en: 'Slight Delay', kn: 'ಸ್ವಲ್ಪ ವಿಳಂಬ' };
+        return { cls: 'slight', en: 'Slight Delay', kn: 'à²¸à³à²µà²²à³à²ª à²µà²¿à²³à²‚à²¬' };
       }
-      return { cls: 'ontime', en: 'Likely On Time', kn: 'ಸರಿಯಾದ ಸಮಯಕ್ಕೆ' };
+      return { cls: 'ontime', en: 'Likely On Time', kn: 'à²¸à²°à²¿à²¯à²¾à²¦ à²¸à²®à²¯à²•à³à²•à³†' };
     }
 
     async function fetchAiPrediction(busId, forceNow) {
@@ -1416,7 +1417,7 @@
       if (!btn) return;
       if (isStandalonePwa()) { btn.style.display = 'none'; return; }
       btn.style.display = 'inline-flex';
-      btn.textContent = isLanHttpContext() ? '📲 Add Shortcut' : '⬇ Install App';
+      btn.textContent = isLanHttpContext() ? 'ðŸ“² Add Shortcut' : 'â¬‡ Install App';
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1429,7 +1430,7 @@
       deferredInstallPrompt = null;
       const btn = document.getElementById('installAppBtn');
       if (btn) btn.style.display = 'none';
-      showToast('Namma Bus installed ✓');
+      showToast('Namma Bus installed âœ“');
     });
 
     window.triggerPwaInstall = async function() {
@@ -1442,12 +1443,12 @@
       const txtEl = document.getElementById('installModalText');
       if (txtEl) {
         txtEl.innerHTML = isLanHttpContext()
-          ? '<strong>Why Chrome says "This app cannot be installed":</strong> Chrome requires <code>https://</code> for full PWA install and blocks it on local Wi-Fi IPs (<code>' + escHtml(location.origin) + '</code>).<br/><br/><strong>✅ Works Right Now:</strong> Tap Chrome <strong>⋮ Menu → Add to Home screen → Create shortcut</strong> (choose <em>Create shortcut</em>, not <em>Install</em>).<br/><strong>🚀 True Native Install:</strong> Open via your live <strong>HTTPS Render URL</strong>, or add <code>' + escHtml(location.origin) + '</code> in <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>.'
+          ? '<strong>Why Chrome says "This app cannot be installed":</strong> Chrome requires <code>https://</code> for full PWA install and blocks it on local Wi-Fi IPs (<code>' + escHtml(location.origin) + '</code>).<br/><br/><strong>âœ… Works Right Now:</strong> Tap Chrome <strong>â‹® Menu â†’ Add to Home screen â†’ Create shortcut</strong> (choose <em>Create shortcut</em>, not <em>Install</em>).<br/><strong>ðŸš€ True Native Install:</strong> Open via your live <strong>HTTPS Render URL</strong>, or add <code>' + escHtml(location.origin) + '</code> in <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>.'
           : 'Install Namma Bus on your Home Screen for full-screen offline access:';
       }
       const im = document.getElementById('installModal');
       if (im) im.classList.add('open');
-      else showToast('Tap browser menu (⋮) → Add to Home screen → Create shortcut.');
+      else showToast('Tap browser menu (â‹®) â†’ Add to Home screen â†’ Create shortcut.');
     };
 
     // --- OUTDOOR SUNLIGHT MODE & ELDER-FRIENDLY LARGE TEXT ---
@@ -1466,7 +1467,7 @@
       document.body.classList.toggle('large-text', lvl >= 2);
       const sBtn = document.getElementById('sunlightBtn');
       const lBtn = document.getElementById('largeTextBtn');
-      if (sBtn) { sBtn.classList.toggle('active-a11y', sun); sBtn.textContent = sun ? '🌙' : '☀️'; }
+      if (sBtn) { sBtn.classList.toggle('active-a11y', sun); sBtn.textContent = sun ? 'ðŸŒ™' : 'â˜€ï¸'; }
       if (lBtn) { lBtn.classList.toggle('active-a11y', lvl !== 1); lBtn.textContent = TEXT_SCALE_LABELS[lvl]; }
     }
 
@@ -1476,7 +1477,7 @@
       syncInstallBtnVisibility();
       applyA11yPrefs();
       if (activeBusTab === 'map') renderRealMap();
-      showToast(nxt ? 'Outdoor Sunlight Mode ON ☀️' : 'Obsidian Dark Mode ON 🌙');
+      showToast(nxt ? 'Outdoor Sunlight Mode ON â˜€ï¸' : 'Obsidian Dark Mode ON ðŸŒ™');
     };
 
     window.toggleLargeText = function() {
@@ -1508,11 +1509,11 @@
       const conf = Math.max(58, Math.min(92, Math.round(92 - sigma * 4.5)));
       const statusLabel = lateRisk >= 35 ? 'High Delay Risk' : (lateRisk >= 15 ? 'Slight Delay' : 'Likely On Time');
       const insightEn = liveDelay >= 10
-        ? `Live delay (+${liveDelay}m) active — arrival window adjusted automatically.`
-        : (isMorningPeak ? 'Morning college & office peak (7:30–9:45 AM) — minor junction slowdown expected.'
-          : (isAfternoonCol ? 'Afternoon college dispersal window — moderate stop crowds expected.'
-            : (isEvening ? 'Evening commute traffic (off college hours) — steady city flow.'
-              : `Off-peak clear corridor right now — Route ${bus.routeNo} is running smoothly.`)));
+        ? `Live delay (+${liveDelay}m) active â€” arrival window adjusted automatically.`
+        : (isMorningPeak ? 'Morning college & office peak (7:30â€“9:45 AM) â€” minor junction slowdown expected.'
+          : (isAfternoonCol ? 'Afternoon college dispersal window â€” moderate stop crowds expected.'
+            : (isEvening ? 'Evening commute traffic (off college hours) â€” steady city flow.'
+              : `Off-peak clear corridor right now â€” Route ${bus.routeNo} is running smoothly.`)));
       return {
         predictedDelayMin: extraDelay,
         predictedTimeMs,
@@ -1536,7 +1537,7 @@
       aiPredictionShownForBusId = selectedBusId;
       startAiPolling(selectedBusId);
       renderDetail();
-      showToast(lang === 'kn' ? 'AI ಅಂದಾಜು ತೆರೆಯಲಾಗಿದೆ ✓' : 'AI Prediction opened ✓');
+      showToast(lang === 'kn' ? 'AI à²…à²‚à²¦à²¾à²œà³ à²¤à³†à²°à³†à²¯à²²à²¾à²—à²¿à²¦à³† âœ“' : 'AI Prediction opened âœ“');
     };
 
     window.closeAiPredictionWindow = function() {
@@ -1544,7 +1545,7 @@
       whyEtaOpen = false;
       stopAiPolling();
       if (selectedBusId) renderDetail();
-      showToast(lang === 'kn' ? 'AI ಅಂದಾಜು ಮುಚ್ಚಲಾಗಿದೆ' : 'AI Prediction closed');
+      showToast(lang === 'kn' ? 'AI à²…à²‚à²¦à²¾à²œà³ à²®à³à²šà³à²šà²²à²¾à²—à²¿à²¦à³†' : 'AI Prediction closed');
     };
 
     // Backward-compatible alias
@@ -1582,10 +1583,10 @@
       const st = document.getElementById('demoLabStatus');
       if (st) {
         const labels = {
-          live: '🧪 Judge Demo Lab • Live Real-Time',
-          dry: '🧪 Demo Active: Dry Midday (11 AM, dry)',
-          monsoon: '🧪 Demo Active: Mangaluru Monsoon Rush (8 AM, rainy)',
-          drop30: '🧪 Demo Active: 30-Min Signal Drop (Offline AI)'
+          live: 'ðŸ§ª Judge Demo Lab â€¢ Live Real-Time',
+          dry: 'ðŸ§ª Demo Active: Dry Midday (11 AM, dry)',
+          monsoon: 'ðŸ§ª Demo Active: Mangaluru Monsoon Rush (8 AM, rainy)',
+          drop30: 'ðŸ§ª Demo Active: 30-Min Signal Drop (Offline AI)'
         };
         st.textContent = labels[demoPreset] || labels.live;
       }
@@ -1615,10 +1616,10 @@
         renderDetail();
       }
       const toasts = {
-        dry: 'Simulated Dry Midday (11 AM) ✓',
-        monsoon: 'Simulated Monsoon Rush (8 AM Rainy) — High Delay Risk!',
-        drop30: 'Simulated 30m Signal Drop — Estimated (Offline AI)',
-        live: 'Reset to Live Real-Time AI Polling ✓'
+        dry: 'Simulated Dry Midday (11 AM) âœ“',
+        monsoon: 'Simulated Monsoon Rush (8 AM Rainy) â€” High Delay Risk!',
+        drop30: 'Simulated 30m Signal Drop â€” Estimated (Offline AI)',
+        live: 'Reset to Live Real-Time AI Polling âœ“'
       };
       showToast(toasts[demoPreset] || 'Demo updated');
     };
@@ -1637,12 +1638,12 @@
         const data = await res.json();
         if (data && data.aiObservation && data.aiObservation.reason === 'outlier_rejected') {
           const totalBlocked = (data.aiStats ? ((data.aiStats.rejectedOutliers || 0) + (data.aiStats.rejectedUnverified || 0)) : 1);
-          showToast(`🛡️ Prank (+90m) Blocked: outlier_rejected • Total Blocked: ${totalBlocked}`);
+          showToast(`ðŸ›¡ï¸ Prank (+90m) Blocked: outlier_rejected â€¢ Total Blocked: ${totalBlocked}`);
         } else {
-          showToast('Outlier guard checked ✓');
+          showToast('Outlier guard checked âœ“');
         }
       } catch (_) {
-        showToast('Server offline — start node server.js to run live prank guard test.');
+        showToast('Server offline â€” start node server.js to run live prank guard test.');
       }
     };
 
@@ -1678,7 +1679,7 @@
       if (alarmState.armed && alarmState.busId === bus.id) {
         alarmState = { armed: false, busId: null, targetIdx: -1, targetName: '', fired: false, bannerText: '' };
         renderDetail();
-        return showToast(lang === 'kn' ? 'ಅಲಾರ್ಮ್ ಆಫ್ ಆಗಿದೆ' : '1-Stop Wake-Up Alert turned OFF');
+        return showToast(lang === 'kn' ? 'à²…à²²à²¾à²°à³à²®à³ à²†à²«à³ à²†à²—à²¿à²¦à³†' : '1-Stop Wake-Up Alert turned OFF');
       }
 
       const routeMatch = (fromStop && toStop) ? computeBusMetrics(bus, fromStop, toStop) : null;
@@ -1695,7 +1696,7 @@
       alarmState = { armed: true, busId: bus.id, targetIdx: tIdx, targetName: tName, fired: false, bannerText: '' };
       checkWakeAlarm(bus, m.pos);
       renderDetail();
-      showToast(lang === 'kn' ? `${tName} ಗೆ 1 ನಿಲ್ದಾಣ ಮೊದಲು ಅಲಾರ್ಮ್ ಸೆಟ್ ಆಗಿದೆ 🔔` : `Wake-Up Alert armed: 1 stop before ${tName} 🔔`);
+      showToast(lang === 'kn' ? `${tName} à²—à³† 1 à²¨à²¿à²²à³à²¦à²¾à²£ à²®à³Šà²¦à²²à³ à²…à²²à²¾à²°à³à²®à³ à²¸à³†à²Ÿà³ à²†à²—à²¿à²¦à³† ðŸ””` : `Wake-Up Alert armed: 1 stop before ${tName} ðŸ””`);
     };
 
     window.dismissWakeAlarm = function() {
@@ -1717,8 +1718,8 @@
           : `Get ready! Bus ${bus.routeNo} is 1 stop away from ${tName}.`;
         playWakeChime();
         const knMsg = isNow
-          ? `ಗಮನಿಸಿ! ಬಸ್ ${rKn} ಈಗ ${tKn} ನಿಲ್ದಾಣವನ್ನು ತಲುಪಿದೆ.`
-          : `ಗಮನಿಸಿ! ಬಸ್ ${rKn} ${tKn} ತಲುಪಲು ಕೇವಲ 1 ನಿಲ್ದಾಣ ದೂರದಲ್ಲಿದೆ.`;
+          ? `à²—à²®à²¨à²¿à²¸à²¿! à²¬à²¸à³ ${rKn} à²ˆà²— ${tKn} à²¨à²¿à²²à³à²¦à²¾à²£à²µà²¨à³à²¨à³ à²¤à²²à³à²ªà²¿à²¦à³†.`
+          : `à²—à²®à²¨à²¿à²¸à²¿! à²¬à²¸à³ ${rKn} ${tKn} à²¤à²²à³à²ªà²²à³ à²•à³‡à²µà²² 1 à²¨à²¿à²²à³à²¦à²¾à²£ à²¦à³‚à²°à²¦à²²à³à²²à²¿à²¦à³†.`;
         const enMsg = isNow
           ? `Attention! Bus ${bus.routeNo} has arrived at ${tName}.`
           : `Attention! Bus ${bus.routeNo} is just 1 stop away from ${tName}.`;
@@ -1737,12 +1738,12 @@
       try {
         if (navigator.clipboard) {
           await navigator.clipboard.writeText(lastShareMessage);
-          showToast('Copied bus status to clipboard ✓');
+          showToast('Copied bus status to clipboard âœ“');
         } else {
           showToast(lastShareMessage);
         }
       } catch (_) {
-        showToast('Could not copy automatically — select text above.');
+        showToast('Could not copy automatically â€” select text above.');
       }
     };
 
@@ -1817,7 +1818,7 @@
 
     function getWelcomeMetroPair() {
       return {
-        kn: 'ನಮ್ಮ ಬಸ್ ಆಪ್‌ಗೆ ಸುಸ್ವಾಗತ.',
+        kn: 'à²¨à²®à³à²® à²¬à²¸à³ à²†à²ªà³â€Œà²—à³† à²¸à³à²¸à³à²µà²¾à²—à²¤.',
         en: 'Welcome to Namma Bus.'
       };
     }
@@ -1861,7 +1862,7 @@
 
       if (total === 0) {
         speakMetro(
-          `${fKn} ನಿಂದ ${tKn} ಗೆ ಯಾವುದೇ ಬಸ್ ಕಂಡುಬಂದಿಲ್ಲ.`,
+          `${fKn} à²¨à²¿à²‚à²¦ ${tKn} à²—à³† à²¯à²¾à²µà³à²¦à³‡ à²¬à²¸à³ à²•à²‚à²¡à³à²¬à²‚à²¦à²¿à²²à³à²².`,
           `No buses found from ${fromStop} to ${toStop}.`,
           spOpts
         );
@@ -1869,8 +1870,8 @@
       }
 
       const knCount = total === 1
-        ? `${fKn} ನಿಂದ ${tKn} ಗೆ 1 ಬಸ್ ಕಂಡುಬಂದಿದೆ.`
-        : `${fKn} ನಿಂದ ${tKn} ಗೆ ${total} ಬಸ್‌ಗಳು ಕಂಡುಬಂದಿವೆ.`;
+        ? `${fKn} à²¨à²¿à²‚à²¦ ${tKn} à²—à³† 1 à²¬à²¸à³ à²•à²‚à²¡à³à²¬à²‚à²¦à²¿à²¦à³†.`
+        : `${fKn} à²¨à²¿à²‚à²¦ ${tKn} à²—à³† ${total} à²¬à²¸à³â€Œà²—à²³à³ à²•à²‚à²¡à³à²¬à²‚à²¦à²¿à²µà³†.`;
       const enCount = `${total} bus${total === 1 ? '' : 'es'} found from ${fromStop} to ${toStop}.`;
       speakMetro(knCount, enCount, spOpts);
     }
@@ -1890,9 +1891,9 @@
       const nextKn = getStopKannadaName(nextEn);
       const originKn = getStopKannadaName(bus.from);
       const routeDestKn = getStopKannadaName(bus.to);
-      const busNameEn = `Bus ${bus.routeNo}, ${String(bus.name || `${bus.from} to ${bus.to}`).replace(/\s*[–—-]\s*/g, ' to ')}`;
+      const busNameEn = `Bus ${bus.routeNo}, ${String(bus.name || `${bus.from} to ${bus.to}`).replace(/\s*[â€“â€”-]\s*/g, ' to ')}`;
       const routeKn = formatRouteNoForKannada(bus.routeNo);
-      const busNameKn = `ಬಸ್ ${routeKn}, ${originKn} ನಿಂದ ${routeDestKn}`;
+      const busNameKn = `à²¬à²¸à³ ${routeKn}, ${originKn} à²¨à²¿à²‚à²¦ ${routeDestKn}`;
 
       const hasUserStop = Boolean(fromStop && toStop && computeBusMetrics(bus, fromStop, toStop));
       const boardEn = bus.stops[m.fromIdx].name;
@@ -1916,28 +1917,28 @@
         return { kn: knParts.join(' ').trim(), en: enParts.join(' ').trim() };
       }
       if (svcInfo.isNotRunning) {
-        knParts.push(`${busNameKn} ಇಂದು ಸಂಚರಿಸುತ್ತಿಲ್ಲ. ಕಾರಣ: ${svcInfo.reason || 'ಇಂದು ನಿಗದಿಯಾಗಿಲ್ಲ'}.`);
+        knParts.push(`${busNameKn} à²‡à²‚à²¦à³ à²¸à²‚à²šà²°à²¿à²¸à³à²¤à³à²¤à²¿à²²à³à²². à²•à²¾à²°à²£: ${svcInfo.reason || 'à²‡à²‚à²¦à³ à²¨à²¿à²—à²¦à²¿à²¯à²¾à²—à²¿à²²à³à²²'}.`);
         enParts.push(`${busNameEn} is not running today. Reason: ${svcInfo.reason || 'Not scheduled today'}.`);
         return { kn: knParts.join(' ').trim(), en: enParts.join(' ').trim() };
       }
       if (m.stateType === 'scheduled') {
         const overdueNoteEn = svcInfo.overdueMins >= 1 ? ` It is not moving yet and is ${svcInfo.overdueMins} minutes past scheduled departure.` : ' It is scheduled today and has not started moving yet.';
-        const overdueNoteKn = svcInfo.overdueMins >= 1 ? ` ಇದು ಇನ್ನೂ ಚಲಿಸುತ್ತಿಲ್ಲ ಮತ್ತು ${svcInfo.overdueMins} ನಿಮಿಷ ತಡವಾಗಿದೆ.` : ' ಇದು ಇಂದು ನಿಗದಿಯಾಗಿದೆ ಆದರೆ ಇನ್ನೂ ಹೊರಟಿಲ್ಲ.';
-        knParts.push(`${busNameKn} ಪ್ರಸ್ತುತ ${originKn} ನಲ್ಲಿದೆ.${overdueNoteKn}`);
+        const overdueNoteKn = svcInfo.overdueMins >= 1 ? ` à²‡à²¦à³ à²‡à²¨à³à²¨à³‚ à²šà²²à²¿à²¸à³à²¤à³à²¤à²¿à²²à³à²² à²®à²¤à³à²¤à³ ${svcInfo.overdueMins} à²¨à²¿à²®à²¿à²· à²¤à²¡à²µà²¾à²—à²¿à²¦à³†.` : ' à²‡à²¦à³ à²‡à²‚à²¦à³ à²¨à²¿à²—à²¦à²¿à²¯à²¾à²—à²¿à²¦à³† à²†à²¦à²°à³† à²‡à²¨à³à²¨à³‚ à²¹à³Šà²°à²Ÿà²¿à²²à³à²².';
+        knParts.push(`${busNameKn} à²ªà³à²°à²¸à³à²¤à³à²¤ ${originKn} à²¨à²²à³à²²à²¿à²¦à³†.${overdueNoteKn}`);
         enParts.push(`${busNameEn} is currently at ${bus.from} with destination ${bus.to}.${overdueNoteEn}`);
       } else if (svcInfo.isNotMoving && svcInfo.code === 'stationary') {
-        knParts.push(`${busNameKn} ಪ್ರಸ್ತುತ ${curKn} ಬಳಿ ನಿಂತಿದೆ ಮತ್ತು ಚಲಿಸುತ್ತಿಲ್ಲ.`);
+        knParts.push(`${busNameKn} à²ªà³à²°à²¸à³à²¤à³à²¤ ${curKn} à²¬à²³à²¿ à²¨à²¿à²‚à²¤à²¿à²¦à³† à²®à²¤à³à²¤à³ à²šà²²à²¿à²¸à³à²¤à³à²¤à²¿à²²à³à²².`);
         enParts.push(`${busNameEn} is currently halted and not moving near ${curEn}.`);
       } else if (pos.stopIndex >= lastIdx) {
-        knParts.push(`${busNameKn} ತನ್ನ ಗಮ್ಯಸ್ಥಾನ ${routeDestKn} ತಲುಪಿದೆ.`);
+        knParts.push(`${busNameKn} à²¤à²¨à³à²¨ à²—à²®à³à²¯à²¸à³à²¥à²¾à²¨ ${routeDestKn} à²¤à²²à³à²ªà²¿à²¦à³†.`);
         enParts.push(`${busNameEn} has arrived at its destination ${bus.to}.`);
       } else {
         const inTransit = pos.segmentProgress > 0.12;
         if (inTransit) {
-          knParts.push(`${busNameKn} ಈಗ ${curKn} ನಿಂದ ಹೊರಟು ${nextKn} ಕಡೆಗೆ ಹೋಗುತ್ತಿದೆ.`);
+          knParts.push(`${busNameKn} à²ˆà²— ${curKn} à²¨à²¿à²‚à²¦ à²¹à³Šà²°à²Ÿà³ ${nextKn} à²•à²¡à³†à²—à³† à²¹à³‹à²—à³à²¤à³à²¤à²¿à²¦à³†.`);
           enParts.push(`${busNameEn} has departed ${curEn} and is heading toward ${nextEn}, destination ${bus.to}.`);
         } else {
-          knParts.push(`${busNameKn} ಪ್ರಸ್ತುತ ${curKn} ನಿಲ್ದಾಣದಲ್ಲಿದೆ ಮತ್ತು ${routeDestKn} ಗೆ ಹೋಗುತ್ತಿದೆ.`);
+          knParts.push(`${busNameKn} à²ªà³à²°à²¸à³à²¤à³à²¤ ${curKn} à²¨à²¿à²²à³à²¦à²¾à²£à²¦à²²à³à²²à²¿à²¦à³† à²®à²¤à³à²¤à³ ${routeDestKn} à²—à³† à²¹à³‹à²—à³à²¤à³à²¤à²¿à²¦à³†.`);
           enParts.push(`${busNameEn} is currently at ${curEn} station, heading to destination ${bus.to}.`);
         }
       }
@@ -1947,16 +1948,16 @@
         if (m.stateType === 'reached_dest') {
           const destEn = bus.stops[m.toIdx].name;
           const destKn = getStopKannadaName(destEn);
-          knParts.push(`ಈ ಬಸ್ ${boardKn} ನಿಂದ ${boardTimeKn} ಕ್ಕೆ ಹೊರಟು ಗಮ್ಯಸ್ಥಾನ ${destKn} ತಲುಪಿದೆ.`);
+          knParts.push(`à²ˆ à²¬à²¸à³ ${boardKn} à²¨à²¿à²‚à²¦ ${boardTimeKn} à²•à³à²•à³† à²¹à³Šà²°à²Ÿà³ à²—à²®à³à²¯à²¸à³à²¥à²¾à²¨ ${destKn} à²¤à²²à³à²ªà²¿à²¦à³†.`);
           enParts.push(`This bus departed ${boardEn} at ${boardTimeEn} and has arrived at destination ${destEn}.`);
         } else if (m.stateType === 'departed') {
-          knParts.push(`ಈ ಬಸ್ ${boardKn} ನಿಂದ ${boardTimeKn} ಕ್ಕೆ ಹೊರಟಿದೆ.`);
+          knParts.push(`à²ˆ à²¬à²¸à³ ${boardKn} à²¨à²¿à²‚à²¦ ${boardTimeKn} à²•à³à²•à³† à²¹à³Šà²°à²Ÿà²¿à²¦à³†.`);
           enParts.push(`This bus departed ${boardEn} at ${boardTimeEn}.`);
         } else if (m.stateType === 'at_board') {
-          knParts.push(`ಈ ಬಸ್ ಈಗ ${boardKn} ನಿಲ್ದಾಣದಲ್ಲಿದೆ.`);
+          knParts.push(`à²ˆ à²¬à²¸à³ à²ˆà²— ${boardKn} à²¨à²¿à²²à³à²¦à²¾à²£à²¦à²²à³à²²à²¿à²¦à³†.`);
           enParts.push(`This bus is currently at ${boardEn} station.`);
         } else {
-          knParts.push(`ಈ ಬಸ್ ${boardKn} ಗೆ ಸುಮಾರು ${boardTimeKn} ಕ್ಕೆ ತಲುಪುವ ನಿರೀಕ್ಷೆಯಿದೆ.`);
+          knParts.push(`à²ˆ à²¬à²¸à³ ${boardKn} à²—à³† à²¸à³à²®à²¾à²°à³ ${boardTimeKn} à²•à³à²•à³† à²¤à²²à³à²ªà³à²µ à²¨à²¿à²°à³€à²•à³à²·à³†à²¯à²¿à²¦à³†.`);
           enParts.push(`This bus is expected to arrive at ${boardEn} at ${boardTimeEn}.`);
         }
       }
@@ -1966,7 +1967,7 @@
         knParts.push(dPair.kn);
         enParts.push(dPair.en);
       } else if (aiBoard && aiBoard.statusLabel === 'High Delay Risk') {
-        knParts.push(`ಈ ಸಮಯದಲ್ಲಿ ವಿಳಂಬವಾಗುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು ಇದೆ.`);
+        knParts.push(`à²ˆ à²¸à²®à²¯à²¦à²²à³à²²à²¿ à²µà²¿à²³à²‚à²¬à²µà²¾à²—à³à²µ à²¸à²¾à²§à³à²¯à²¤à³† à²¹à³†à²šà³à²šà³ à²‡à²¦à³†.`);
         enParts.push(`There is a high delay risk on this route right now.`);
       }
 
@@ -2018,17 +2019,17 @@
 
       if (pos.stopIndex !== prev.stopIndex) {
         if (pos.stopIndex >= lastIdx || (hasUserStops && pos.stopIndex === m.toIdx)) {
-          knParts.push(`ಬಸ್ ${routeKn} ಈಗ ಗಮ್ಯಸ್ಥಾನ ${curKn} ತಲುಪಿದೆ.`);
+          knParts.push(`à²¬à²¸à³ ${routeKn} à²ˆà²— à²—à²®à³à²¯à²¸à³à²¥à²¾à²¨ ${curKn} à²¤à²²à³à²ªà²¿à²¦à³†.`);
           enParts.push(`Bus ${bus.routeNo} has arrived at destination ${curEn}.`);
         } else if (hasUserStops && pos.stopIndex === m.fromIdx) {
-          knParts.push(`ಬಸ್ ${routeKn} ಈಗ ನಿಮ್ಮ ನಿಲ್ದಾಣ ${curKn} ತಲುಪಿದೆ.`);
+          knParts.push(`à²¬à²¸à³ ${routeKn} à²ˆà²— à²¨à²¿à²®à³à²® à²¨à²¿à²²à³à²¦à²¾à²£ ${curKn} à²¤à²²à³à²ªà²¿à²¦à³†.`);
           enParts.push(`Bus ${bus.routeNo} has arrived at your stop ${curEn}.`);
         } else {
-          knParts.push(`ಬಸ್ ${routeKn} ಈಗ ${curKn} ನಿಲ್ದಾಣವನ್ನು ತಲುಪಿದೆ.`);
+          knParts.push(`à²¬à²¸à³ ${routeKn} à²ˆà²— ${curKn} à²¨à²¿à²²à³à²¦à²¾à²£à²µà²¨à³à²¨à³ à²¤à²²à³à²ªà²¿à²¦à³†.`);
           enParts.push(`Bus ${bus.routeNo} has arrived at ${curEn} station.`);
         }
       } else if (phase === 'departed' && prev.phase === 'at_station' && hasUserStops && pos.stopIndex === m.fromIdx) {
-        knParts.push(`ಬಸ್ ${routeKn} ಈಗ ${curKn} ನಿಂದ ಹೊರಟಿದೆ.`);
+        knParts.push(`à²¬à²¸à³ ${routeKn} à²ˆà²— ${curKn} à²¨à²¿à²‚à²¦ à²¹à³Šà²°à²Ÿà²¿à²¦à³†.`);
         enParts.push(`Bus ${bus.routeNo} has departed ${curEn}.`);
       }
 
@@ -2037,7 +2038,7 @@
           knParts.push(dPair.kn);
           enParts.push(dPair.en);
         } else {
-          knParts.push(`ಬಸ್ ${routeKn} ಈಗ ಸರಿಯಾದ ಸಮಯಕ್ಕೆ ಚಲಿಸುತ್ತಿದೆ.`);
+          knParts.push(`à²¬à²¸à³ ${routeKn} à²ˆà²— à²¸à²°à²¿à²¯à²¾à²¦ à²¸à²®à²¯à²•à³à²•à³† à²šà²²à²¿à²¸à³à²¤à³à²¤à²¿à²¦à³†.`);
           enParts.push(`Bus ${bus.routeNo} is now running on time.`);
         }
       }
@@ -2060,9 +2061,9 @@
       updateVoiceUI();
       if (!voiceEnabled) {
         document.getElementById('voiceBtn').classList.remove('speaking');
-        showToast(lang === 'kn' ? 'ಧ್ವನಿ ಆಫ್ ಆಗಿದೆ' : 'Voice turned OFF');
+        showToast(lang === 'kn' ? 'à²§à³à²µà²¨à²¿ à²†à²«à³ à²†à²—à²¿à²¦à³†' : 'Voice turned OFF');
       } else {
-        showToast(lang === 'kn' ? 'ಧ್ವನಿ ಆನ್ ಆಗಿದೆ' : 'Voice turned ON');
+        showToast(lang === 'kn' ? 'à²§à³à²µà²¨à²¿ à²†à²¨à³ à²†à²—à²¿à²¦à³†' : 'Voice turned ON');
         if (selectedBusId) reportSelectedBusVoice(true);
         else if (hasSearched && fromStop && toStop) announceSearchResults(true);
         else {
@@ -2191,7 +2192,7 @@
         return;
       }
 
-      const headHtml = `<div class="suggest-head"><span>${which === 'from' ? 'Select Boarding Stop' : 'Select Destination'}</span><button type="button" class="suggest-close" onclick="closeSuggestBox('${which}Suggest')">Done ×</button></div>`;
+      const headHtml = `<div class="suggest-head"><span>${which === 'from' ? 'Select Boarding Stop' : 'Select Destination'}</span><button type="button" class="suggest-close" onclick="closeSuggestBox('${which}Suggest')">Done Ã—</button></div>`;
       box.innerHTML = headHtml + scored.map(({ stop }) => {
         const cnt = buses.filter((b) => b.stops.some((x) => x.name.toLowerCase() === stop.name.toLowerCase())).length;
         const idx = q ? stop.name.toLowerCase().indexOf(q.toLowerCase()) : -1;
@@ -2241,7 +2242,7 @@
         return;
       }
 
-      const headHtml = `<div class="suggest-head"><span>${q ? `Matching Buses (${hits.length})` : 'Scroll or Tap a Bus'}</span><button type="button" class="suggest-close" onclick="closeSuggestBox('busNoSuggest')">Done ×</button></div>`;
+      const headHtml = `<div class="suggest-head"><span>${q ? `Matching Buses (${hits.length})` : 'Scroll or Tap a Bus'}</span><button type="button" class="suggest-close" onclick="closeSuggestBox('busNoSuggest')">Done Ã—</button></div>`;
       box.innerHTML = headHtml + hits.map(({ bus }) => {
         const pos = getEffectivePosition(bus);
         const curName = bus.stops[pos.stopIndex] ? bus.stops[pos.stopIndex].name : bus.from;
@@ -2252,10 +2253,10 @@
               <span class="busno-badge ${isDel ? 'delayed' : ''}">${escHtml(bus.routeNo)}</span>
               <div style="min-width:0;">
                 <div class="suggest-name mono" style="font-size:13.5px;">${escHtml(bus.busNumber)}</div>
-                <div class="suggest-area">${escHtml(bus.from)} → ${escHtml(bus.to)} • ${escHtml(curName)}</div>
+                <div class="suggest-area">${escHtml(bus.from)} â†’ ${escHtml(bus.to)} â€¢ ${escHtml(curName)}</div>
               </div>
             </div>
-            <span class="suggest-cnt">Open →</span>
+            <span class="suggest-cnt">Open â†’</span>
           </div>`;
       }).join('');
 
@@ -2284,11 +2285,11 @@
       if (box) box.classList.remove('open');
       if (!q) {
         if (inp) inp.focus();
-        return showToast(lang === 'kn' ? 'ದಯವಿಟ್ಟು ಬಸ್ ಅಥವಾ ರೂಟ್ ಸಂಖ್ಯೆ ಹುಡುಕಿ' : 'Search or select a bus from suggestions');
+        return showToast(lang === 'kn' ? 'à²¦à²¯à²µà²¿à²Ÿà³à²Ÿà³ à²¬à²¸à³ à²…à²¥à²µà²¾ à²°à³‚à²Ÿà³ à²¸à²‚à²–à³à²¯à³† à²¹à³à²¡à³à²•à²¿' : 'Search or select a bus from suggestions');
       }
       const hits = findBusesByNumber(buses, q, fromStop);
       if (!hits.length) {
-        return showToast(lang === 'kn' ? `"${q}" ಬಸ್ ಕಂಡುಬಂದಿಲ್ಲ` : `No matching bus found for "${q}"`);
+        return showToast(lang === 'kn' ? `"${q}" à²¬à²¸à³ à²•à²‚à²¡à³à²¬à²‚à²¦à²¿à²²à³à²²` : `No matching bus found for "${q}"`);
       }
       const best = hits[0].bus;
       if (inp) inp.value = '';
@@ -2388,7 +2389,7 @@
     function freshnessText(bus) {
       const secs = Math.max(0, Math.floor((Date.now() - (bus.lastUpdated || lastServerSync)) / 1000));
       const src = bus.source === 'passenger_crowd' ? 'Crowd Live' : 'Live GPS';
-      return secs < 15 ? `${src} • Now` : (secs < 60 ? `${src} • ${secs}s` : `${src} • ${Math.floor(secs / 60)}m`);
+      return secs < 15 ? `${src} â€¢ Now` : (secs < 60 ? `${src} â€¢ ${secs}s` : `${src} â€¢ ${Math.floor(secs / 60)}m`);
     }
 
     function renderBusList() {
@@ -2409,7 +2410,7 @@
           .map((b) => computeBusMetrics(b, b.stops[0].name, b.stops[b.stops.length - 1].name))
           .filter(Boolean);
         document.getElementById('resultsCount').textContent = lang === 'kn'
-          ? `ಮಂಗಳೂರು ಲೈವ್ ಬಸ್‌ಗಳು (${allMatches.length})`
+          ? `à²®à²‚à²—à²³à³‚à²°à³ à²²à³ˆà²µà³ à²¬à²¸à³â€Œà²—à²³à³ (${allMatches.length})`
           : `All Mangaluru Live Buses (${allMatches.length})`;
         document.getElementById('resultsSub').textContent = t.tapHint;
         const allHtml = allMatches.map((m) => {
@@ -2419,13 +2420,13 @@
           const curTime = m.stopEtas[m.pos.stopIndex].etaClock;
           const svcLoc = m.svcInfo || getBusServiceInfo(b, Date.now());
           const loc = svcLoc.isOffHours
-            ? `🌙 ${svcLoc.labelEn}`
+            ? `ðŸŒ™ ${svcLoc.labelEn}`
             : (svcLoc.isNotRunning
-              ? `🚫 Service Suspended Today (${svcLoc.reason})`
+              ? `ðŸš« Service Suspended Today (${svcLoc.reason})`
               : (svcLoc.isNotMoving
-                ? `⏸ Not Moving • ${curName} (${curTime})`
+                ? `â¸ Not Moving â€¢ ${curName} (${curTime})`
                 : (m.pos.segmentProgress > 0.12 && m.pos.stopIndex < b.stops.length - 1
-                  ? `Departed ${curName} (${curTime}) → ${nextName}`
+                  ? `Departed ${curName} (${curTime}) â†’ ${nextName}`
                   : `At ${curName} (${curTime})`)));
           const svc = m.svcInfo || getBusServiceInfo(b, Date.now());
           const isOffHrs = Boolean(svc.isOffHours);
@@ -2433,9 +2434,9 @@
           const isDel = !isNotRun && (b.delayReason === 'Bus Breakdown' || (b.delayMins || 0) >= 30);
           const isSched = !isNotRun && !b.tripActive && b.status === 'scheduled';
           const statusBig = isOffHrs
-            ? `<div class="eta-big left">${escHtml(lang === 'kn' ? 'ಸೇವೆ ಮುಗಿದಿದೆ' : 'Off-Hours')}</div>`
+            ? `<div class="eta-big left">${escHtml(lang === 'kn' ? 'à²¸à³‡à²µà³† à²®à³à²—à²¿à²¦à²¿à²¦à³†' : 'Off-Hours')}</div>`
             : (isNotRun
-              ? `<div class="eta-big notrun">${escHtml(lang === 'kn' ? 'ಸಂಚಾರ ಇಲ್ಲ' : 'Not Going Today')}</div>`
+              ? `<div class="eta-big notrun">${escHtml(lang === 'kn' ? 'à²¸à²‚à²šà²¾à²° à²‡à²²à³à²²' : 'Not Going Today')}</div>`
               : (isDel
                 ? `<div class="eta-big late">+${b.delayMins}m Late</div>`
                 : (isSched
@@ -2444,18 +2445,18 @@
                     ? `<div class="eta-big notmove">Halted</div>`
                     : `<div class="eta-big">Live</div>`))));
           const statusSub = isOffHrs
-            ? `<div class="eta-small">${escHtml(b.serviceHoursLabel || (svc.serviceHours ? svc.serviceHours.label : '6:00 AM – 8:30 PM'))}</div>`
+            ? `<div class="eta-small">${escHtml(b.serviceHoursLabel || (svc.serviceHours ? svc.serviceHours.label : '6:00 AM â€“ 8:30 PM'))}</div>`
             : (isNotRun
               ? `<div class="eta-small">${escHtml(svc.reason || 'Not Scheduled Today')}</div>`
-              : `<div class="eta-small">${b.stops.length} stops • ${b.stops[b.stops.length - 1].km.toFixed(0)} km</div>`);
+              : `<div class="eta-small">${b.stops.length} stops â€¢ ${b.stops[b.stops.length - 1].km.toFixed(0)} km</div>`);
           const alertStrip = isOffHrs
-            ? `<div class="alert-strip muted"><strong>🌙 ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(svc.reason)}</div>`
+            ? `<div class="alert-strip muted"><strong>ðŸŒ™ ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(svc.reason)}</div>`
             : (isNotRun
-              ? `<div class="alert-strip notrun"><strong>🚫 ${escHtml(lang === 'kn' ? svc.labelKn : 'Not Going Today')} (${escHtml(svc.reason)}):</strong> ${escHtml(b.delayNote || 'This bus is not scheduled to run today.')}</div>`
+              ? `<div class="alert-strip notrun"><strong>ðŸš« ${escHtml(lang === 'kn' ? svc.labelKn : 'Not Going Today')} (${escHtml(svc.reason)}):</strong> ${escHtml(b.delayNote || 'This bus is not scheduled to run today.')}</div>`
             : (isSched
-              ? `<div class="alert-strip amber"><strong>⏸ ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(svc.reason)} — tap to inspect or use Passenger Co-Pilot if you are on board.</div>`
+              ? `<div class="alert-strip amber"><strong>â¸ ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(svc.reason)} â€” tap to inspect or use Passenger Co-Pilot if you are on board.</div>`
               : (svc.isNotMoving
-                ? `<div class="alert-strip ${isDel ? 'red' : 'amber'}"><strong>⏸ ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(b.delayNote || svc.reason)}</div>`
+                ? `<div class="alert-strip ${isDel ? 'red' : 'amber'}"><strong>â¸ ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(b.delayNote || svc.reason)}</div>`
                 : (b.delayMins > 0
                   ? `<div class="alert-strip ${isDel ? 'red' : 'amber'}"><strong>${escHtml(b.delayReason || 'Delay')}:</strong> ${escHtml(b.delayNote || `+${b.delayMins} min delay`)}</div>`
                   : ''))));
@@ -2468,14 +2469,14 @@
                   <div class="route-no">${escHtml(b.routeNo)}</div>
                   <div>
                     <div class="bus-reg">${escHtml(b.busNumber)}${b.isExpress ? ' <span class="tag crowd-gps" style="font-size:9.5px;padding:2px 6px;margin-left:4px;">EXPRESS</span>' : ''}</div>
-                    <div class="bus-meta">${escHtml(b.from)} → ${escHtml(b.to)} • ${escHtml(b.crewRole)}: ${escHtml(b.crewName)}</div>
+                    <div class="bus-meta">${escHtml(b.from)} â†’ ${escHtml(b.to)} â€¢ ${escHtml(b.crewRole)}: ${escHtml(b.crewName)}</div>
                   </div>
                 </div>
                 <div class="eta-box">${statusBig}${statusSub}</div>
               </div>
               <div class="card-prog-wrap"><div class="card-prog-fill" style="width:${Math.max(4, Math.min(100, Math.round(((m.pos.stopIndex + m.pos.segmentProgress) / Math.max(1, b.stops.length - 1)) * 100)))}%;"></div></div>
               <div class="bus-mid">
-                <span style="color:#e2e8f0;font-weight:600;">${/^[🚫⏸🌙]/.test(loc) ? '' : '📍 '}${escHtml(loc)}</span>
+                <span style="color:#e2e8f0;font-weight:600;">${/^[ðŸš«â¸ðŸŒ™]/.test(loc) ? '' : 'ðŸ“ '}${escHtml(loc)}</span>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <span class="tag ${crowdTagClass(b.crowd)}">${escHtml(b.crowd)}</span>
                   <span class="tag ${fCls}">${escHtml(fTxt)}</span>
@@ -2489,8 +2490,8 @@
       }
       if (!hasSearched || !fromStop || !toStop) {
         document.getElementById('resultsCount').textContent = t.idleTitle;
-        document.getElementById('resultsSub').textContent = `${buses.length} Mangaluru routes ready • ${t.idleSub}`;
-        setSafeHtml(container, `<div class="empty-state"><strong style="color:#f8fafc;font-size:15.5px;display:block;margin-bottom:6px;">${escHtml(t.idleTitle)}</strong><p style="font-size:13px;line-height:1.58;max-width:440px;margin:0 auto 16px;">${t.idleBody}</p><button type="button" class="mini-act" style="border-color:rgba(34,211,238,0.45);color:#a5f3fc;padding:10px 18px;" onclick="showAllLiveBuses()">Browse All ${buses.length} Live Buses →</button></div>`);
+        document.getElementById('resultsSub').textContent = `${buses.length} Mangaluru routes ready â€¢ ${t.idleSub}`;
+        setSafeHtml(container, `<div class="empty-state"><strong style="color:#f8fafc;font-size:15.5px;display:block;margin-bottom:6px;">${escHtml(t.idleTitle)}</strong><p style="font-size:13px;line-height:1.58;max-width:440px;margin:0 auto 16px;">${t.idleBody}</p><button type="button" class="mini-act" style="border-color:rgba(34,211,238,0.45);color:#a5f3fc;padding:10px 18px;" onclick="showAllLiveBuses()">Browse All ${buses.length} Live Buses â†’</button></div>`);
         return;
       }
 
@@ -2499,7 +2500,7 @@
       matches.sort((a, b) => (rank[a.stateType] - rank[b.stateType]) || (a.etaMins - b.etaMins));
 
       document.getElementById('resultsCount').textContent = t.busesFound(matches.length);
-      document.getElementById('resultsSub').textContent = `${fromStop} → ${toStop} • ${t.tapHint}`;
+      document.getElementById('resultsSub').textContent = `${fromStop} â†’ ${toStop} â€¢ ${t.tapHint}`;
 
       if (!matches.length) {
         setSafeHtml(container, `<div class="empty-state"><strong>No direct buses between "${escHtml(fromStop)}" and "${escHtml(toStop)}"</strong><p style="margin-top:8px;font-size:13px;">Try searching a Mangaluru, Puttur, Moodbidri, or Karkala route.</p></div>`);
@@ -2517,13 +2518,13 @@
         const destTime = m.stopEtas[m.toIdx].etaClock;
         const svcCard = m.svcInfo || getBusServiceInfo(b, Date.now());
         const loc = svcCard.isOffHours
-          ? `🌙 ${svcCard.labelEn}`
+          ? `ðŸŒ™ ${svcCard.labelEn}`
           : (svcCard.isNotRunning
-            ? `🚫 Service Suspended Today (${svcCard.reason})`
+            ? `ðŸš« Service Suspended Today (${svcCard.reason})`
             : (svcCard.isNotMoving
-              ? `⏸ Not Moving • ${curName} (${curTime})`
+              ? `â¸ Not Moving â€¢ ${curName} (${curTime})`
               : (m.pos.segmentProgress > 0.12 && m.pos.stopIndex < b.stops.length - 1
-                ? `Departed ${curName} (${curTime}) → ${nextName}`
+                ? `Departed ${curName} (${curTime}) â†’ ${nextName}`
                 : `At ${curName} (${curTime})`)));
 
         let etaHtml = '', cardCls = 'bus-card', alertHtml = '';
@@ -2535,47 +2536,47 @@
               ? `Next bus Route ${nextUp.bus.routeNo} is at ${fromStop} now!`
               : `Next bus: Route ${nextUp.bus.routeNo} arriving in ${nextUp.etaMins} min.`)
             : '';
-          alertHtml = `<div class="alert-strip muted">Departed ${escHtml(fromStop)} at ${escHtml(boardTime)} • Arrived at destination ${escHtml(toStop)} (${escHtml(destTime)}). ${escHtml(nxtTxt)}</div>`;
+          alertHtml = `<div class="alert-strip muted">Departed ${escHtml(fromStop)} at ${escHtml(boardTime)} â€¢ Arrived at destination ${escHtml(toStop)} (${escHtml(destTime)}). ${escHtml(nxtTxt)}</div>`;
         } else if (m.stateType === 'departed') {
           cardCls += ' departed';
-          etaHtml = `<div class="eta-big left">${escHtml(t.busLeft)}</div><div class="eta-small">Departed ${escHtml(boardTime)} • ${escHtml(t.leftAgo(m.leftMinsAgo))}</div>`;
+          etaHtml = `<div class="eta-big left">${escHtml(t.busLeft)}</div><div class="eta-small">Departed ${escHtml(boardTime)} â€¢ ${escHtml(t.leftAgo(m.leftMinsAgo))}</div>`;
           if (nextUp) {
             const nxt = nextUp.stateType === 'delayed'
-              ? `Next bus ${nextUp.bus.routeNo} (${nextUp.bus.busNumber}) is ${(nextUp.bus.delayMins / 60).toFixed(1)} hrs late — ${nextUp.bus.delayReason}`
+              ? `Next bus ${nextUp.bus.routeNo} (${nextUp.bus.busNumber}) is ${(nextUp.bus.delayMins / 60).toFixed(1)} hrs late â€” ${nextUp.bus.delayReason}`
               : (nextUp.stateType === 'at_board'
                 ? `Next bus: Route ${nextUp.bus.routeNo} is at ${fromStop} now!`
                 : `Next bus: Route ${nextUp.bus.routeNo} (${nextUp.bus.busNumber}) arriving in ${nextUp.etaMins} min`);
             alertHtml = `<div class="alert-strip muted">Departed ${escHtml(fromStop)} at ${escHtml(boardTime)}. ${escHtml(nxt)}</div>`;
           }
         } else if (m.stateType === 'at_board') {
-          etaHtml = `<div class="eta-big" style="color:#2dd4bf;">${escHtml(t.reachedNow)}</div><div class="eta-small">At ${escHtml(fromStop)} • ${escHtml(boardTime)}</div>`;
-          alertHtml = `<div class="alert-strip info">Bus is currently at <strong>${escHtml(fromStop)}</strong> • Destination ${escHtml(toStop)} ~${escHtml(destTime)}</div>`;
+          etaHtml = `<div class="eta-big" style="color:#2dd4bf;">${escHtml(t.reachedNow)}</div><div class="eta-small">At ${escHtml(fromStop)} â€¢ ${escHtml(boardTime)}</div>`;
+          alertHtml = `<div class="alert-strip info">Bus is currently at <strong>${escHtml(fromStop)}</strong> â€¢ Destination ${escHtml(toStop)} ~${escHtml(destTime)}</div>`;
         } else if (m.stateType === 'delayed') {
           cardCls += ' delayed-card';
           const hr = b.delayMins >= 60 ? `${(b.delayMins / 60).toFixed(b.delayMins % 60 === 0 ? 0 : 1)} hrs late` : `+${b.delayMins} min late`;
           etaHtml = `<div class="eta-big late">${escHtml(hr)}</div><div class="eta-small">ETA ${escHtml(m.stopEtas[m.fromIdx].etaClock)}</div>`;
-          alertHtml = `<div class="alert-strip red"><strong>${escHtml(b.delayReason === 'Bus Breakdown' ? '⏸ Stopped — Bus Breakdown' : (b.delayReason || 'Delay'))}:</strong> ${escHtml(b.delayNote || 'Running behind schedule')}</div>`;
+          alertHtml = `<div class="alert-strip red"><strong>${escHtml(b.delayReason === 'Bus Breakdown' ? 'â¸ Stopped â€” Bus Breakdown' : (b.delayReason || 'Delay'))}:</strong> ${escHtml(b.delayNote || 'Running behind schedule')}</div>`;
         } else if (m.stateType === 'not_running') {
           const svc = m.svcInfo || getBusServiceInfo(b, Date.now());
           if (svc.isOffHours) {
             cardCls += ' departed';
-            etaHtml = `<div class="eta-big left">${escHtml(lang === 'kn' ? 'ಸೇವೆ ಮುಗಿದಿದೆ' : 'Off-Hours')}</div><div class="eta-small">${escHtml(b.serviceHoursLabel || '')}</div>`;
-            alertHtml = `<div class="alert-strip muted"><strong>🌙 ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(svc.reason)}</div>`;
+            etaHtml = `<div class="eta-big left">${escHtml(lang === 'kn' ? 'à²¸à³‡à²µà³† à²®à³à²—à²¿à²¦à²¿à²¦à³†' : 'Off-Hours')}</div><div class="eta-small">${escHtml(b.serviceHoursLabel || '')}</div>`;
+            alertHtml = `<div class="alert-strip muted"><strong>ðŸŒ™ ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(svc.reason)}</div>`;
           } else {
             cardCls += ' not-running-card';
-            etaHtml = `<div class="eta-big notrun">${escHtml(lang === 'kn' ? 'ಸಂಚಾರ ಇಲ್ಲ' : 'Not Going Today')}</div><div class="eta-small">${escHtml(svc.reason)}</div>`;
+            etaHtml = `<div class="eta-big notrun">${escHtml(lang === 'kn' ? 'à²¸à²‚à²šà²¾à²° à²‡à²²à³à²²' : 'Not Going Today')}</div><div class="eta-small">${escHtml(svc.reason)}</div>`;
             const nxtRun = nextUp && nextUp.bus.id !== b.id
               ? ` Next active bus: Route ${nextUp.bus.routeNo} (${nextUp.stateType === 'at_board' ? `at ${fromStop} now` : `~${nextUp.etaMins} min`}).`
               : '';
-            alertHtml = `<div class="alert-strip notrun"><strong>🚫 ${escHtml(lang === 'kn' ? svc.labelKn : 'Not Scheduled / Not Going Today')}:</strong> ${escHtml(b.delayNote || svc.reason)}.${escHtml(nxtRun)}</div>`;
+            alertHtml = `<div class="alert-strip notrun"><strong>ðŸš« ${escHtml(lang === 'kn' ? svc.labelKn : 'Not Scheduled / Not Going Today')}:</strong> ${escHtml(b.delayNote || svc.reason)}.${escHtml(nxtRun)}</div>`;
           }
         } else if (m.stateType === 'scheduled') {
           const svc = m.svcInfo || getBusServiceInfo(b, Date.now());
           etaHtml = `<div class="eta-big notmove">${escHtml(svc.overdueMins >= 1 ? `Not Moving (${svc.overdueMins}m late)` : `In ${m.etaMins} min`)}</div><div class="eta-small">Sch ${escHtml(b.stops[m.fromIdx].schedTime)}</div>`;
-          alertHtml = `<div class="alert-strip amber"><strong>⏸ ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(svc.reason)} — tap this bus to see details or launch Passenger Co-Pilot if on board.</div>`;
+          alertHtml = `<div class="alert-strip amber"><strong>â¸ ${escHtml(lang === 'kn' ? svc.labelKn : svc.labelEn)}:</strong> ${escHtml(svc.reason)} â€” tap this bus to see details or launch Passenger Co-Pilot if on board.</div>`;
         } else {
-          etaHtml = `<div class="eta-big">${escHtml(t.arrivingIn(m.etaMins))}</div><div class="eta-small">${escHtml(t.stopsAway(m.stopsAway))} • ${escHtml(m.stopEtas[m.fromIdx].etaClock)}</div>`;
-          if (b.delayMins > 0) alertHtml = `<div class="alert-strip amber">+${b.delayMins} min delay (${escHtml(b.delayReason || 'Traffic')})${b.delayNote ? ' — ' + escHtml(b.delayNote) : ''}</div>`;
+          etaHtml = `<div class="eta-big">${escHtml(t.arrivingIn(m.etaMins))}</div><div class="eta-small">${escHtml(t.stopsAway(m.stopsAway))} â€¢ ${escHtml(m.stopEtas[m.fromIdx].etaClock)}</div>`;
+          if (b.delayMins > 0) alertHtml = `<div class="alert-strip amber">+${b.delayMins} min delay (${escHtml(b.delayReason || 'Traffic')})${b.delayNote ? ' â€” ' + escHtml(b.delayNote) : ''}</div>`;
         }
 
         const fCls = svcCard.isNotRunning ? 'crowd-high' : (svcCard.isNotMoving ? 'est' : (b.source === 'passenger_crowd' ? 'crowd-gps' : 'live'));
@@ -2586,15 +2587,15 @@
               <div class="route-pill">
                 <div class="route-no">${escHtml(b.routeNo)}</div>
                 <div>
-                  <div class="bus-reg">${escHtml(b.busNumber)}${b.isExpress ? ' <span class="tag crowd-gps" style="font-size:9.5px;padding:2px 6px;margin-left:4px;">EXPRESS</span>' : ''} <span class="tag crowd-low" style="font-size:10px;padding:2px 7px;margin-left:4px;">Est. ₹${window.WIMBData.estimateFareRs(Math.abs((b.stops[m.toIdx].km||0) - (b.stops[m.fromIdx].km||0)))}</span></div>
-                  <div class="bus-meta">${escHtml(b.from)} → ${escHtml(b.to)} • ${escHtml(fromStop)} → ${escHtml(toStop)} (${Math.abs((b.stops[m.toIdx].km||0) - (b.stops[m.fromIdx].km||0)).toFixed(1)} km)</div>
+                  <div class="bus-reg">${escHtml(b.busNumber)}${b.isExpress ? ' <span class="tag crowd-gps" style="font-size:9.5px;padding:2px 6px;margin-left:4px;">EXPRESS</span>' : ''} <span class="tag crowd-low" style="font-size:10px;padding:2px 7px;margin-left:4px;">Est. â‚¹${window.WIMBData.estimateFareRs(Math.abs((b.stops[m.toIdx].km||0) - (b.stops[m.fromIdx].km||0)))}</span></div>
+                  <div class="bus-meta">${escHtml(b.from)} â†’ ${escHtml(b.to)} â€¢ ${escHtml(fromStop)} â†’ ${escHtml(toStop)} (${Math.abs((b.stops[m.toIdx].km||0) - (b.stops[m.fromIdx].km||0)).toFixed(1)} km)</div>
                 </div>
               </div>
               <div class="eta-box">${etaHtml}</div>
             </div>
             <div class="card-prog-wrap"><div class="card-prog-fill" style="width:${Math.max(4, Math.min(100, Math.round(((m.pos.stopIndex + m.pos.segmentProgress) / Math.max(1, b.stops.length - 1)) * 100)))}%;"></div></div>
             <div class="bus-mid">
-              <span style="color:#e2e8f0;font-weight:600;">${/^[🚫⏸🌙]/.test(loc) ? '' : '📍 '}${escHtml(loc)}</span>
+              <span style="color:#e2e8f0;font-weight:600;">${/^[ðŸš«â¸ðŸŒ™]/.test(loc) ? '' : 'ðŸ“ '}${escHtml(loc)}</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <span class="tag ${crowdTagClass(b.crowd)}">${escHtml(b.crowd)}</span>
                 <span class="tag ${fCls}">${escHtml(fLabel)}</span>
@@ -2680,7 +2681,7 @@
         if (leafletUserMarker) leafletUserMarker.setLatLng(ll);
         else leafletUserMarker = L.circleMarker(ll, { radius: 8, color: '#ffffff', weight: 2.5, fillColor: '#3b82f6', fillOpacity: 1 }).addTo(leafletMap).bindPopup('You are here');
         leafletMap.setView(ll, 14);
-        showToast('Centered on your live GPS location ◎');
+        showToast('Centered on your live GPS location â—Ž');
       }, () => showToast('Allow Location permission to see your blue GPS dot'));
     };
 
@@ -2690,7 +2691,7 @@
     window.toggleVectorMapMode = function() {
       useVectorMapMode = !useVectorMapMode;
       renderRealMap(true);
-      showToast(useVectorMapMode ? 'Switched to Offline Vector Map ✓' : 'Switched to Street Map ✓');
+      showToast(useVectorMapMode ? 'Switched to Offline Vector Map âœ“' : 'Switched to Street Map âœ“');
     };
 
     function buildSvgCorridorFallback(bus, pos, pts) {
@@ -2765,7 +2766,7 @@
         </g>
       </svg>
       <div style="position:absolute;top:10px;left:12px;background:${cardBg};color:${txtCol};padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;">
-        Vector Corridor • Offline-Ready
+        Vector Corridor â€¢ Offline-Ready
       </div>
     </div>
   `;
@@ -2785,7 +2786,7 @@
 
       if (useVectorMapMode || typeof L === 'undefined' || !navigator.onLine || pts.length < 2) {
         if (leafletMap) { try { leafletMap.remove(); } catch (_) {} leafletMap = null; leafletTileLayer = null; leafletRouteLayer = null; leafletBusMarker = null; }
-        if (statusEl) statusEl.textContent = `🗺️ Mangaluru Vector Map • Live at ${bus.stops[pos.stopIndex].name}`;
+        if (statusEl) statusEl.textContent = `ðŸ—ºï¸ Mangaluru Vector Map â€¢ Live at ${bus.stops[pos.stopIndex].name}`;
         mapEl.innerHTML = buildSvgCorridorFallback(bus, pos, pts);
         return;
       }
@@ -2857,14 +2858,14 @@
         const bLng = pts[cIdx].lng + (pts[nIdx].lng - pts[cIdx].lng) * (pos.segmentProgress || 0);
         const busIcon = L.divIcon({
           className: 'namma-bus-pin',
-          html: `<div style="background:#2563eb;color:#fff;font-weight:800;font-size:11px;padding:4px 8px;border-radius:99px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.6);white-space:nowrap;">🚌 ${escHtml(bus.routeNo)}</div>`,
+          html: `<div style="background:#2563eb;color:#fff;font-weight:800;font-size:11px;padding:4px 8px;border-radius:99px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.6);white-space:nowrap;">ðŸšŒ ${escHtml(bus.routeNo)}</div>`,
           iconSize: [54, 26],
           iconAnchor: [27, 13]
         });
         if (leafletBusMarker) leafletBusMarker.setLatLng([bLat, bLng]).setIcon(busIcon);
         else leafletBusMarker = L.marker([bLat, bLng], { icon: busIcon }).addTo(leafletMap);
 
-        if (statusEl) statusEl.textContent = `🗺️ Live at ${bus.stops[pos.stopIndex].name} • ${bus.from} → ${bus.to}`;
+        if (statusEl) statusEl.textContent = `ðŸ—ºï¸ Live at ${bus.stops[pos.stopIndex].name} â€¢ ${bus.from} â†’ ${bus.to}`;
         const needFit = !leafletMap._fittedBus || leafletMap._fittedBus !== bus.id;
         leafletMap._fittedBus = bus.id;
         setTimeout(() => {
@@ -2875,7 +2876,7 @@
         }, 160);
       } catch (_) {
         useVectorMapMode = true;
-        if (statusEl) statusEl.textContent = `🗺️ Mangaluru Vector Map • ${bus.from} → ${bus.to}`;
+        if (statusEl) statusEl.textContent = `ðŸ—ºï¸ Mangaluru Vector Map â€¢ ${bus.from} â†’ ${bus.to}`;
         mapEl.innerHTML = buildSvgCorridorFallback(bus, pos, pts);
       }
     }
@@ -2914,13 +2915,13 @@
       const svcNow = getBusServiceInfo(bus, Date.now());
       freshEl.className = 'tag ' + (svcNow.isNotRunning ? 'crowd-high' : (svcNow.isNotMoving ? 'crowd-mid' : (bus.source === 'passenger_crowd' ? 'crowd-gps' : 'live')));
       freshEl.textContent = svcNow.isOffHours
-        ? (lang === 'kn' ? 'ಸೇವೆ ಮುಗಿದಿದೆ' : 'Off-Hours')
+        ? (lang === 'kn' ? 'à²¸à³‡à²µà³† à²®à³à²—à²¿à²¦à²¿à²¦à³†' : 'Off-Hours')
         : (svcNow.isNotRunning
-          ? (lang === 'kn' ? 'ಸಂಚಾರ ಇಲ್ಲ' : 'Not Going Today')
+          ? (lang === 'kn' ? 'à²¸à²‚à²šà²¾à²° à²‡à²²à³à²²' : 'Not Going Today')
         : (svcNow.isNotMoving
-          ? (lang === 'kn' ? 'ಚಲಿಸುತ್ತಿಲ್ಲ' : 'Not Moving')
+          ? (lang === 'kn' ? 'à²šà²²à²¿à²¸à³à²¤à³à²¤à²¿à²²à³à²²' : 'Not Moving')
           : (bus.source === 'passenger_crowd' && !isBackendFallback()
-            ? `Crowd Live • ${Math.max(1, bus.passengerBeacons || 1)} on board`
+            ? `Crowd Live â€¢ ${Math.max(1, bus.passengerBeacons || 1)} on board`
             : freshnessText(bus))));
 
       let waitCls = 'waiting-box', waitMain = '', waitSub = '', jumpHtml = '';
@@ -2936,75 +2937,75 @@
         const inMove = pos.stopIndex < bus.stops.length - 1 && pos.segmentProgress > 0.12;
         if (svcNow.isOffHours) {
           waitCls += ' passed';
-          waitMain = lang === 'kn' ? `🌙 ${svcNow.labelKn}` : `🌙 ${svcNow.labelEn}`;
+          waitMain = lang === 'kn' ? `ðŸŒ™ ${svcNow.labelKn}` : `ðŸŒ™ ${svcNow.labelEn}`;
           waitSub = svcNow.reason;
         } else if (svcNow.isNotRunning) {
           waitCls += ' notrun';
-          waitMain = lang === 'kn' ? `🚫 ಇಂದು ಬಸ್ ಸಂಚಾರ ಇಲ್ಲ (${svcNow.reason})` : `🚫 Bus Not Going Today — ${svcNow.reason}`;
-          waitSub = bNoteOrDefault(bus, `Not scheduled to operate today on ${bus.from} → ${bus.to}.`);
+          waitMain = lang === 'kn' ? `ðŸš« à²‡à²‚à²¦à³ à²¬à²¸à³ à²¸à²‚à²šà²¾à²° à²‡à²²à³à²² (${svcNow.reason})` : `ðŸš« Bus Not Going Today â€” ${svcNow.reason}`;
+          waitSub = bNoteOrDefault(bus, `Not scheduled to operate today on ${bus.from} â†’ ${bus.to}.`);
           const altNr = buses.find((b) => b.id !== bus.id && !getBusServiceInfo(b).isNotRunning && b.from.toLowerCase() === bus.from.toLowerCase() && b.to.toLowerCase() === bus.to.toLowerCase());
-          if (altNr) jumpHtml = `<button class="next-jump-btn" onclick="openDetail('${escHtml(altNr.id)}')">Take Route ${escHtml(altNr.routeNo)} →</button>`;
+          if (altNr) jumpHtml = `<button class="next-jump-btn" onclick="openDetail('${escHtml(altNr.id)}')">Take Route ${escHtml(altNr.routeNo)} â†’</button>`;
         } else if (!bus.tripActive && bus.status === 'scheduled') {
           waitCls += ' notmove';
           waitMain = svcNow.overdueMins >= 1
-            ? `⏸ Scheduled Today — Not Moving (${svcNow.overdueMins}m overdue)`
-            : `⏸ Scheduled from ${bus.from} (${bus.stops[0].schedTime}) — Not Moving Yet`;
-          waitSub = `${svcNow.reason} • Destination: ${bus.to} • Tap Passenger Co-Pilot below if you are inside.`;
+            ? `â¸ Scheduled Today â€” Not Moving (${svcNow.overdueMins}m overdue)`
+            : `â¸ Scheduled from ${bus.from} (${bus.stops[0].schedTime}) â€” Not Moving Yet`;
+          waitSub = `${svcNow.reason} â€¢ Destination: ${bus.to} â€¢ Tap Passenger Co-Pilot below if you are inside.`;
         } else if (bus.delayReason === 'Bus Breakdown' || (bus.delayMins || 0) >= 30) {
           waitCls += ' delayed';
-          waitMain = `Delayed +${bus.delayMins} min — ${bus.delayReason || 'Delay'}`;
-          waitSub = `${bus.delayNote || 'Updated live'} • Departed ${cStop} → Destination ${bus.to} (~${dClock})`;
+          waitMain = `Delayed +${bus.delayMins} min â€” ${bus.delayReason || 'Delay'}`;
+          waitSub = `${bus.delayNote || 'Updated live'} â€¢ Departed ${cStop} â†’ Destination ${bus.to} (~${dClock})`;
         } else if (pos.stopIndex >= bus.stops.length - 1) {
           waitCls += ' reached';
           waitMain = `Arrived at Destination: ${cStop} (${cClock})`;
-          waitSub = `${bus.from} → ${bus.to} trip completed`;
+          waitSub = `${bus.from} â†’ ${bus.to} trip completed`;
         } else {
-          waitMain = inMove ? `Departed ${cStop} → ${nxtStop.name}` : `At ${cStop} Station (${cClock})`;
-          waitSub = `Destination: ${bus.to} • Expected ~${dClock}${bus.delayMins > 0 ? ` (+${bus.delayMins}m delay)` : ' • On Time'}`;
+          waitMain = inMove ? `Departed ${cStop} â†’ ${nxtStop.name}` : `At ${cStop} Station (${cClock})`;
+          waitSub = `Destination: ${bus.to} â€¢ Expected ~${dClock}${bus.delayMins > 0 ? ` (+${bus.delayMins}m delay)` : ' â€¢ On Time'}`;
         }
       } else if (m.stateType === 'reached_dest') {
         waitCls += ' passed';
         waitMain = `Arrived at Destination: ${dStop} (${dClock})`;
-        waitSub = `Departed ${bStop} at ${bClock} • Journey completed`;
+        waitSub = `Departed ${bStop} at ${bClock} â€¢ Journey completed`;
         const alt = buses.map((b) => computeBusMetrics(b, fromStop, toStop)).filter((x) => x && x.stateType !== 'departed' && x.stateType !== 'reached_dest').sort((a, b) => a.etaMins - b.etaMins)[0];
-        if (alt) jumpHtml = `<button class="next-jump-btn" onclick="openDetail('${escHtml(alt.bus.id)}')">Next Bus (${escHtml(alt.bus.routeNo)}) →</button>`;
+        if (alt) jumpHtml = `<button class="next-jump-btn" onclick="openDetail('${escHtml(alt.bus.id)}')">Next Bus (${escHtml(alt.bus.routeNo)}) â†’</button>`;
       } else if (m.stateType === 'departed') {
         waitCls += ' passed';
         waitMain = `Departed ${bStop} (${bClock})`;
-        waitSub = `${t.leftAgo(m.leftMinsAgo)} • Departed ${cStop} (${cClock}) • Destination ${dStop} ~${dClock}`;
+        waitSub = `${t.leftAgo(m.leftMinsAgo)} â€¢ Departed ${cStop} (${cClock}) â€¢ Destination ${dStop} ~${dClock}`;
         const alt = buses.map((b) => computeBusMetrics(b, fromStop, toStop)).filter((x) => x && x.stateType !== 'departed' && x.stateType !== 'reached_dest').sort((a, b) => a.etaMins - b.etaMins)[0];
-        if (alt) jumpHtml = `<button class="next-jump-btn" onclick="openDetail('${escHtml(alt.bus.id)}')">Next Bus (${escHtml(alt.bus.routeNo)}) →</button>`;
+        if (alt) jumpHtml = `<button class="next-jump-btn" onclick="openDetail('${escHtml(alt.bus.id)}')">Next Bus (${escHtml(alt.bus.routeNo)}) â†’</button>`;
       } else if (m.stateType === 'at_board') {
         waitCls += ' reached';
         waitMain = `At Your Stop: ${bStop} (${bClock})`;
-        waitSub = `Bus is at ${bStop} station • Destination ${dStop} ~${dClock} (${m.journeyMins}m ride)`;
+        waitSub = `Bus is at ${bStop} station â€¢ Destination ${dStop} ~${dClock} (${m.journeyMins}m ride)`;
       } else if (m.stateType === 'delayed') {
         waitCls += ' delayed';
-        waitMain = `Delayed +${bus.delayMins} min — ${bus.delayReason || 'Delay'}`;
-        waitSub = `${bus.delayNote || 'Updated live'} • Expected at ${bStop}: ${m.stopEtas[m.fromIdx].etaClock}`;
+        waitMain = `Delayed +${bus.delayMins} min â€” ${bus.delayReason || 'Delay'}`;
+        waitSub = `${bus.delayNote || 'Updated live'} â€¢ Expected at ${bStop}: ${m.stopEtas[m.fromIdx].etaClock}`;
       } else if (m.stateType === 'not_running' && svcNow.isOffHours) {
         waitCls += ' passed';
-        waitMain = lang === 'kn' ? `🌙 ${svcNow.labelKn}` : `🌙 ${svcNow.labelEn}`;
+        waitMain = lang === 'kn' ? `ðŸŒ™ ${svcNow.labelKn}` : `ðŸŒ™ ${svcNow.labelEn}`;
         waitSub = svcNow.reason;
       } else if (m.stateType === 'not_running') {
         waitCls += ' notrun';
-        waitMain = lang === 'kn' ? `🚫 ಇಂದು ಬಸ್ ಸಂಚಾರ ಇಲ್ಲ` : `🚫 Not Going Today — ${svcNow.reason}`;
-        waitSub = bNoteOrDefault(bus, `This bus is not scheduled to run today (${fromStop} → ${toStop}).`);
+        waitMain = lang === 'kn' ? `ðŸš« à²‡à²‚à²¦à³ à²¬à²¸à³ à²¸à²‚à²šà²¾à²° à²‡à²²à³à²²` : `ðŸš« Not Going Today â€” ${svcNow.reason}`;
+        waitSub = bNoteOrDefault(bus, `This bus is not scheduled to run today (${fromStop} â†’ ${toStop}).`);
         const alt = buses.map((b) => computeBusMetrics(b, fromStop, toStop)).filter((x) => x && x.stateType !== 'not_running' && x.stateType !== 'departed' && x.stateType !== 'reached_dest').sort((a, b) => a.etaMins - b.etaMins)[0];
-        if (alt) jumpHtml = `<button class="next-jump-btn" onclick="openDetail('${escHtml(alt.bus.id)}')">Next Running (${escHtml(alt.bus.routeNo)}) →</button>`;
+        if (alt) jumpHtml = `<button class="next-jump-btn" onclick="openDetail('${escHtml(alt.bus.id)}')">Next Running (${escHtml(alt.bus.routeNo)}) â†’</button>`;
       } else if (m.stateType === 'scheduled') {
         waitCls += ' notmove';
         waitMain = svcNow.overdueMins >= 1
-          ? `⏸ Scheduled Today — Not Moving (${svcNow.overdueMins}m overdue)`
-          : `⏸ Scheduled in ${m.etaMins} min at ${bStop} — Not Moving Yet`;
-        waitSub = `${svcNow.reason} • Driver hasn't started live trip yet — check Passenger Co-Pilot if you are inside.`;
+          ? `â¸ Scheduled Today â€” Not Moving (${svcNow.overdueMins}m overdue)`
+          : `â¸ Scheduled in ${m.etaMins} min at ${bStop} â€” Not Moving Yet`;
+        waitSub = `${svcNow.reason} â€¢ Driver hasn't started live trip yet â€” check Passenger Co-Pilot if you are inside.`;
       } else if (svcNow.code === 'stationary' || svcNow.code === 'delayed_start' || svcNow.code === 'signal_idle') {
         waitCls += ' notmove';
-        waitMain = `⏸ ${svcNow.labelEn}`;
-        waitSub = `${svcNow.reason} • Current Stop: ${cStop} • Destination: ${dStop} ~${dClock}`;
+        waitMain = `â¸ ${svcNow.labelEn}`;
+        waitSub = `${svcNow.reason} â€¢ Current Stop: ${cStop} â€¢ Destination: ${dStop} ~${dClock}`;
       } else {
         waitMain = `${t.arrivingIn(m.etaMins)} at ${bStop}`;
-        waitSub = `${t.stopsAway(m.stopsAway)} • Reaches ${dStop} ~${m.stopEtas[m.toIdx].etaClock} (${m.journeyMins}m ride)`;
+        waitSub = `${t.stopsAway(m.stopsAway)} â€¢ Reaches ${dStop} ~${m.stopEtas[m.toIdx].etaClock} (${m.journeyMins}m ride)`;
       }
 
       checkWakeAlarm(bus, pos);
@@ -3022,12 +3023,12 @@
         const ai = fetchedAi || (isAiRevealed && canShowAi ? buildLocalFallbackAi(bus, m, targetIdx) : null);
 
         if (canShowAi) {
-          const btnLabel = (lang === 'kn' ? '🤖 AI ಅಂದಾಜು ತೋರಿಸಿ (Show AI Prediction)' : '🤖 Show AI Prediction');
+          const btnLabel = (lang === 'kn' ? 'ðŸ¤– AI à²…à²‚à²¦à²¾à²œà³ à²¤à³‹à²°à²¿à²¸à²¿ (Show AI Prediction)' : 'ðŸ¤– Show AI Prediction');
           const aiBtnHtml = `
             <div class="ai-reveal-wrap">
               <button type="button" id="showAiPredBtn" class="ai-reveal-btn" onclick="revealAiPredictionOnce()">
                 <span>${escHtml(btnLabel)}</span>
-                <span class="ai-reveal-hint">Tap to view Risk % &amp; Live Status →</span>
+                <span class="ai-reveal-hint">Tap to view Risk % &amp; Live Status â†’</span>
               </button>
             </div>`;
 
@@ -3046,7 +3047,7 @@
                 <div class="why-ai-grid">
                   <div class="why-ai-cell"><div class="why-ai-lbl">Historical Mean (kNN)</div><div class="why-ai-val">${ai.histMeanMin >= 0 ? '+' : ''}${ai.histMeanMin} min</div></div>
                   <div class="why-ai-cell"><div class="why-ai-lbl">Live Blend (alpha)</div><div class="why-ai-val">${ai.alpha} (${ai.minsSincePing}m age)</div></div>
-                  <div class="why-ai-cell"><div class="why-ai-lbl">Uncertainty (sigma)</div><div class="why-ai-val">±${ai.sigmaMin} min</div></div>
+                  <div class="why-ai-cell"><div class="why-ai-lbl">Uncertainty (sigma)</div><div class="why-ai-val">Â±${ai.sigmaMin} min</div></div>
                   <div class="why-ai-cell"><div class="why-ai-lbl">Learned History</div><div class="why-ai-val">${histTotal} verified trips</div></div>
                 </div>
               </div>` : '';
@@ -3060,14 +3061,14 @@
                   <div style="display:inline-flex;align-items:center;gap:6px;">
                     <span class="ai-pill ${pill.cls}">${escHtml(lang === 'kn' ? pill.kn : pill.en)}</span>
                     <button type="button" class="why-btn" onclick="toggleWhyEta()">${whyEtaOpen ? 'Hide Math' : 'Why?'}</button>
-                    <button type="button" id="closeAiPredBtn" class="ai-close-btn" onclick="closeAiPredictionWindow()" title="Close AI Prediction" aria-label="Close AI Prediction">✕ Close</button>
+                    <button type="button" id="closeAiPredBtn" class="ai-close-btn" onclick="closeAiPredictionWindow()" title="Close AI Prediction" aria-label="Close AI Prediction">âœ• Close</button>
                   </div>
                 </div>
                 <div class="ai-eta-sub">
-                  <span>Window ${escHtml(winStart)} – ${escHtml(winEnd)}</span>
-                  <span>•</span>
+                  <span>Window ${escHtml(winStart)} â€“ ${escHtml(winEnd)}</span>
+                  <span>â€¢</span>
                   <span>${ai.confidencePercent}% conf</span>
-                  <span>•</span>
+                  <span>â€¢</span>
                   <span>${ai.lateRiskPercent}% late risk</span>
                   <span class="ai-conf-tag ${isOff ? 'offline' : ''}">${escHtml(ai.confidenceLabel)}</span>
                 </div>
@@ -3079,19 +3080,19 @@
                   const etaMinsLeft = Math.max(0, Math.round((ai.predictedTimeMs - Date.now()) / 60000));
                   const leaveIn = Math.max(0, etaMinsLeft - 3);
                   const leaveBadge = (hasUserStops && m.stateType === 'approaching' && etaMinsLeft >= 2 && etaMinsLeft <= 45)
-                    ? `<span class="ai-leave-pill">🚶 ${leaveIn <= 0 ? 'Leave Home Now!' : `Leave in ${leaveIn} min`}</span>`
+                    ? `<span class="ai-leave-pill">ðŸš¶ ${leaveIn <= 0 ? 'Leave Home Now!' : `Leave in ${leaveIn} min`}</span>`
                     : '';
                   const trendLbl = (fullPred && fullPred.trendLabel) ? fullPred.trendLabel : 'Steady';
                   const trendCls = trendLbl.toLowerCase();
-                  const trendIcon = trendLbl === 'Worsening' ? '📈' : (trendLbl === 'Recovering' ? '📉' : '➡️');
+                  const trendIcon = trendLbl === 'Worsening' ? 'ðŸ“ˆ' : (trendLbl === 'Recovering' ? 'ðŸ“‰' : 'âž¡ï¸');
                   const bnAlert = fullPred ? (lang === 'kn' ? (fullPred.bottleneckAlertKn || fullPred.bottleneckAlertEn || '') : (fullPred.bottleneckAlertEn || '')) : '';
                   const bestSlot = (fullPred && fullPred.bestTravelSlot) ? fullPred.bestTravelSlot : null;
-                  const bestSlotHtml = bestSlot ? `<span class="ai-best-time">✨ Best time: ${escHtml(bestSlot.label)} (+${bestSlot.avgDelayMin}m)</span>` : '';
-                  const bnHtml = bnAlert ? `<div class="ai-bottleneck-strip"><span>⚠️ ${escHtml(bnAlert)}</span>${bestSlotHtml}</div>` : '';
+                  const bestSlotHtml = bestSlot ? `<span class="ai-best-time">âœ¨ Best time: ${escHtml(bestSlot.label)} (+${bestSlot.avgDelayMin}m)</span>` : '';
+                  const bnHtml = bnAlert ? `<div class="ai-bottleneck-strip"><span>âš ï¸ ${escHtml(bnAlert)}</span>${bestSlotHtml}</div>` : '';
                   const profile = (fullPred && Array.isArray(fullPred.hourlyProfile)) ? fullPred.hourlyProfile : [];
                   const heatmapHtml = profile.length ? `
                     <div class="ai-heatmap-wrap">
-                      <div class="ai-heatmap-title"><span>AI Delay Risk Profile (7 AM – 8 PM)</span><span>${bestSlot ? `Best: ${escHtml(bestSlot.label)} (+${bestSlot.avgDelayMin}m)` : 'Peak vs Off-Peak'}</span></div>
+                      <div class="ai-heatmap-title"><span>AI Delay Risk Profile (7 AM â€“ 8 PM)</span><span>${bestSlot ? `Best: ${escHtml(bestSlot.label)} (+${bestSlot.avgDelayMin}m)` : 'Peak vs Off-Peak'}</span></div>
                       <div class="ai-heatmap-bars">${profile.map((slot) => {
                         const hPct = Math.max(18, Math.min(100, Math.round((slot.avgDelayMin / 20) * 100)));
                         return `<div class="ai-hbar-col" title="${slot.label}: ~+${slot.avgDelayMin}m avg delay"><div class="ai-hbar-fill ${slot.level}" style="height:${hPct}%;"></div><span class="ai-hbar-lbl">${slot.label}</span></div>`;
@@ -3099,7 +3100,7 @@
                     </div>` : '';
                   return `
                     <div class="ai-insight-row">
-                      <span>🤖 ${escHtml(insightTxt)}</span>
+                      <span>ðŸ¤– ${escHtml(insightTxt)}</span>
                       <div style="display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap;">
                         ${leaveBadge}
                         <span class="ai-trend-pill ${trendCls}">${trendIcon} ${escHtml(trendLbl)}</span>
@@ -3112,7 +3113,7 @@
                 })()}
                 ${whyCardHtml}
                 <div class="ai-footer-actions">
-                  <button type="button" class="ai-hide-footer-btn" onclick="closeAiPredictionWindow()">▲ ${lang === 'kn' ? 'AI ಅಂದಾಜು ಮುಚ್ಚಿ' : 'Close AI Prediction'}</button>
+                  <button type="button" class="ai-hide-footer-btn" onclick="closeAiPredictionWindow()">â–² ${lang === 'kn' ? 'AI à²…à²‚à²¦à²¾à²œà³ à²®à³à²šà³à²šà²¿' : 'Close AI Prediction'}</button>
                 </div>
               </div>`;
           } else {
@@ -3142,7 +3143,7 @@
             altAdvisorHtml = `
               <div class="alt-bus-banner">
                 <div><strong>Faster Alternative Available:</strong> Route ${escHtml(faster.bus.routeNo)} (${escHtml(faster.bus.busNumber)}) arrives at ${escHtml(fromStop)} in <strong>${faster.etaMins <= 1 ? 'Now' : `${faster.etaMins} min`}</strong>${escHtml(saveLabel)}</div>
-                <button type="button" class="alt-switch-btn" onclick="openDetail('${escHtml(faster.bus.id)}')">Switch Bus →</button>
+                <button type="button" class="alt-switch-btn" onclick="openDetail('${escHtml(faster.bus.id)}')">Switch Bus â†’</button>
               </div>`;
           }
         }
@@ -3150,12 +3151,12 @@
 
       // 1-Stop Away Wake-Up Alarm Banner
       const alarmBannerHtml = (alarmState.fired && alarmState.busId === bus.id && alarmState.bannerText)
-        ? `<div class="alarm-banner"><span>🔔 ${escHtml(alarmState.bannerText)}</span><button type="button" class="suggest-close" onclick="dismissWakeAlarm()">Dismiss</button></div>`
+        ? `<div class="alarm-banner"><span>ðŸ”” ${escHtml(alarmState.bannerText)}</span><button type="button" class="suggest-close" onclick="dismissWakeAlarm()">Dismiss</button></div>`
         : '';
       const isAlarmArmed = alarmState.armed && alarmState.busId === bus.id;
       const alarmBtnLabel = isAlarmArmed
-        ? (alarmState.fired ? '🔔 Alert Fired' : `🔔 Alert On (${alarmState.targetName})`)
-        : (lang === 'kn' ? '🔔 1-ನಿಲ್ದಾಣ ಅಲಾರ್ಮ್' : '🔔 Wake-Up Alert');
+        ? (alarmState.fired ? 'ðŸ”” Alert Fired' : `ðŸ”” Alert On (${alarmState.targetName})`)
+        : (lang === 'kn' ? 'ðŸ”” 1-à²¨à²¿à²²à³à²¦à²¾à²£ à²…à²²à²¾à²°à³à²®à³' : 'ðŸ”” Wake-Up Alert');
 
       const hasCrewPhoto = Boolean(bus.crewPhoto && String(bus.crewPhoto).startsWith('data:image/'));
       const crewCornerPhotoHtml = hasCrewPhoto
@@ -3164,8 +3165,8 @@
       const heroHtml = `
         <div class="hero-top">
           <div>
-            <div class="hero-title">Route ${escHtml(bus.routeNo)} <span class="mono" style="font-size:15px;color:#8b9bb4;">• ${escHtml(bus.busNumber)}</span></div>
-            <div class="hero-meta">${escHtml(bus.from)} → ${escHtml(bus.to)} • Est. ₹${window.WIMBData.estimateFareRs(Math.abs((bus.stops[m.toIdx].km||0) - (bus.stops[m.fromIdx].km||0)))} ${bus.serviceHoursLabel ? `• ${escHtml(bus.serviceHoursLabel)}` : ""}</div>
+            <div class="hero-title">Route ${escHtml(bus.routeNo)} <span class="mono" style="font-size:15px;color:#8b9bb4;">â€¢ ${escHtml(bus.busNumber)}</span></div>
+            <div class="hero-meta">${escHtml(bus.from)} â†’ ${escHtml(bus.to)} â€¢ Est. â‚¹${window.WIMBData.estimateFareRs(Math.abs((bus.stops[m.toIdx].km||0) - (bus.stops[m.fromIdx].km||0)))} ${bus.serviceHoursLabel ? `â€¢ ${escHtml(bus.serviceHoursLabel)}` : ""}</div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
             <span class="tag ${crowdTagClass(bus.crowd)}">${escHtml(bus.crowd)}</span>
@@ -3182,25 +3183,25 @@
         ${alarmBannerHtml}
         ${aiHeroStripHtml}
         ${altAdvisorHtml}
-        ${bus.delayMins > 0 && m.stateType !== 'delayed' ? `<div class="alert-strip amber">+${bus.delayMins} min delay (${escHtml(bus.delayReason || 'Traffic')})${bus.delayNote ? ' — ' + escHtml(bus.delayNote) : ''}</div>` : ''}
+        ${bus.delayMins > 0 && m.stateType !== 'delayed' ? `<div class="alert-strip amber">+${bus.delayMins} min delay (${escHtml(bus.delayReason || 'Traffic')})${bus.delayNote ? ' â€” ' + escHtml(bus.delayNote) : ''}</div>` : ''}
         <div class="hero-quick-row">
           <button type="button" class="mini-act ${isAlarmArmed ? 'armed' : ''}" onclick="toggleWakeAlarm()">${escHtml(alarmBtnLabel)}</button>
-          <button type="button" class="mini-act" onclick="speakCurrentBusNow()">🔊 Speak Status</button>
-          <button type="button" class="mini-act" onclick="shareBusStatus('${escHtml(bus.id)}')">📤 ${escHtml(t.shareBtn)}</button>
+          <button type="button" class="mini-act" onclick="speakCurrentBusNow()">ðŸ”Š Speak Status</button>
+          <button type="button" class="mini-act" onclick="shareBusStatus('${escHtml(bus.id)}')">ðŸ“¤ ${escHtml(t.shareBtn)}</button>
           ${(() => {
             const rev = buses.find((x) => x.id !== bus.id && String(x.routeNo || '').toLowerCase() === String(bus.routeNo || '').toLowerCase());
-            return rev ? `<button class="mini-act" onclick="openDetail('${escHtml(rev.id)}')">⇄ Reverse (${escHtml(rev.from)} → ${escHtml(rev.to)})</button>` : '';
+            return rev ? `<button class="mini-act" onclick="openDetail('${escHtml(rev.id)}')">â‡„ Reverse (${escHtml(rev.from)} â†’ ${escHtml(rev.to)})</button>` : '';
           })()}
         </div>`;
       const heroEl = document.getElementById('heroCard');
       if (heroEl.dataset.lastHtml !== heroHtml) { heroEl.dataset.lastHtml = heroHtml; heroEl.innerHTML = heroHtml; }
 
-      // Discreet bus image slot below Timeline / Map — ONLY shown when attached AND space permits!
+      // Discreet bus image slot below Timeline / Map â€” ONLY shown when attached AND space permits!
       const bpSlot = document.getElementById('busPhotoFooterSlot');
       if (bpSlot) {
         const hasBusPhoto = Boolean(bus.busImage && String(bus.busImage).startsWith('data:image/'));
         if (hasBusPhoto) {
-          const slotHtml = `<img src="${escHtml(bus.busImage)}" alt="Bus ${escHtml(bus.busNumber)}" /><div><strong>${escHtml(bus.busNumber)}</strong><small>Route ${escHtml(bus.routeNo)} • ${escHtml(bus.from)} → ${escHtml(bus.to)}</small></div>`;
+          const slotHtml = `<img src="${escHtml(bus.busImage)}" alt="Bus ${escHtml(bus.busNumber)}" /><div><strong>${escHtml(bus.busNumber)}</strong><small>Route ${escHtml(bus.routeNo)} â€¢ ${escHtml(bus.from)} â†’ ${escHtml(bus.to)}</small></div>`;
           bpSlot.style.display = 'flex';
           if (bpSlot.dataset.lastHtml !== slotHtml) { bpSlot.dataset.lastHtml = slotHtml; bpSlot.innerHTML = slotHtml; }
         } else {
@@ -3269,7 +3270,7 @@
           timeSubHtml = `<div class="time-status">Expected</div>`;
         }
         const stopAiSubHtml = stopAi
-          ? `<div class="stop-ai-meta"><span class="ai-mini-pill ${stopPill.cls}">${escHtml(lang === 'kn' ? stopPill.kn : stopPill.en)}</span>${escHtml(formatClockAtDate(new Date(stopAi.windowStartMs)))}–${escHtml(formatClockAtDate(new Date(stopAi.windowEndMs)))} • ${stopAi.lateRiskPercent}% risk</div>`
+          ? `<div class="stop-ai-meta"><span class="ai-mini-pill ${stopPill.cls}">${escHtml(lang === 'kn' ? stopPill.kn : stopPill.en)}</span>${escHtml(formatClockAtDate(new Date(stopAi.windowStartMs)))}â€“${escHtml(formatClockAtDate(new Date(stopAi.windowEndMs)))} â€¢ ${stopAi.lateRiskPercent}% risk</div>`
           : '';
 
         let roofCol = '#64748b', lampCol = '#cbd5e1';
@@ -3281,11 +3282,11 @@
         let chip = '';
         if (isBoard) {
           chip = isAtStation
-            ? `<span class="stop-chip at-stop">YOUR STOP • AT STATION</span>`
-            : (isDeparted ? `<span class="stop-chip departed">YOUR STOP • DEPARTED</span>` : `<span class="stop-chip board">YOUR STOP</span>`);
+            ? `<span class="stop-chip at-stop">YOUR STOP â€¢ AT STATION</span>`
+            : (isDeparted ? `<span class="stop-chip departed">YOUR STOP â€¢ DEPARTED</span>` : `<span class="stop-chip board">YOUR STOP</span>`);
         } else if (isDest) {
           chip = (isAtStation || isDeparted)
-            ? `<span class="stop-chip at-stop">DESTINATION • ARRIVED</span>`
+            ? `<span class="stop-chip at-stop">DESTINATION â€¢ ARRIVED</span>`
             : `<span class="stop-chip dest">DESTINATION</span>`;
         } else if (isAtStation) {
           chip = `<span class="stop-chip at-stop">AT STATION</span>`;
@@ -3352,10 +3353,10 @@
         const pClk = formatClockAtDate(new Date(ai.predictedTimeMs));
         const wStart = formatClockAtDate(new Date(ai.windowStartMs));
         const wEnd = formatClockAtDate(new Date(ai.windowEndMs));
-        etaLine = `AI ETA (${targetName}): ${pClk} (${wStart}–${wEnd}) • ${ai.statusLabel} (${ai.lateRiskPercent}% late risk)`;
+        etaLine = `AI ETA (${targetName}): ${pClk} (${wStart}â€“${wEnd}) â€¢ ${ai.statusLabel} (${ai.lateRiskPercent}% late risk)`;
       }
 
-      const msg = `Namma Bus Live Update\nRoute ${bus.routeNo} (${bus.busNumber}) • ${bus.from} → ${bus.to}\nCurrent Stop: ${cur}\n${etaLine}\nCrowd: ${bus.crowd}`;
+      const msg = `Namma Bus Live Update\nRoute ${bus.routeNo} (${bus.busNumber}) â€¢ ${bus.from} â†’ ${bus.to}\nCurrent Stop: ${cur}\n${etaLine}\nCrowd: ${bus.crowd}`;
       lastShareMessage = msg;
 
       const prevEl = document.getElementById('sharePreviewText');
@@ -3370,7 +3371,7 @@
 
     // --- BACKEND CONNECTION & SETTINGS ---
     function applyLangLabels() {
-      document.getElementById('langBtn').textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
+      document.getElementById('langBtn').textContent = lang === 'en' ? 'à²•à²¨à³à²¨à²¡' : 'English';
       const t = I18N[lang];
       document.getElementById('appTitle').textContent = t.appTitle;
       document.getElementById('appSub').textContent = t.appSub;
@@ -3408,7 +3409,7 @@
       closeServerModal();
       connectServer();
       if (selectedBusId && aiPredictionShownForBusId === selectedBusId) fetchAiPrediction(selectedBusId, true);
-      showToast('Backend updated — connecting...');
+      showToast('Backend updated â€” connecting...');
     };
 
     function applyIncomingData(payload) {
@@ -3499,17 +3500,17 @@
     let chatOpen = false, chatInit = false;
     const CHAT_CHIPS = {
       en: [
-        { label: 'Vamanjoor → State Bank', q: 'Vamanjoor to State Bank' },
+        { label: 'Vamanjoor â†’ State Bank', q: 'Vamanjoor to State Bank' },
         { label: 'Track Bus 12A', q: 'Track 12A' },
         { label: 'Check Fare', q: 'What is the ticket fare?' },
         { label: 'Open Live Map', q: 'Open live map' },
         { label: 'AI Demo Lab', q: 'Open AI demo lab' }
       ],
       kn: [
-        { label: 'ವಾಮಂಜೂರು → ಸ್ಟೇಟ್ ಬ್ಯಾಂಕ್', q: 'Vamanjoor to State Bank' },
-        { label: 'ಬಸ್ 12A ಟ್ರ್ಯಾಕ್', q: 'Track 12A' },
-        { label: 'ಟಿಕೆಟ್ ದರ?', q: 'ಟಿಕೆಟ್ ದರ ಎಷ್ಟು?' },
-        { label: 'ಲೈವ್ ಮ್ಯಾಪ್', q: 'ಲೈವ್ ಮ್ಯಾಪ್ ತೆರೆಯಿರಿ' }
+        { label: 'à²µà²¾à²®à²‚à²œà³‚à²°à³ â†’ à²¸à³à²Ÿà³‡à²Ÿà³ à²¬à³à²¯à²¾à²‚à²•à³', q: 'Vamanjoor to State Bank' },
+        { label: 'à²¬à²¸à³ 12A à²Ÿà³à²°à³à²¯à²¾à²•à³', q: 'Track 12A' },
+        { label: 'à²Ÿà²¿à²•à³†à²Ÿà³ à²¦à²°?', q: 'à²Ÿà²¿à²•à³†à²Ÿà³ à²¦à²° à²Žà²·à³à²Ÿà³?' },
+        { label: 'à²²à³ˆà²µà³ à²®à³à²¯à²¾à²ªà³', q: 'à²²à³ˆà²µà³ à²®à³à²¯à²¾à²ªà³ à²¤à³†à²°à³†à²¯à²¿à²°à²¿' }
       ]
     };
 
@@ -3527,10 +3528,10 @@
 
     function refreshChatChrome() {
       const kn = lang === 'kn';
-      document.getElementById('chatFabLabel').textContent = kn ? 'ಧ್ವನಿ ಸಹಾಯಕ' : 'Voice Assistant';
-      document.getElementById('chatTitle').textContent = kn ? 'ಧ್ವನಿ ಸಹಾಯಕ' : 'Voice Assistant';
-      document.getElementById('chatSubtitle').textContent = kn ? 'ಧ್ವನಿ ಅಥವಾ ಟೈಪ್ ಮೂಲಕ ಕೇಳಿ' : 'Ask by Voice or Text';
-      document.getElementById('chatInput').placeholder = kn ? 'ಮೈಕ್ ಒತ್ತಿ ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ...' : 'Tap mic to speak or type...';
+      document.getElementById('chatFabLabel').textContent = kn ? 'à²§à³à²µà²¨à²¿ à²¸à²¹à²¾à²¯à²•' : 'Voice Assistant';
+      document.getElementById('chatTitle').textContent = kn ? 'à²§à³à²µà²¨à²¿ à²¸à²¹à²¾à²¯à²•' : 'Voice Assistant';
+      document.getElementById('chatSubtitle').textContent = kn ? 'à²§à³à²µà²¨à²¿ à²…à²¥à²µà²¾ à²Ÿà³ˆà²ªà³ à²®à³‚à²²à²• à²•à³‡à²³à²¿' : 'Ask by Voice or Text';
+      document.getElementById('chatInput').placeholder = kn ? 'à²®à³ˆà²•à³ à²’à²¤à³à²¤à²¿ à²®à²¾à²¤à²¨à²¾à²¡à²¿ à²…à²¥à²µà²¾ à²Ÿà³ˆà²ªà³ à²®à²¾à²¡à²¿...' : 'Tap mic to speak or type...';
       const bar = document.getElementById('chatQuickBar');
       bar.innerHTML = (CHAT_CHIPS[lang] || CHAT_CHIPS.en).map((c) => `<button type="button" class="chat-chip" data-q="${escHtml(c.q)}">${escHtml(c.label)}</button>`).join('');
       bar.querySelectorAll('.chat-chip').forEach((b) => b.addEventListener('click', () => askBot(b.getAttribute('data-q'))));
@@ -3540,7 +3541,7 @@
       const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const btn = document.getElementById('chatMicBtn');
       if (!Rec) {
-        showToast('Voice microphone input is not supported in this browser — please type your question.');
+        showToast('Voice microphone input is not supported in this browser â€” please type your question.');
         return;
       }
       if (isListeningMic && speechRec) {
@@ -3556,7 +3557,7 @@
         speechRec.onstart = () => {
           isListeningMic = true;
           if (btn) btn.classList.add('listening');
-          showToast(lang === 'kn' ? 'ಕೇಳುತ್ತಿದೆ... ಮಾತನಾಡಿ' : 'Listening... speak now');
+          showToast(lang === 'kn' ? 'à²•à³‡à²³à³à²¤à³à²¤à²¿à²¦à³†... à²®à²¾à²¤à²¨à²¾à²¡à²¿' : 'Listening... speak now');
         };
         speechRec.onresult = (ev) => {
           const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
@@ -3568,7 +3569,7 @@
         speechRec.onerror = () => {
           isListeningMic = false;
           if (btn) btn.classList.remove('listening');
-          showToast('Could not hear voice clearly — please tap mic and try again.');
+          showToast('Could not hear voice clearly â€” please tap mic and try again.');
         };
         speechRec.onend = () => {
           isListeningMic = false;
@@ -3586,7 +3587,7 @@
       const q = raw.toLowerCase();
 
       // 1. Direct Route Search Command: "Vamanjoor to State Bank"
-      const toMatch = raw.match(/([a-zA-Z\s]{3,25})\s+(?:to|→|-)\s+([a-zA-Z\s]{3,25})/i);
+      const toMatch = raw.match(/([a-zA-Z\s]{3,25})\s+(?:to|â†’|-)\s+([a-zA-Z\s]{3,25})/i);
       if (toMatch) {
         const fCand = canonicalizeStopName(toMatch[1].trim());
         const tCand = canonicalizeStopName(toMatch[2].trim());
@@ -3597,8 +3598,8 @@
           const fare = window.WIMBData.estimateFareRs(Math.abs((found[0].stops[m0.toIdx].km||0) - (found[0].stops[m0.fromIdx].km||0)));
           return {
             skipGuideSpeech: true,
-            kn: `<strong>${escHtml(fCand)} → ${escHtml(tCand)}</strong> ಮಾರ್ಗದಲ್ಲಿ <strong>${found.length} ಬಸ್‌ಗಳು</strong> ಲಭ್ಯವಿವೆ. ಅಂದಾಜು ದರ: <strong>₹${fare}</strong>. ಫಲಿತಾಂಶ ತೆರೆಯಲಾಗುತ್ತಿದೆ...`,
-            en: `Found <strong>${found.length} bus${found.length === 1 ? '' : 'es'}</strong> from <strong>${escHtml(fCand)} → ${escHtml(tCand)}</strong> (Est. Fare: <strong>₹${fare}</strong>). Opening live results now!`
+            kn: `<strong>${escHtml(fCand)} â†’ ${escHtml(tCand)}</strong> à²®à²¾à²°à³à²—à²¦à²²à³à²²à²¿ <strong>${found.length} à²¬à²¸à³â€Œà²—à²³à³</strong> à²²à²­à³à²¯à²µà²¿à²µà³†. à²…à²‚à²¦à²¾à²œà³ à²¦à²°: <strong>â‚¹${fare}</strong>. à²«à²²à²¿à²¤à²¾à²‚à²¶ à²¤à³†à²°à³†à²¯à²²à²¾à²—à³à²¤à³à²¤à²¿à²¦à³†...`,
+            en: `Found <strong>${found.length} bus${found.length === 1 ? '' : 'es'}</strong> from <strong>${escHtml(fCand)} â†’ ${escHtml(tCand)}</strong> (Est. Fare: <strong>â‚¹${fare}</strong>). Opening live results now!`
           };
         }
       }
@@ -3614,80 +3615,80 @@
           setTimeout(() => { stopAssistantAudioNow(); if (chatOpen) { chatOpen = false; document.getElementById('chatDrawer').classList.remove('open'); document.getElementById('chatFab').classList.remove('hidden'); } setTimeout(() => openDetail(b.id), 160); }, 250);
           return {
             skipGuideSpeech: true,
-            kn: `<strong>ಬಸ್ ${escHtml(b.routeNo)}</strong> (${escHtml(b.busNumber)}) ಈಗ <strong>${escHtml(cur)}</strong> ಬಳಿ ಇದೆ. ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ತೆರೆಯಲಾಗುತ್ತಿದೆ...`,
+            kn: `<strong>à²¬à²¸à³ ${escHtml(b.routeNo)}</strong> (${escHtml(b.busNumber)}) à²ˆà²— <strong>${escHtml(cur)}</strong> à²¬à²³à²¿ à²‡à²¦à³†. à²²à³ˆà²µà³ à²Ÿà³à²°à³à²¯à²¾à²•à²¿à²‚à²—à³ à²¤à³†à²°à³†à²¯à²²à²¾à²—à³à²¤à³à²¤à²¿à²¦à³†...`,
             en: `<strong>Route ${escHtml(b.routeNo)}</strong> (${escHtml(b.busNumber)}) is currently near <strong>${escHtml(cur)}</strong>. Opening live tracker now!`
           };
         }
       }
 
       // 3. Fare / Ticket Price Query
-      if (/(fare|price|ticket|rupee|cost|ದರ|ಟಿಕೆಟ್|ರೂಪಾಯಿ)/.test(q)) {
+      if (/(fare|price|ticket|rupee|cost|à²¦à²°|à²Ÿà²¿à²•à³†à²Ÿà³|à²°à³‚à²ªà²¾à²¯à²¿)/.test(q)) {
         if (fromStop && toStop) {
           const hit = buses.map((b) => computeBusMetrics(b, fromStop, toStop)).filter(Boolean)[0];
           if (hit) {
             const km = Math.abs((hit.bus.stops[hit.toIdx].km||0) - (hit.bus.stops[hit.fromIdx].km||0));
             const rs = window.WIMBData.estimateFareRs(km);
             return {
-              kn: `<strong>${escHtml(fromStop)} → ${escHtml(toStop)}</strong> (${km.toFixed(1)} km) ಅಂದಾಜು ಬಸ್ ದರ <strong>₹${rs}</strong>.`,
-              en: `Estimated fare from <strong>${escHtml(fromStop)} → ${escHtml(toStop)}</strong> (${km.toFixed(1)} km) is <strong>₹${rs}</strong>.`
+              kn: `<strong>${escHtml(fromStop)} â†’ ${escHtml(toStop)}</strong> (${km.toFixed(1)} km) à²…à²‚à²¦à²¾à²œà³ à²¬à²¸à³ à²¦à²° <strong>â‚¹${rs}</strong>.`,
+              en: `Estimated fare from <strong>${escHtml(fromStop)} â†’ ${escHtml(toStop)}</strong> (${km.toFixed(1)} km) is <strong>â‚¹${rs}</strong>.`
             };
           }
         }
         return {
-          kn: 'ನಿಮ್ಮ <strong>From</strong> ಮತ್ತು <strong>To</strong> ನಿಲ್ದಾಣ ಹುಡುಕಿದರೆ (ಉದಾ: <em>Vamanjoor to State Bank</em>), ನಿಖರವಾದ ಅಂದಾಜು ದರ (₹10–₹30) ಕಾಣಿಸುತ್ತದೆ.',
-          en: 'Search any <strong>From → To</strong> route (e.g., say <em>"Vamanjoor to State Bank"</em>) to see the exact segment fare (₹10–₹30).'
+          kn: 'à²¨à²¿à²®à³à²® <strong>From</strong> à²®à²¤à³à²¤à³ <strong>To</strong> à²¨à²¿à²²à³à²¦à²¾à²£ à²¹à³à²¡à³à²•à²¿à²¦à²°à³† (à²‰à²¦à²¾: <em>Vamanjoor to State Bank</em>), à²¨à²¿à²–à²°à²µà²¾à²¦ à²…à²‚à²¦à²¾à²œà³ à²¦à²° (â‚¹10â€“â‚¹30) à²•à²¾à²£à²¿à²¸à³à²¤à³à²¤à²¦à³†.',
+          en: 'Search any <strong>From â†’ To</strong> route (e.g., say <em>"Vamanjoor to State Bank"</em>) to see the exact segment fare (â‚¹10â€“â‚¹30).'
         };
       }
 
       // 3b. Live Time / Date Query
-      if (/\b(time|date|clock|today|ಸಮಯ|ದಿನಾಂಕ)\b/.test(q) && !/(not running|not going|cancelled|moving)/.test(q)) {
+      if (/\b(time|date|clock|today|à²¸à²®à²¯|à²¦à²¿à²¨à²¾à²‚à²•)\b/.test(q) && !/(not running|not going|cancelled|moving)/.test(q)) {
         const dt = formatLiveIstDateTime(Date.now());
         return {
-          kn: `ಈಗಿನ ಲೈವ್ ಸಮಯ ಮತ್ತು ದಿನಾಂಕ: <strong>${escHtml(dt.fullStr)}</strong>.`,
+          kn: `à²ˆà²—à²¿à²¨ à²²à³ˆà²µà³ à²¸à²®à²¯ à²®à²¤à³à²¤à³ à²¦à²¿à²¨à²¾à²‚à²•: <strong>${escHtml(dt.fullStr)}</strong>.`,
           en: `Current live IST date &amp; time: <strong>${escHtml(dt.fullStr)}</strong>.`
         };
       }
 
       // 3c. Not Running Today / Not Moving Buses Query
-      if (/(not running|not going|cancel|holiday|suspend|not moving|stationary|ಸಂಚಾರ ಇಲ್ಲ|ಚಲಿಸುತ್ತಿಲ್ಲ)/.test(q)) {
+      if (/(not running|not going|cancel|holiday|suspend|not moving|stationary|à²¸à²‚à²šà²¾à²° à²‡à²²à³à²²|à²šà²²à²¿à²¸à³à²¤à³à²¤à²¿à²²à³à²²)/.test(q)) {
         const nr = buses.filter((b) => getBusServiceInfo(b).isNotRunning);
         const nm = buses.filter((b) => { const s = getBusServiceInfo(b); return !s.isNotRunning && s.isNotMoving; });
         const nrTxt = nr.length ? nr.map((b) => `Route ${b.routeNo} (${getBusServiceInfo(b).reason})`).join(', ') : 'None';
         const nmTxt = nm.length ? nm.map((b) => `Route ${b.routeNo} (${getBusServiceInfo(b).labelEn})`).join(', ') : 'None';
         return {
-          kn: `<strong>ಇಂದು ಸಂಚರಿಸದ ಬಸ್‌ಗಳು:</strong> ${escHtml(nrTxt)}<br/><strong>ಚಲಿಸದೆ ನಿಂತಿರುವ ಬಸ್‌ಗಳು:</strong> ${escHtml(nmTxt)}`,
+          kn: `<strong>à²‡à²‚à²¦à³ à²¸à²‚à²šà²°à²¿à²¸à²¦ à²¬à²¸à³â€Œà²—à²³à³:</strong> ${escHtml(nrTxt)}<br/><strong>à²šà²²à²¿à²¸à²¦à³† à²¨à²¿à²‚à²¤à²¿à²°à³à²µ à²¬à²¸à³â€Œà²—à²³à³:</strong> ${escHtml(nmTxt)}`,
           en: `<strong>Not Going Today:</strong> ${escHtml(nrTxt)}<br/><strong>Scheduled / Halted (Not Moving):</strong> ${escHtml(nmTxt)}`
         };
       }
 
       // 4. Live Map Command
-      if (/(map|location|ಮ್ಯಾಪ್|ನಕ್ಷೆ)/.test(q)) {
+      if (/(map|location|à²®à³à²¯à²¾à²ªà³|à²¨à²•à³à²·à³†)/.test(q)) {
         if (selectedBusId) { setTimeout(() => { stopAssistantAudioNow(); if (chatOpen) { chatOpen = false; document.getElementById('chatDrawer').classList.remove('open'); document.getElementById('chatFab').classList.remove('hidden'); } switchBusTab('map'); }, 220); }
         return {
-          kn: '<strong>ಲೈವ್ ಮ್ಯಾಪ್:</strong> ಯಾವುದೇ ಬಸ್ ತೆರೆದು <strong>🗺️ Live Map</strong> ಟ್ಯಾಬ್ ಒತ್ತಿ ಮಂಗಳೂರು ರಸ್ತೆ ನಕ್ಷೆಯಲ್ಲಿ ಬಸ್ ಚಲನೆ ನೋಡಿ.',
-          en: '<strong>Live Map:</strong> Open any bus and tap the <strong>🗺️ Live Map</strong> tab to watch the bus move on the Mangaluru road map.'
+          kn: '<strong>à²²à³ˆà²µà³ à²®à³à²¯à²¾à²ªà³:</strong> à²¯à²¾à²µà³à²¦à³‡ à²¬à²¸à³ à²¤à³†à²°à³†à²¦à³ <strong>ðŸ—ºï¸ Live Map</strong> à²Ÿà³à²¯à²¾à²¬à³ à²’à²¤à³à²¤à²¿ à²®à²‚à²—à²³à³‚à²°à³ à²°à²¸à³à²¤à³† à²¨à²•à³à²·à³†à²¯à²²à³à²²à²¿ à²¬à²¸à³ à²šà²²à²¨à³† à²¨à³‹à²¡à²¿.',
+          en: '<strong>Live Map:</strong> Open any bus and tap the <strong>ðŸ—ºï¸ Live Map</strong> tab to watch the bus move on the Mangaluru road map.'
         };
       }
 
       // 5. Demo Lab / AI Command
-      if (/(demo|ai|monsoon|prank|ಡೆಮೋ)/.test(q)) {
+      if (/(demo|ai|monsoon|prank|à²¡à³†à²®à³‹)/.test(q)) {
         setTimeout(() => { stopAssistantAudioNow(); if (chatOpen) { chatOpen = false; document.getElementById('chatDrawer').classList.remove('open'); document.getElementById('chatFab').classList.remove('hidden'); } openDemoLabFromModal(); }, 250);
         return {
-          kn: '<strong>AI ಡೆಮೋ ಲ್ಯಾಬ್</strong> ತೆರೆಯಲಾಗುತ್ತಿದೆ — ಮಳೆ, ಸಿಗ್ನಲ್ ಡ್ರಾಪ್ ಮತ್ತು ಪ್ರ್ಯಾಂಕ್ ಫಿಲ್ಟರ್ ಪರೀಕ್ಷಿಸಿ.',
-          en: 'Opening <strong>AI Demo Lab</strong> — test Monsoon Rush, 30m Signal Drop, and Prank Filter live!'
+          kn: '<strong>AI à²¡à³†à²®à³‹ à²²à³à²¯à²¾à²¬à³</strong> à²¤à³†à²°à³†à²¯à²²à²¾à²—à³à²¤à³à²¤à²¿à²¦à³† â€” à²®à²³à³†, à²¸à²¿à²—à³à²¨à²²à³ à²¡à³à²°à²¾à²ªà³ à²®à²¤à³à²¤à³ à²ªà³à²°à³à²¯à²¾à²‚à²•à³ à²«à²¿à²²à³à²Ÿà²°à³ à²ªà²°à³€à²•à³à²·à²¿à²¸à²¿.',
+          en: 'Opening <strong>AI Demo Lab</strong> â€” test Monsoon Rush, 30m Signal Drop, and Prank Filter live!'
         };
       }
 
-      if (/(co-pilot|copilot|inside|driver|ಕೋ-ಪೈಲಟ್)/.test(q)) {
+      if (/(co-pilot|copilot|inside|driver|à²•à³‹-à²ªà³ˆà²²à²Ÿà³)/.test(q)) {
         return {
-          kn: '<strong>ಪ್ರಯಾಣಿಕರ ಕೋ-ಪೈಲಟ್:</strong> ಬಸ್ ಒಳಗಿದ್ದರೆ <strong>Passenger Co-Pilot</strong> ಒತ್ತಿ ನಿಲ್ದಾಣ ಮತ್ತು ವಿಳಂಬವನ್ನು ಲೈವ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.',
+          kn: '<strong>à²ªà³à²°à²¯à²¾à²£à²¿à²•à²° à²•à³‹-à²ªà³ˆà²²à²Ÿà³:</strong> à²¬à²¸à³ à²’à²³à²—à²¿à²¦à³à²¦à²°à³† <strong>Passenger Co-Pilot</strong> à²’à²¤à³à²¤à²¿ à²¨à²¿à²²à³à²¦à²¾à²£ à²®à²¤à³à²¤à³ à²µà²¿à²³à²‚à²¬à²µà²¨à³à²¨à³ à²²à³ˆà²µà³ à²…à²ªà³â€Œà²¡à³‡à²Ÿà³ à²®à²¾à²¡à²¿.',
           en: '<strong>Passenger Co-Pilot:</strong> If you are inside the bus, tap <strong>Passenger Co-Pilot</strong> to mark stops or report live delays.'
         };
       }
 
       return {
-        kn: '<strong>ಉತ್ತಮ ಧ್ವನಿ ಕಮಾಂಡ್‌ಗಳು:</strong><ul><li>"Vamanjoor to State Bank" — ನೇರ ಹುಡುಕಾಟ</li><li>"Track 12A" ಅಥವಾ "Bus 15" — ಬಸ್ ತೆರೆಯಿರಿ</li><li>"Fare" — ಅಂದಾಜು ಟಿಕೆಟ್ ದರ</li><li>"Live Map" — ಮಂಗಳೂರು ಮ್ಯಾಪ್</li></ul>',
-        en: '<strong>Try Smart Commands:</strong><ul><li>Say <em>"Vamanjoor to State Bank"</em> — instant search + fare</li><li>Say <em>"Track 12A"</em> or <em>"Bus 15"</em> — open live bus</li><li>Say <em>"Fare"</em> — check ticket price</li><li>Say <em>"Demo Lab"</em> — open AI simulator</li></ul>'
+        kn: '<strong>à²‰à²¤à³à²¤à²® à²§à³à²µà²¨à²¿ à²•à²®à²¾à²‚à²¡à³â€Œà²—à²³à³:</strong><ul><li>"Vamanjoor to State Bank" â€” à²¨à³‡à²° à²¹à³à²¡à³à²•à²¾à²Ÿ</li><li>"Track 12A" à²…à²¥à²µà²¾ "Bus 15" â€” à²¬à²¸à³ à²¤à³†à²°à³†à²¯à²¿à²°à²¿</li><li>"Fare" â€” à²…à²‚à²¦à²¾à²œà³ à²Ÿà²¿à²•à³†à²Ÿà³ à²¦à²°</li><li>"Live Map" â€” à²®à²‚à²—à²³à³‚à²°à³ à²®à³à²¯à²¾à²ªà³</li></ul>',
+        en: '<strong>Try Smart Commands:</strong><ul><li>Say <em>"Vamanjoor to State Bank"</em> â€” instant search + fare</li><li>Say <em>"Track 12A"</em> or <em>"Bus 15"</em> â€” open live bus</li><li>Say <em>"Fare"</em> â€” check ticket price</li><li>Say <em>"Demo Lab"</em> â€” open AI simulator</li></ul>'
       };
     }
 
@@ -3737,10 +3738,10 @@
 
     function buildStudentShortcutsHtml(isKn) {
       return `<div class="chat-shortcut-row">
-        <button type="button" class="chat-shortcut-btn" onclick="runStudentShortcut('quick_search')">🔍 ${isKn ? 'ವಾಮಂಜೂರು → ಸ್ಟೇಟ್ ಬ್ಯಾಂಕ್' : 'Vamanjoor → State Bank'}</button>
-        <button type="button" class="chat-shortcut-btn" onclick="runStudentShortcut('track_12a')">🚌 ${isKn ? 'ಬಸ್ 12A ಲೈವ್' : 'Track 12A Live'}</button>
-        <button type="button" class="chat-shortcut-btn" onclick="runStudentShortcut('open_map')">🗺️ ${isKn ? 'ಲೈವ್ ಮ್ಯಾಪ್' : 'Open Live Map'}</button>
-        <button type="button" class="chat-shortcut-btn" onclick="runStudentShortcut('demo_lab')">🧪 ${isKn ? 'AI ಡೆಮೋ ಲ್ಯಾಬ್' : 'AI Demo Lab'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runStudentShortcut('quick_search')">ðŸ” ${isKn ? 'à²µà²¾à²®à²‚à²œà³‚à²°à³ â†’ à²¸à³à²Ÿà³‡à²Ÿà³ à²¬à³à²¯à²¾à²‚à²•à³' : 'Vamanjoor â†’ State Bank'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runStudentShortcut('track_12a')">ðŸšŒ ${isKn ? 'à²¬à²¸à³ 12A à²²à³ˆà²µà³' : 'Track 12A Live'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runStudentShortcut('open_map')">ðŸ—ºï¸ ${isKn ? 'à²²à³ˆà²µà³ à²®à³à²¯à²¾à²ªà³' : 'Open Live Map'}</button>
+        <button type="button" class="chat-shortcut-btn" onclick="runStudentShortcut('demo_lab')">ðŸ§ª ${isKn ? 'AI à²¡à³†à²®à³‹ à²²à³à²¯à²¾à²¬à³' : 'AI Demo Lab'}</button>
       </div>`;
     }
 
@@ -3768,7 +3769,7 @@
         welcomeSpoken = true;
         refreshChatChrome();
         const isKn = lang === 'kn';
-        const greetKn = 'ನಮಸ್ಕಾರ! ನಮ್ಮ ಬಸ್ ಧ್ವನಿ ಸಹಾಯಕಕ್ಕೆ ಸ್ವಾಗತ. ಕೆಳಗಿನ ಶಾರ್ಟ್‌ಕಟ್ ಬಳಸಿ ಅಥವಾ ಪ್ರಶ್ನೆ ಕೇಳಿ.';
+        const greetKn = 'à²¨à²®à²¸à³à²•à²¾à²°! à²¨à²®à³à²® à²¬à²¸à³ à²§à³à²µà²¨à²¿ à²¸à²¹à²¾à²¯à²•à²•à³à²•à³† à²¸à³à²µà²¾à²—à²¤. à²•à³†à²³à²—à²¿à²¨ à²¶à²¾à²°à³à²Ÿà³â€Œà²•à²Ÿà³ à²¬à²³à²¸à²¿ à²…à²¥à²µà²¾ à²ªà³à²°à²¶à³à²¨à³† à²•à³‡à²³à²¿.';
         const greetEn = 'Hello! Welcome to Namma Bus Voice Assistant. Tap a quick shortcut below or ask anything.';
         if (!chatInit) {
           chatInit = true;
@@ -3899,5 +3900,7 @@
     connectServer();
   })();
   </script>
+  <script src="/v742-student.js"></script>
 </body>
 </html>
+

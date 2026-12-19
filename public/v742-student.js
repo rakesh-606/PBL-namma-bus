@@ -1,0 +1,86 @@
+﻿/* Namma Bus v7.4.2 Student Map, GPS & Matched Announce */
+(function () {
+  let nbUserGpsMarker = null;
+  let nbLastAnnounceId = null;
+
+  function nbGetActiveStudentBusId() {
+    const b = window.currentSelectedBus || window.selectedBus || {};
+    return String(b.id || b.busId || b.busNumber || '').trim().toLowerCase();
+  }
+
+  function nbShowAnnounceBanner(message) {
+    let bar = document.getElementById('nbAnnounceBanner');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'nbAnnounceBanner';
+      bar.className = 'announce-banner';
+      document.body.appendChild(bar);
+    }
+    bar.textContent = message;
+    bar.style.display = 'block';
+    clearTimeout(window._nbBannerTimer);
+    window._nbBannerTimer = setTimeout(() => { bar.style.display = 'none'; }, 6000);
+  }
+
+  window.nbLocateMyGps = function () {
+    if (!navigator.geolocation) {
+      nbShowAnnounceBanner('GPS is not supported on this device.');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude: lat, longitude: lng } = pos.coords;
+        window.nbUserCoords = { lat, lng };
+        if (window.leafletMap && typeof L !== 'undefined') {
+          window.leafletMap.setView([lat, lng], 15, { animate: true });
+          if (nbUserGpsMarker) window.leafletMap.removeLayer(nbUserGpsMarker);
+          nbUserGpsMarker = L.circleMarker([lat, lng], {
+            radius: 9, color: '#ffffff', weight: 3, fillColor: '#2563eb', fillOpacity: 1
+          }).addTo(window.leafletMap).bindPopup('You are here').openPopup();
+          setTimeout(() => window.leafletMap && window.leafletMap.invalidateSize(), 150);
+        }
+        nbShowAnnounceBanner(`Your location: ${lat.toFixed(4)}, ${lng.toFixed(4)}`);
+      },
+      (err) => {
+        nbShowAnnounceBanner(
+          err.code === 1
+            ? 'Location permission blocked. Allow GPS in browser settings.'
+            : 'Unable to fetch GPS signal right now.'
+        );
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  };
+
+  function nbSpeakConciseAnnouncement(payload) {
+    if (!payload || payload.id === nbLastAnnounceId) return;
+    const studentBus = nbGetActiveStudentBusId();
+    const driverBus = String(payload.busId || payload.busNumber || '').trim().toLowerCase();
+    if (!studentBus || !driverBus || studentBus !== driverBus) return;
+
+    nbLastAnnounceId = payload.id;
+    const lang = payload.lang === 'kn-IN' ? 'kn-IN' : 'en-IN';
+    const text = lang === 'kn-IN'
+      ? `ಬಸ್ ಈಗ ${payload.currentStop} ನಲ್ಲಿದೆ. ಮುಂದಿನ ನಿಲ್ದಾಣ ${payload.nextStop}.`
+      : `Bus is now at ${payload.currentStop}. Next stop is ${payload.nextStop}.`;
+
+    nbShowAnnounceBanner(text);
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  setInterval(async () => {
+    const busId = nbGetActiveStudentBusId();
+    if (!busId) return;
+    try {
+      const res = await fetch(`/api/announcements/${encodeURIComponent(busId)}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data?.announcement) nbSpeakConciseAnnouncement(data.announcement);
+    } catch (_) {}
+  }, 3000);
+})();

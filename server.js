@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const http = require('http');
 const https = require('https');
@@ -300,7 +300,7 @@ function applyBusUpdate(payload, defaultSource) {
       id: busId || ('bus_' + normNo.toLowerCase().replace(/[^a-z0-9]/g, '_')),
       routeNo: String(payload.routeNo || 'LOCAL').trim().toUpperCase(),
       busNumber: normNo,
-      name: `${payload.from} – ${payload.to}`,
+      name: `${payload.from} â€“ ${payload.to}`,
       from: String(payload.from).trim(),
       to: String(payload.to).trim(),
       status: 'scheduled',
@@ -342,7 +342,7 @@ function applyBusUpdate(payload, defaultSource) {
     const oldFrom = bus.from;
     bus.from = bus.to;
     bus.to = oldFrom;
-    bus.name = `${bus.from} – ${bus.to}`;
+    bus.name = `${bus.from} â€“ ${bus.to}`;
     bus.stopIndex = 0;
     bus.segmentProgress = 0;
     bus.tripActive = true;
@@ -854,7 +854,7 @@ const server = http.createServer(async (req, res) => {
           from,
           to,
           licenseNo: (existing && existing.licenseNo) || '',
-          shiftSlot: (existing && existing.shiftSlot) || 'Morning (6 AM – 2 PM)',
+          shiftSlot: (existing && existing.shiftSlot) || 'Morning (6 AM â€“ 2 PM)',
           profilePhoto: (existing && existing.profilePhoto) || '',
           busImage: (existing && existing.busImage) || '',
           createdAt: existing ? existing.createdAt : Date.now(),
@@ -877,7 +877,7 @@ const server = http.createServer(async (req, res) => {
         if (bus.from.toLowerCase() !== from.toLowerCase() || bus.to.toLowerCase() !== to.toLowerCase()) {
           bus.from = from;
           bus.to = to;
-          bus.name = `${from} – ${to}`;
+          bus.name = `${from} â€“ ${to}`;
           bus.stops = buildCustomStops(from, to, nowMs);
           bus.stopIndex = 0;
           bus.segmentProgress = 0;
@@ -889,7 +889,7 @@ const server = http.createServer(async (req, res) => {
           id: 'bus_' + busNumber.toLowerCase().replace(/[^a-z0-9]/g, '_'),
           routeNo: routeNo || 'LOCAL',
           busNumber,
-          name: `${from} – ${to}`,
+          name: `${from} â€“ ${to}`,
           from,
           to,
           status: 'scheduled',
@@ -921,7 +921,7 @@ const server = http.createServer(async (req, res) => {
         crewName: acctRef.crewName || bus.crewName,
         crewPhone: acctRef.crewPhone || bus.crewPhone,
         licenseNo: acctRef.licenseNo || '',
-        shiftSlot: acctRef.shiftSlot || 'Morning (6 AM – 2 PM)',
+        shiftSlot: acctRef.shiftSlot || 'Morning (6 AM â€“ 2 PM)',
         profilePhoto: acctRef.profilePhoto || '',
         busImage: acctRef.busImage || bus.busImage || '',
         busNumber: bus.busNumber,
@@ -958,7 +958,7 @@ const server = http.createServer(async (req, res) => {
           from: String(body.from || '').trim(),
           to: String(body.to || '').trim(),
           licenseNo: '',
-          shiftSlot: 'Morning (6 AM – 2 PM)',
+          shiftSlot: 'Morning (6 AM â€“ 2 PM)',
           profilePhoto: '',
           busImage: '',
           createdAt: Date.now()
@@ -996,7 +996,7 @@ const server = http.createServer(async (req, res) => {
         crewName: acct.crewName,
         crewPhone: acct.crewPhone,
         licenseNo: acct.licenseNo || '',
-        shiftSlot: acct.shiftSlot || 'Morning (6 AM – 2 PM)',
+        shiftSlot: acct.shiftSlot || 'Morning (6 AM â€“ 2 PM)',
         profilePhoto: acct.profilePhoto || '',
         busImage: acct.busImage || (bus && bus.busImage) || '',
         busNumber: acct.busNumber,
@@ -1197,7 +1197,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const ifaces = getNetworkInterfaces();
   const primary = ifaces[0];
   console.log('\n====================================================');
-  console.log('  NAMMA BUS — MANGALURU REAL-TIME TRANSPORT SERVER');
+  console.log('  NAMMA BUS â€” MANGALURU REAL-TIME TRANSPORT SERVER');
   console.log('====================================================');
   console.log(`  Live QR Codes    : http://localhost:${PORT}/qr`);
   console.log(`  Home Hub (index) : http://localhost:${PORT}/`);
@@ -1238,3 +1238,27 @@ function shutdown() {
 }
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
+
+
+// === Namma Bus v7.4.2 Announcement Relay ===
+const nbBusAnnouncements = new Map();
+app.post('/api/announce', (req, res) => {
+  const { id, busId, busNumber, currentStop, nextStop, lang } = req.body || {};
+  const key = String(busId || busNumber || '').trim().toLowerCase();
+  if (!key) return res.status(400).json({ ok: false, error: 'busId required' });
+  const record = {
+    id: id || String(Date.now()),
+    busId: key,
+    busNumber: busNumber || key,
+    currentStop: currentStop || 'Current stop',
+    nextStop: nextStop || 'Next stop',
+    lang: lang === 'kn-IN' ? 'kn-IN' : 'en-IN',
+    updatedAt: Date.now()
+  };
+  nbBusAnnouncements.set(key, record);
+  res.json({ ok: true, announcement: record });
+});
+app.get('/api/announcements/:busId', (req, res) => {
+  const key = String(req.params.busId || '').trim().toLowerCase();
+  res.json({ ok: true, announcement: nbBusAnnouncements.get(key) || null });
+});
