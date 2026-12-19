@@ -1193,27 +1193,6 @@ server.on('error', (err) => {
   console.error('[SERVER ERROR]', err && err.message ? err.message : err);
 });
 
-// === Namma Bus v7.4.2 Announcement Relay ===
-const nbBusAnnouncements = new Map();
-app.post('/api/announce', (req, res) => {
-  const { id, busId, busNumber, currentStop, nextStop, lang } = req.body || {};
-  const key = String(busId || busNumber || '').trim().toLowerCase();
-  if (!key) return res.status(400).json({ ok: false, error: 'busId required' });
-  const record = {
-    id: id || String(Date.now()),
-    busId: key,
-    busNumber: busNumber || key,
-    currentStop: currentStop || 'Current stop',
-    nextStop: nextStop || 'Next stop',
-    lang: lang === 'kn-IN' ? 'kn-IN' : 'en-IN',
-    updatedAt: Date.now()
-  };
-  nbBusAnnouncements.set(key, record);
-  res.json({ ok: true, announcement: record });
-});
-app.get('/api/announcements/:busId', (req, res) => {
-  const key = String(req.params.busId || '').trim().toLowerCase();
-  res.json({ ok: true, announcement: nbBusAnnouncements.get(key) || null });
 });
 server.listen(PORT, '0.0.0.0', () => {
   const ifaces = getNetworkInterfaces();
@@ -1260,5 +1239,6 @@ function shutdown() {
 }
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
+
 
 
