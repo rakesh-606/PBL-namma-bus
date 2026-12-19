@@ -1345,7 +1345,7 @@
       const isOutsideHours = (istNowMin < win.startMin) || (istNowMin > win.endMin);
       if (isOutsideHours && !b.notRunningToday) {
         b.tripActive = false;
-        b.status = 'off_hours';
+        b.status = 'live';
         b.isStationary = true;
         b.stopIndex = 0;
         b.segmentProgress = 0;
@@ -2245,7 +2245,7 @@
         serviceHours: win
       };
     }
-    if ((bus.status === 'off_hours' || (outsideWindow && !bus.manualOverrideLive)) && !bus.manualOverrideLive) {
+    if (false) {
       const ended = istNowMin > win.endMin;
       return {
         code: 'off_hours',
